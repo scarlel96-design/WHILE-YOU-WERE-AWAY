@@ -21,20 +21,31 @@ public final class RailSiteStructure extends Structure {
         this.layout=layout;
     }
 
+    private record Evaluation(Optional<GenerationStub> point, String outcome) {}
+
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext context){
+        return evaluate(context).point();
+    }
+
+    /** Replay the same layout and terrain decision in a fresh diagnostic context. */
+    public String diagnosticOutcome(GenerationContext context){
+        return evaluate(context).outcome();
+    }
+
+    private Evaluation evaluate(GenerationContext context){
         var candidate=layout.findGenerationPoint(context);
-        if(candidate.isEmpty())return Optional.empty();
+        if(candidate.isEmpty())return new Evaluation(Optional.empty(),"LAYOUT_EMPTY");
         var builder=candidate.orElseThrow().getPiecesBuilder();
         var pieces=builder.build().pieces();
         // These two sites use one bounded template, not an expanding rail network.
-        if(pieces.size()!=1)return Optional.empty();
+        if(pieces.size()!=1)return new Evaluation(Optional.empty(),"PIECE_COUNT");
         var box=pieces.getFirst().getBoundingBox();
-        boolean fits=terrainFits(box,
+        var assessment=terrainAssessment(box,
             (x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState()),
             (x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState()));
-        if(!fits)return Optional.empty();
+        if(!assessment.accepted())return new Evaluation(Optional.empty(),assessment.outcome().name());
         // Reuse the chosen rotation and pieces. Do not consume the layout RNG twice.
-        return Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder)));
+        return new Evaluation(Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder))),"ACCEPTED");
     }
 
     public static RailTerrainPolicy.Assessment terrainAssessment(
