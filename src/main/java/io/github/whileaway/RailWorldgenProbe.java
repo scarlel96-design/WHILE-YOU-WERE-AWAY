@@ -88,7 +88,7 @@ public final class RailWorldgenProbe {
         return scanned;
     }
 
-    private static boolean containsBeam(ServerLevel level, StructureStart start) {
+    static boolean containsBeam(ServerLevel level, StructureStart start) {
         for (var piece : start.getPieces()) {
             var box = piece.getBoundingBox();
             if (!bounded(box.getXSpan(), box.getYSpan(), box.getZSpan())) continue;
@@ -106,7 +106,7 @@ public final class RailWorldgenProbe {
         return false;
     }
 
-    private static boolean containsMaintenanceFurniture(ServerLevel level, StructureStart start) {
+    static boolean containsMaintenanceFurniture(ServerLevel level, StructureStart start) {
         for (var piece : start.getPieces()) {
             var box = piece.getBoundingBox();
             if (!bounded(box.getXSpan(), box.getYSpan(), box.getZSpan())) continue;
