@@ -131,5 +131,6 @@
   "story.whileaway.rail_survey.lamp.state.off": "꺼짐",
   "story.whileaway.rail_survey.lamp.state.on": "켜짐",
   "story.whileaway.rail_survey.lamp.state.both": "두 상태 확인",
-  "story.whileaway.rail_survey.lamp.compare": "두 시설 모두 켜짐과 꺼짐을 관찰했다. 조명 상태만으로 16과 17의 차이 또는 시설 간 연결을 설명할 수 없다. 다른 흔적을 찾아보자."
+  "story.whileaway.rail_survey.lamp.compare": "두 시설 모두 켜짐과 꺼짐을 관찰했다. 조명 상태만으로 16과 17의 차이 또는 시설 간 연결을 설명할 수 없다. 다른 흔적을 찾아보자.",
+  "story.whileaway.rail_survey.passage_echo": "바닥 아래에서 짧은 노크 소리가 들린 듯하다. 전구는 그대로다."
 }
