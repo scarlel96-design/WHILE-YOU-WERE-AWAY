@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 REGIONS = {(0, 0), (1, 0), (0, 1), (-1, -1), (2, -1), (-1, 2)}
-TYPES = {"rail_signal_office", "rail_maintenance_passage"}
+TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall"}
 SEEDS = {203, 1482, 81057}
 SAMPLE = re.compile(
     r"RAIL_BATCH_SAMPLE seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
@@ -85,7 +85,7 @@ def self_test():
                      f"chunk={i},0 biome=minecraft:plains start=0 physical=0")
         lines.append(f"RAIL_BATCH_DIAGNOSTIC seed=203 type={kind} region={x},{z} "
                      "placement=ALLOWED layout=RELIEF_REJECTED")
-    marker = "RAIL_BATCH_DONE seed=203 samples=12"
+    marker = f"RAIL_BATCH_DONE seed=203 samples={len(TYPES)*len(REGIONS)}"
     full = "\n".join(lines + [marker])
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
