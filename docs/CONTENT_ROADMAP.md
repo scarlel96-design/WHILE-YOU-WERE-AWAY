@@ -78,3 +78,7 @@ R07 combines the R05 worldgen survey and R06 field experiment in a separate cand
 ## 8. 2026-11-30 V2-04 passage approach candidate
 
 R07 combined CI passed: Linux/Windows 135/135 each, 10,910 asset assertions; actual 36 placement samples repeated with the same single passage signature. R08 adds per-candidate placement and layout/terrain/biome replay evidence plus a kit-independent, natural passage entry–interior–return atmosphere event. No new structure or dimension; no danger or physical geometry change. Combined CI pending; GAP-010 OPEN. See [R08](work/V2-04-R08.md). Overall completion remains UNKNOWN.
+
+## 9. 2026-11-30 V2-04 repeated waiting hall candidate
+
+R08 Linux/Windows 136/136 each and 10,912 asset assertions passed; 36 real placement samples, 1 passage signature, zero office starts. Replay: 18 heightmap mismatches, 16 relief rejections, one biome rejection, one accepted; four overlapping placement rejections. R09 adds an independent 15×7×19 natural structure with repeated 02 room markings, visible vanilla magma hazard, two bypasses and two exits. The survey now requires 54 facility candidates including the existing 36. Combined CI and actual hall placement pending. No dynamic spatial change, new Threat, or human quality verification. GAP-010 OPEN. [R09](work/V2-04-R09.md).
