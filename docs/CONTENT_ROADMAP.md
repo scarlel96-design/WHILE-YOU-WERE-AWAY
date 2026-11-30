@@ -66,3 +66,7 @@
 - **엔딩:** 준비와 선택의 인과·플레이어 숙련 존중·후일담·월드 지속성.
 
 위 게이트의 "품질"은 구현 여부와 별도로 인간 평가에서 확인한다. 프로그램이 실행된 사실만으로 공포·감동·미감을 확인했다고 주장하지 않는다.
+
+## 6. 2026-11-30 V2-04 field experiment candidate
+
+R05 (PR #10) is a separate branch from R04: Linux/Windows 133/133 GameTests each; 36 actual candidate observations, one passage start with physical signature, zero office starts. GAP-010 remains OPEN. R06 adds a portable comparison of actual lit/dark copper bulb states at the two existing facilities, using the vanilla lever and local sign geometry. Its CI and human play remain unverified. See [R06](work/V2-04-R06.md). R05 and R06 require a combined verification before integration; no release or completion-rate change.
