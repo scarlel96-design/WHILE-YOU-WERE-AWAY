@@ -95,6 +95,7 @@ public final class WhileAway {
             }));
         });
         NeoForge.EVENT_BUS.register(new StoryEvents());
+        NeoForge.EVENT_BUS.register(new PassageApproachEvents());
         if (System.getProperty("whileaway.railBatchDir") != null) {
             NeoForge.EVENT_BUS.register(new RailWorldgenBatch());
         }
