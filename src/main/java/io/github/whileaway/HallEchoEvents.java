@@ -59,6 +59,11 @@ public final class HallEchoEvents {
                     && s.getFrontText().getMessage(2,false).getString().equals("WAITING ROOM")) signs++;
         }
         if (signs<2) return null;
+        // Keep the visual path clear of player-built ceiling fixtures.
+        for (int a=-1;a<=1;a++) for (int y=4;y<=5;y++) {
+            var p=at(site,a,y,0);
+            if (!loaded(level,p) || !level.getBlockState(p).isAir()) return null;
+        }
         // A modified bypass must not be treated as an intact hall.
         for (int a : new int[]{-5,-4,4,5}) for (int l=-8;l<=8;l++) {
             var floor=at(site,a,0,l);
