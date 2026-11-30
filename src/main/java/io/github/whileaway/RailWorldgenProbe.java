@@ -51,8 +51,16 @@ public final class RailWorldgenProbe {
                 scanned++;
                 StructureStart a = chunk.getStartForStructure(office);
                 StructureStart b = chunk.getStartForStructure(passage);
-                if (a != null && a.isValid()) officeStarts.add(a);
-                if (b != null && b.isValid()) passageStarts.add(b);
+                if (a != null && a.isValid()) {
+                    officeStarts.add(a);
+                    System.out.println("WORLDGEN_START seed=" + level.getSeed()
+                            + " type=rail_signal_office chunk=" + (chunkX + dx) + "," + (chunkZ + dz));
+                }
+                if (b != null && b.isValid()) {
+                    passageStarts.add(b);
+                    System.out.println("WORLDGEN_START seed=" + level.getSeed()
+                            + " type=rail_maintenance_passage chunk=" + (chunkX + dx) + "," + (chunkZ + dz));
+                }
             }
         }
 
@@ -65,7 +73,10 @@ public final class RailWorldgenProbe {
             if (containsMaintenanceFurniture(level, start)) passagePlaced++;
         }
 
+        String centerBiome = level.getBiome(player.blockPosition()).unwrapKey()
+                .map(key -> key.location().toString()).orElse("unknown");
         String report = "WORLDGEN_PROBE seed=" + level.getSeed()
+                + " centerBiome=" + centerBiome
                 + " chunkCenter=" + chunkX + "," + chunkZ
                 + " radius=" + radius + " scanned=" + scanned
                 + " officeStarts=" + officeStarts.size()
