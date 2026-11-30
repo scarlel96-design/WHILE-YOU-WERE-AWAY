@@ -174,4 +174,42 @@ public final class RailSiteGameTests {
         System.out.println("PASS rail terrain noise seed=203 candidates="+candidates+" accepted="+accepted+" rejected="+rejected+"; chunk placement=NONE; rejection causes="+reasons);h.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=1200)
+    public static void multiSeedNoiseSurveyReportsTerrainOnly(GameTestHelper h){
+        var level=h.getLevel();
+        var access=level.registryAccess();
+        var preset=access.registryOrThrow(Registries.WORLD_PRESET)
+            .get(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL.location());
+        var generator=(net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator)
+            preset.overworld().orElseThrow().generator();
+        for(long seed:new long[]{203L,1482L,81057L}){
+            var random=net.minecraft.world.level.levelgen.RandomState.create(
+                generator.generatorSettings().value(),access.lookupOrThrow(Registries.NOISE),seed);
+            var reasons=new java.util.EnumMap<RailTerrainPolicy.Outcome,Integer>(
+                RailTerrainPolicy.Outcome.class);
+            int accepted=0;
+            for(int i=0;i<16;i++){
+                int x=(i%4-2)*384,z=(i/4-2)*384;
+                var box=new BoundingBox(x,60,z,x+18,69,z+16);
+                var assessment=RailSiteStructure.terrainAssessment(box,
+                    (a,b)->generator.getBaseHeight(a,b,
+                        net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+                        level,random),
+                    (a,b)->generator.getBaseHeight(a,b,
+                        net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,
+                        level,random));
+                reasons.merge(assessment.outcome(),1,Integer::sum);
+                if(assessment.accepted())accepted++;
+            }
+            h.assertTrue(reasons.values().stream().mapToInt(Integer::intValue).sum()==16,
+                "each fixed noise sample gets exactly one outcome");
+            System.out.println("RAIL_MULTI_SEED_NOISE seed="+seed+
+                " samples=16 accepted="+accepted+
+                " rejected="+(16-accepted)+
+                " reasons="+reasons+
+                "; biome eligibility=NOT_TESTED; actual chunk placement=NONE");
+        }
+        h.succeed();
+    }
+
 }
