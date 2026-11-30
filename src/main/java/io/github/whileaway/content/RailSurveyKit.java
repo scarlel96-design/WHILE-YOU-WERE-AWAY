@@ -51,17 +51,22 @@ public final class RailSurveyKit extends Item {
         return true;
     }
 
-    @Override
-    public InteractionResult useOn(UseOnContext context) {
-        if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
-        if (!(context.getLevel().getBlockEntity(context.getClickedPos())
-                instanceof SignBlockEntity sign)) return InteractionResult.PASS;
-
+    /** Read only a real sign's front text. Invalid or altered signs give no fact. */
+    public static Observation readSign(Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof SignBlockEntity sign)) {
+            return Observation.NONE;
+        }
         var lines = new ArrayList<String>(4);
         for (int i = 0; i < 4; i++) {
             lines.add(sign.getFrontText().getMessage(i, false).getString());
         }
-        Observation observed = RailSurveyLogic.identify(lines);
+        return RailSurveyLogic.identify(lines);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        Observation observed = readSign(context.getLevel(), context.getClickedPos());
         if (observed == Observation.NONE) return InteractionResult.PASS;
 
         ItemStack stack = context.getItemInHand();
