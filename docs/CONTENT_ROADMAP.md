@@ -70,3 +70,7 @@
 ## 6. 2026-11-30 V2-04 field experiment candidate
 
 R05 (PR #10) is a separate branch from R04: Linux/Windows 133/133 GameTests each; 36 actual candidate observations, one passage start with physical signature, zero office starts. GAP-010 remains OPEN. R06 adds a portable comparison of actual lit/dark copper bulb states at the two existing facilities, using the vanilla lever and local sign geometry. Its CI and human play remain unverified. See [R06](work/V2-04-R06.md). R05 and R06 require a combined verification before integration; no release or completion-rate change.
+
+## 7. 2026-11-30 V2-04 integrated field echo candidate
+
+R07 combines the R05 worldgen survey and R06 field experiment in a separate candidate, preserving the two original PRs. R05 reported real candidate observations: 36, one passage start and physical signature, no office starts. R06 Linux/Windows logs each confirm 135/135 GameTests; Linux assets 10,908. R07 adds a private, item-transition-gated atmospheric knock with a text equivalent after the second contrasting passage lamp observation. No causal lore claim or campaign gate. Combined CI is pending. GAP-010 and human experience remain OPEN/NOT TESTED. See [R07](work/V2-04-R07.md). Overall content percentage remains UNKNOWN.
