@@ -82,3 +82,7 @@ R07 combined CI passed: Linux/Windows 135/135 each, 10,910 asset assertions; act
 ## 9. 2026-11-30 V2-04 repeated waiting hall candidate
 
 R08 Linux/Windows 136/136 each and 10,912 asset assertions passed; 36 real placement samples, 1 passage signature, zero office starts. Replay: 18 heightmap mismatches, 16 relief rejections, one biome rejection, one accepted; four overlapping placement rejections. R09 adds an independent 15×7×19 natural structure with repeated 02 room markings, visible vanilla magma hazard, two bypasses and two exits. The survey now requires 54 facility candidates including the existing 36. Combined CI and actual hall placement pending. No dynamic spatial change, new Threat, or human quality verification. GAP-010 OPEN. [R09](work/V2-04-R09.md).
+
+## 10. 2026-12-01 V2-04 waiting hall ceiling echo candidate
+
+R09 verified Linux/Windows 139/139 each, 17,143 asset assertions and deterministic NBT reproduction. Natural survey 54 candidates: one passage and one hall with physical signatures, no office starts. R10 adds player-local warning, bounded overhead tile rendering and voluntary exit/recovery in the existing natural hall. No structure, terrain, collision, damage or story-save change. New packet and client option; combined CI pending and real client rendering NOT TESTED. GAP-010 OPEN. [R10](work/V2-04-R10.md).
