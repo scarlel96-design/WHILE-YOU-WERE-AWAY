@@ -1,7 +1,7 @@
 name: Minecraft GameTest CI
 on:
   push: {branches: [master, dev]}
-  pull_request: {branches: [master, dev]}
+  pull_request: {branches: [master, dev, work/v2-playable-core]}
   workflow_dispatch:
 permissions: {contents: read}
 concurrency:
