@@ -1,0 +1,151 @@
+package io.github.whileaway.content;
+
+import io.github.whileaway.WhileAway;
+import io.github.whileaway.core.RailSurveyLogic;
+import io.github.whileaway.core.RailSurveyLogic.Observation;
+import java.util.ArrayList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+
+/**
+ * Optional hand-held survey tool. It checks loaded chunks only.
+ * Its observations live on the item, not in campaign save data.
+ */
+public final class RailSurveyKit extends Item {
+    public static final int SEARCH_RADIUS_CHUNKS = 6;
+    private static final int COOLDOWN_TICKS = 300;
+    private static final String OBSERVATIONS_KEY = "whileawayRailObservations";
+
+    public RailSurveyKit(Properties properties) {
+        super(properties);
+    }
+
+    public static int observations(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                .copyTag().getInt(OBSERVATIONS_KEY) & RailSurveyLogic.COMPLETE_MASK;
+    }
+
+    /** A recorded sign cannot be counted twice on the same item. */
+    public static boolean remember(ItemStack stack, Observation observation) {
+        int before = observations(stack);
+        int after = RailSurveyLogic.record(before, observation);
+        if (after == before) return false;
+        CustomData.update(DataComponents.CUSTOM_DATA, stack,
+                tag -> tag.putInt(OBSERVATIONS_KEY, after));
+        return true;
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (!(context.getLevel().getBlockEntity(context.getClickedPos())
+                instanceof SignBlockEntity sign)) return InteractionResult.PASS;
+
+        var lines = new ArrayList<String>(4);
+        for (int i = 0; i < 4; i++) {
+            lines.add(sign.getFrontText().getMessage(i, false).getString());
+        }
+        Observation observed = RailSurveyLogic.identify(lines);
+        if (observed == Observation.NONE) return InteractionResult.PASS;
+
+        ItemStack stack = context.getItemInHand();
+        int before = observations(stack);
+        boolean added = remember(stack, observed);
+        String key = switch (observed) {
+            case SIGNAL_OFFICE -> "story.whileaway.rail_survey.office";
+            case MAINTENANCE_PASSAGE -> "story.whileaway.rail_survey.passage";
+            case NONE -> throw new IllegalStateException("unreachable observation");
+        };
+        player.displayClientMessage(Component.translatable(added
+                ? key : "story.whileaway.rail_survey.already"), false);
+        if (added && !RailSurveyLogic.complete(before)
+                && RailSurveyLogic.complete(observations(stack))) {
+            player.displayClientMessage(
+                    Component.translatable("story.whileaway.rail_survey.compare"), false);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!(player instanceof ServerPlayer server)) {
+            return InteractionResultHolder.success(stack);
+        }
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.fail(stack);
+        }
+        player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+
+        if (!level.dimension().equals(Level.OVERWORLD)) {
+            server.displayClientMessage(
+                    Component.translatable("story.whileaway.rail_survey.overworld"), false);
+            return InteractionResultHolder.success(stack);
+        }
+        SurveyHit hit = closestLoadedStart(server.serverLevel(), server.blockPosition());
+        if (hit == null) {
+            server.displayClientMessage(
+                    Component.translatable("story.whileaway.rail_survey.no_loaded_site"), false);
+            return InteractionResultHolder.success(stack);
+        }
+
+        String direction = RailSurveyLogic.direction(hit.dx(), hit.dz());
+        String range = RailSurveyLogic.range(hit.distanceSquared());
+        server.displayClientMessage(Component.translatable(
+                "story.whileaway.rail_survey.reading",
+                Component.translatable("story.whileaway.rail_survey.direction." + direction),
+                Component.translatable("story.whileaway.rail_survey.range." + range)), false);
+        return InteractionResultHolder.success(stack);
+    }
+
+    private record SurveyHit(int dx, int dz, long distanceSquared) {}
+
+    private static SurveyHit closestLoadedStart(ServerLevel level, BlockPos playerPos) {
+        var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Structure office = registry.get(WhileAway.id("rail_signal_office"));
+        Structure passage = registry.get(WhileAway.id("rail_maintenance_passage"));
+        if (office == null || passage == null) return null;
+
+        var chunks = level.getChunkSource();
+        int centerX = playerPos.getX() >> 4;
+        int centerZ = playerPos.getZ() >> 4;
+        SurveyHit closest = null;
+
+        // getChunkNow does not generate or synchronously load other chunks.
+        for (int dx = -SEARCH_RADIUS_CHUNKS; dx <= SEARCH_RADIUS_CHUNKS; dx++) {
+            for (int dz = -SEARCH_RADIUS_CHUNKS; dz <= SEARCH_RADIUS_CHUNKS; dz++) {
+                var chunk = chunks.getChunkNow(centerX + dx, centerZ + dz);
+                if (chunk == null) continue;
+                for (Structure site : new Structure[]{office, passage}) {
+                    StructureStart start = chunk.getStartForStructure(site);
+                    if (start == null || !start.isValid()) continue;
+                    var pos = start.getBoundingBox().getCenter();
+                    int east = pos.getX() - playerPos.getX();
+                    int south = pos.getZ() - playerPos.getZ();
+                    long distance = (long) east * east + (long) south * south;
+                    if (closest == null || distance < closest.distanceSquared()) {
+                        closest = new SurveyHit(east, south, distance);
+                    }
+                }
+            }
+        }
+        return closest;
+    }
+}
