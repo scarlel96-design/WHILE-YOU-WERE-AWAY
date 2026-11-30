@@ -1,6 +1,8 @@
 package io.github.whileaway.content;
 
 import io.github.whileaway.WhileAway;
+import io.github.whileaway.StoryEvents;
+import net.minecraft.sounds.SoundSource;
 import io.github.whileaway.core.RailSurveyLogic;
 import io.github.whileaway.core.RailSurveyLogic.Observation;
 import java.util.ArrayList;
@@ -109,6 +111,14 @@ public final class RailSurveyKit extends Item {
                     Component.translatable("story.whileaway.rail_survey.lamp.state."
                             + (reading.lit() ? "on" : "off"))), false);
             player.displayClientMessage(lampSummary(notebook), false);
+            if (added && !player.isSpectator() && player.isAlive()
+                    && RailSurveyLogic.passageEcho(previous, lampObservations(notebook), reading.site())) {
+                // Private atmosphere cue. No block, actor, checkpoint or world write.
+                StoryEvents.sound(player, WhileAway.KNOCK.get(), SoundSource.BLOCKS,
+                        context.getClickedPos().below(), 0.45f);
+                player.displayClientMessage(Component.translatable(
+                        "story.whileaway.rail_survey.passage_echo"), true);
+            }
             if (added && !RailSurveyLogic.lampsCompared(previous)
                     && RailSurveyLogic.lampsCompared(lampObservations(notebook))) {
                 player.displayClientMessage(Component.translatable(
