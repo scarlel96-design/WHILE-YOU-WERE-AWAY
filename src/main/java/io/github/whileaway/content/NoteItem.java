@@ -24,8 +24,10 @@ public final class NoteItem extends WrittenBookItem {
     }
     /** Preserve the two original pages of every record. Only newly issued warning books gain the field note. */
     private static List<Filterable<Component>> pages(String kind) {
-        var first = Filterable.passThrough(Component.translatable("record.whileaway." + kind + ".1"));
-        var second = Filterable.passThrough(Component.translatable("record.whileaway." + kind + ".2"));
+        Filterable<Component> first = Filterable.passThrough(
+            Component.translatable("record.whileaway." + kind + ".1"));
+        Filterable<Component> second = Filterable.passThrough(
+            Component.translatable("record.whileaway." + kind + ".2"));
         if ("warning".equals(kind)) {
             return List.of(first, second,
                 Filterable.passThrough(Component.translatable("record.whileaway.warning.3")));
