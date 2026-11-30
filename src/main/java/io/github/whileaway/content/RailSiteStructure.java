@@ -3,6 +3,7 @@ package io.github.whileaway.content;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import io.github.whileaway.WhileAway;
+import net.minecraft.core.QuartPos;
 import io.github.whileaway.core.RailTerrainPolicy;
 import java.util.Optional;
 import java.util.function.IntBinaryOperator;
@@ -29,7 +30,13 @@ public final class RailSiteStructure extends Structure {
 
     /** Replay the same layout and terrain decision in a fresh diagnostic context. */
     public String diagnosticOutcome(GenerationContext context){
-        return evaluate(context).outcome();
+        var result = evaluate(context);
+        if (result.point().isEmpty()) return result.outcome();
+        var pos = result.point().orElseThrow().position();
+        var biome = context.chunkGenerator().getBiomeSource().getNoiseBiome(
+                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()),
+                QuartPos.fromBlock(pos.getZ()), context.randomState().sampler());
+        return context.validBiome().test(biome) ? "ACCEPTED" : "BIOME_REJECTED";
     }
 
     private Evaluation evaluate(GenerationContext context){
