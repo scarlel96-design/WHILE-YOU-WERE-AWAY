@@ -41,6 +41,9 @@ for suffix in ('first_sign','instructions','recorded','repeat','summary','state.
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(key in data and bool(data[key].strip()),'lamp observation '+lang+':'+key)
 
+for lang,data in (('ko_kr',ko),('en_us',en)):
+    check(bool(data.get('story.whileaway.rail_survey.passage_echo','').strip()), 'passage echo text '+lang)
+
 vanilla=None
 for p in (ROOT/'src/main/java').rglob('*.java'):
     for key in re.findall(r'Component\.translatable\("([a-zA-Z0-9_.]+)"',p.read_text(encoding='utf-8')):
