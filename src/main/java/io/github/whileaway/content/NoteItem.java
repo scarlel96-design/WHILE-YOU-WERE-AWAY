@@ -18,11 +18,21 @@ public final class NoteItem extends WrittenBookItem {
     public NoteItem(String kind) {
         super(new Item.Properties().stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT,
             new WrittenBookContent(Filterable.passThrough("While You Were Away"), "저녁골", 0,
-                List.of(Filterable.passThrough(Component.translatable("record.whileaway." + kind + ".1")),
-                        Filterable.passThrough(Component.translatable("record.whileaway." + kind + ".2"))), true)));
+                pages(kind), true)));
         clue = switch(kind) { case "evacuation" -> Clue.EVACUATION_READ; case "personal" -> Clue.PERSONAL_READ; default -> Clue.WARNING_READ; };
         cityBit=switch(kind){case "city_intake"->1;case "city_home"->2;case "city_siren"->4;default->0;};
     }
+    /** Preserve the two original pages of every record. Only newly issued warning books gain the field note. */
+    private static List<Filterable<Component>> pages(String kind) {
+        var first = Filterable.passThrough(Component.translatable("record.whileaway." + kind + ".1"));
+        var second = Filterable.passThrough(Component.translatable("record.whileaway." + kind + ".2"));
+        if ("warning".equals(kind)) {
+            return List.of(first, second,
+                Filterable.passThrough(Component.translatable("record.whileaway.warning.3")));
+        }
+        return List.of(first, second);
+    }
+
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer server) {
             if(!io.github.whileaway.StoryStorage.available(server.getServer()))return InteractionResultHolder.fail(player.getItemInHand(hand));
