@@ -56,6 +56,8 @@ public final class WhileAway {
     public static final DeferredItem<NoteItem> CITY_INTAKE_BOOK=ITEMS.register("city_intake_record",()->new NoteItem("city_intake"));
     public static final DeferredItem<NoteItem> CITY_HOME_BOOK=ITEMS.register("city_home_record",()->new NoteItem("city_home"));
     public static final DeferredItem<NoteItem> CITY_SIREN_BOOK=ITEMS.register("city_siren_record",()->new NoteItem("city_siren"));
+    public static final DeferredItem<RailSurveyKit> RAIL_SURVEY_KIT = ITEMS.register(
+        "rail_survey_kit", () -> new RailSurveyKit(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> WAYFARER_EGG = ITEMS.register("wayfarer_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(WAYFARER, 0x23272b, 0xc6bda4, new Item.Properties()));
     public static final DeferredHolder<SoundEvent, SoundEvent> KNOCK = sound("distant_knock");
     public static final DeferredHolder<SoundEvent, SoundEvent> STEPS = sound("returning_steps");
