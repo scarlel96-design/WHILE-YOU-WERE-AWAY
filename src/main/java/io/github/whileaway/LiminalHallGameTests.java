@@ -100,4 +100,52 @@ public final class LiminalHallGameTests {
                 "independent hall emits one bounded piece");
         h.succeed();
     }
+
+    @GameTest(template="empty")
+    public static void hallEchoRequiresIntactGeometryAndRecognizesEitherEnd(GameTestHelper h) {
+        var level=h.getLevel();
+        var origin=h.absolutePos(new BlockPos(1,1,1));
+        var template=level.getStructureManager().get(WhileAway.id("repeated_waiting_hall")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level,origin,origin,new StructurePlaceSettings(),
+                level.getRandom(),Block.UPDATE_ALL),"hall placed");
+        var box=new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                origin.getX(),origin.getY(),origin.getZ(),
+                origin.getX()+14,origin.getY()+6,origin.getZ()+18);
+        var site=HallEchoEvents.inspect(level,box);
+        h.assertTrue(site!=null && site.longZ() && site.center().equals(origin.offset(7,0,9)),
+                "actual intact hall recognized");
+        h.assertTrue(HallEchoEvents.zone(site,origin.offset(7,1,1))
+                ==io.github.whileaway.core.HallEchoLogic.Zone.END_A,"front entry");
+        h.assertTrue(HallEchoEvents.zone(site,origin.offset(7,1,17))
+                ==io.github.whileaway.core.HallEchoLogic.Zone.END_B,"back entry");
+        h.assertTrue(HallEchoEvents.zone(site,origin.offset(2,1,9))
+                ==io.github.whileaway.core.HallEchoLogic.Zone.APPROACH,"safe approach qualifies");
+        var ceiling=origin.offset(7,4,9);
+        level.setBlock(ceiling,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(HallEchoEvents.inspect(level,box)==null,"occupied visual path rejected");
+        h.assertTrue(level.getBlockState(ceiling).is(Blocks.BRICKS),"user fixture remains intact");
+        level.setBlock(ceiling,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        level.setBlock(origin.offset(2,1,9),Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(HallEchoEvents.inspect(level,box)==null,"obstructed bypass rejected");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void hallEchoRecognizesRotatedRealTemplate(GameTestHelper h) {
+        var level=h.getLevel();
+        var origin=h.absolutePos(new BlockPos(20,1,2));
+        var template=level.getStructureManager().get(WhileAway.id("repeated_waiting_hall")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level,origin,origin,
+                new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),
+                level.getRandom(),Block.UPDATE_ALL),"rotated hall placed");
+        var box=new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                origin.getX()-18,origin.getY(),origin.getZ(),
+                origin.getX(),origin.getY()+6,origin.getZ()+14);
+        var site=HallEchoEvents.inspect(level,box);
+        h.assertTrue(site!=null && !site.longZ()
+                && site.center().equals(origin.offset(-9,0,7)),"rotated hall geometry recognized");
+        h.assertTrue(HallEchoEvents.zone(site,origin.offset(-9,1,2))
+                ==io.github.whileaway.core.HallEchoLogic.Zone.APPROACH,"rotated safe approach");
+        h.succeed();
+    }
 }
