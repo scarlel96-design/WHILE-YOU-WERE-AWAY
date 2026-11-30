@@ -60,4 +60,26 @@ class RailSurveyLogicTest {
         assertEquals("middle", RailSurveyLogic.range(111L * 111L));
         assertEquals("faint", RailSurveyLogic.range(112L * 112L));
     }
+
+    @Test
+    void lampReadingsAreIndependentMonotonicAndOrderIndependent() {
+        var office = RailSurveyLogic.Observation.SIGNAL_OFFICE;
+        var passage = RailSurveyLogic.Observation.MAINTENANCE_PASSAGE;
+        int mask = RailSurveyLogic.recordLamp(0, passage, true);
+        assertEquals(8, mask);
+        assertEquals("on", RailSurveyLogic.lampStatus(mask, passage));
+        assertEquals("none", RailSurveyLogic.lampStatus(mask, office));
+        mask = RailSurveyLogic.recordLamp(mask, office, false);
+        assertEquals("off", RailSurveyLogic.lampStatus(mask, office));
+        assertEquals(mask, RailSurveyLogic.recordLamp(mask, office, false));
+        mask = RailSurveyLogic.recordLamp(mask, passage, false);
+        assertFalse(RailSurveyLogic.lampsCompared(mask));
+        mask = RailSurveyLogic.recordLamp(mask, office, true);
+        assertTrue(RailSurveyLogic.lampsCompared(mask));
+        assertEquals("both", RailSurveyLogic.lampStatus(mask, office));
+        assertEquals("both", RailSurveyLogic.lampStatus(mask, passage));
+        assertEquals(15, RailSurveyLogic.recordLamp(0x8000 | mask,
+                RailSurveyLogic.Observation.NONE, false));
+        assertFalse(RailSurveyLogic.lampsCompared(0x8000));
+    }
 }
