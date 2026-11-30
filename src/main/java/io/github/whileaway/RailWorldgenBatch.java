@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 /** Opt-in dedicated-server survey. Never runs in a normal game. */
 public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
-    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage"};
+    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall"};
 
     @SubscribeEvent
     public void started(ServerStartedEvent event) throws IOException {
@@ -88,9 +88,12 @@ public final class RailWorldgenBatch {
                 boolean valid = start != null && start.isValid();
                 boolean physical = false;
                 if (valid) {
-                    physical = type.equals(TYPES[0])
-                            ? RailWorldgenProbe.containsBeam(level, start)
-                            : RailWorldgenProbe.containsMaintenanceFurniture(level, start);
+                    physical = switch (type) {
+                        case "rail_signal_office" -> RailWorldgenProbe.containsBeam(level, start);
+                        case "rail_maintenance_passage" -> RailWorldgenProbe.containsMaintenanceFurniture(level, start);
+                        case "repeated_waiting_hall" -> RailWorldgenProbe.containsWaitingHall(level, start);
+                        default -> throw new IllegalStateException("Unexpected survey type");
+                    };
                 }
                 int x = candidate.x * 16 + 8;
                 int z = candidate.z * 16 + 8;
