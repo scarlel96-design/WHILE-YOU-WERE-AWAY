@@ -47,6 +47,6 @@ public final class HallEchoLogic {
     /** Three overhead tiles descend smoothly and return. No collision state. */
     public static double tileHeight(double age) {
         double t = Math.clamp(age / ACTIVE_TICKS, 0, 1);
-        return 5.75 - 1.55 * Math.sin(Math.PI * t) * Math.sin(Math.PI * t);
+        return 6.0 - 1.55 * Math.sin(Math.PI * t) * Math.sin(Math.PI * t);
     }
 }
