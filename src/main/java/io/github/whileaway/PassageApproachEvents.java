@@ -87,13 +87,12 @@ public final class PassageApproachEvents {
         var pos = p.blockPosition();
         var old = visits.getOrDefault(id, new Visit(null, PassageApproachLogic.initial(), pos));
         if (!p.isAlive() || p.isCreative() || p.isSpectator() || p.isSleeping()
-                || !p.level().dimension().equals(Level.OVERWORLD)
-                || !StoryStorage.available(p.getServer()) || SceneRecovery.busy(p)) {
+                || !p.level().dimension().equals(Level.OVERWORLD)) {
             visits.put(id, new Visit(null, PassageApproachLogic.cancel(old.state()), pos));
             return;
         }
         var location = locate(p.serverLevel(), pos);
-        if (location == null) {
+        if (location == null || !StoryStorage.available(p.getServer()) || SceneRecovery.busy(p)) {
             visits.put(id, new Visit(null, PassageApproachLogic.cancel(old.state()), pos));
             return;
         }
