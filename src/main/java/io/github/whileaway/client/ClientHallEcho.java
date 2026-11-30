@@ -60,6 +60,7 @@ public final class ClientHallEcho {
         var mc=Minecraft.getInstance();
         if (!eligible(mc)) { clear(); return; }
         var pose=event.getPoseStack();
+        if (pose==null) return;
         var camera=event.getCamera().getPosition();
         var buffers=mc.renderBuffers().bufferSource();
         double height=HallEchoLogic.tileHeight(age);
