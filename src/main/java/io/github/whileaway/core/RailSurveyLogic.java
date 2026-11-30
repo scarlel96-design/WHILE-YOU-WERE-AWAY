@@ -52,6 +52,35 @@ public final class RailSurveyLogic {
         return (mask & COMPLETE_MASK) == COMPLETE_MASK;
     }
 
+    // Independent item evidence: two visible lamp states per facility.
+    public static final int LAMP_MASK = 15;
+
+    public static int lampFlag(Observation site, boolean lit) {
+        return switch (site) {
+            case SIGNAL_OFFICE -> lit ? 2 : 1;
+            case MAINTENANCE_PASSAGE -> lit ? 8 : 4;
+            case NONE -> 0;
+        };
+    }
+
+    public static int recordLamp(int oldMask, Observation site, boolean lit) {
+        return (oldMask | lampFlag(site, lit)) & LAMP_MASK;
+    }
+
+    public static boolean lampsCompared(int mask) {
+        return (mask & LAMP_MASK) == LAMP_MASK;
+    }
+
+    public static String lampStatus(int mask, Observation site) {
+        if (site == Observation.NONE) return "none";
+        int off = lampFlag(site, false);
+        int on = lampFlag(site, true);
+        if ((mask & (off | on)) == (off | on)) return "both";
+        if ((mask & off) != 0) return "off";
+        if ((mask & on) != 0) return "on";
+        return "none";
+    }
+
     /** Eight horizontal sectors. This is a direction hint, not GPS. */
     public static String direction(int dx, int dz) {
         if (dx == 0 && dz == 0) return "here";
