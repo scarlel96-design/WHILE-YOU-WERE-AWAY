@@ -36,6 +36,11 @@ for key in ('record.whileaway.warning.3','story.whileaway.rail_survey.station_tr
         check(key in data and len(data[key].strip())>60,
               'non-kit discovery hint '+lang+':'+key)
 
+for suffix in ('first_sign','instructions','recorded','repeat','summary','state.none','state.off','state.on','state.both','compare'):
+    key='story.whileaway.rail_survey.lamp.'+suffix
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(key in data and bool(data[key].strip()),'lamp observation '+lang+':'+key)
+
 vanilla=None
 for p in (ROOT/'src/main/java').rglob('*.java'):
     for key in re.findall(r'Component\.translatable\("([a-zA-Z0-9_.]+)"',p.read_text(encoding='utf-8')):
