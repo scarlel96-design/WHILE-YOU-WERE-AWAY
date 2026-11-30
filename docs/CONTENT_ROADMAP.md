@@ -74,3 +74,7 @@ R05 (PR #10) is a separate branch from R04: Linux/Windows 133/133 GameTests each
 ## 7. 2026-11-30 V2-04 integrated field echo candidate
 
 R07 combines the R05 worldgen survey and R06 field experiment in a separate candidate, preserving the two original PRs. R05 reported real candidate observations: 36, one passage start and physical signature, no office starts. R06 Linux/Windows logs each confirm 135/135 GameTests; Linux assets 10,908. R07 adds a private, item-transition-gated atmospheric knock with a text equivalent after the second contrasting passage lamp observation. No causal lore claim or campaign gate. Combined CI is pending. GAP-010 and human experience remain OPEN/NOT TESTED. See [R07](work/V2-04-R07.md). Overall content percentage remains UNKNOWN.
+
+## 8. 2026-11-30 V2-04 passage approach candidate
+
+R07 combined CI passed: Linux/Windows 135/135 each, 10,910 asset assertions; actual 36 placement samples repeated with the same single passage signature. R08 adds per-candidate placement and layout/terrain/biome replay evidence plus a kit-independent, natural passage entry–interior–return atmosphere event. No new structure or dimension; no danger or physical geometry change. Combined CI pending; GAP-010 OPEN. See [R08](work/V2-04-R08.md). Overall completion remains UNKNOWN.
