@@ -67,6 +67,21 @@ public final class RailSurveyLogic {
         return (oldMask | lampFlag(site, lit)) & LAMP_MASK;
     }
 
+    /** Trigger only when a passage reading completes its two-state observation. */
+    public static boolean passageEcho(int before, int after, Observation site) {
+        int old = before & LAMP_MASK;
+        int next = after & LAMP_MASK;
+        int passage = lampFlag(Observation.MAINTENANCE_PASSAGE, false)
+                | lampFlag(Observation.MAINTENANCE_PASSAGE, true);
+        int added = next ^ old;
+        return site == Observation.MAINTENANCE_PASSAGE
+                && (old & passage) != 0
+                && (old & passage) != passage
+                && (next & passage) == passage
+                && (old & next) == old
+                && (added == 4 || added == 8);
+    }
+
     public static boolean lampsCompared(int mask) {
         return (mask & LAMP_MASK) == LAMP_MASK;
     }
