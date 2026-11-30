@@ -82,4 +82,20 @@ class RailSurveyLogicTest {
                 RailSurveyLogic.Observation.NONE, false));
         assertFalse(RailSurveyLogic.lampsCompared(0x8000));
     }
+
+    @Test
+    void passageEchoOnlyOnOneNewContrastingReading() {
+        var passage = RailSurveyLogic.Observation.MAINTENANCE_PASSAGE;
+        for (int before = 0; before < 16; before++) {
+            for (int after = 0; after < 16; after++) {
+                for (var site : RailSurveyLogic.Observation.values()) {
+                    boolean expected = site == passage
+                            && ((before & 12) == 4 || (before & 12) == 8)
+                            && after == (before | 12);
+                    assertEquals(expected, RailSurveyLogic.passageEcho(before, after, site),
+                            "before=" + before + " after=" + after + " site=" + site);
+                }
+            }
+        }
+    }
 }
