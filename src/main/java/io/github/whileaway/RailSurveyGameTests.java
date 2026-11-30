@@ -109,7 +109,16 @@ public final class RailSurveyGameTests {
         ((LeverBlock)Blocks.LEVER).pull(level.getBlockState(lever), level, lever, null);
         var next = RailLampObservation.inspect(level, lamp);
         h.assertTrue(next != null && next.lit() != first.lit(), "second actual reading");
+        int before = RailSurveyKit.lampObservations(notebook);
+        var lampState = level.getBlockState(lamp);
         h.assertTrue(RailSurveyKit.rememberLamp(notebook, next), "contrasting passage state");
+        int after = RailSurveyKit.lampObservations(notebook);
+        h.assertTrue(RailSurveyLogic.passageEcho(before, after, next.site()),
+                "actual contrasting passage reading qualifies for private echo");
+        h.assertTrue(!RailSurveyLogic.passageEcho(after, after, next.site()),
+                "repeat cannot trigger another echo");
+        h.assertTrue(level.getBlockState(lamp).equals(lampState),
+                "observation and echo decision do not edit equipment");
         h.assertTrue(RailSurveyKit.lampObservations(notebook) == 12, "only passage bits set");
         level.setBlock(lever, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         h.assertTrue(RailLampObservation.inspect(level, lamp) == null, "damaged equipment rejected");
