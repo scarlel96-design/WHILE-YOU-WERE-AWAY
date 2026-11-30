@@ -1,6 +1,7 @@
 package io.github.whileaway;
 
 import java.io.IOException;
+import io.github.whileaway.content.RailSiteStructure;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
@@ -69,6 +70,18 @@ public final class RailWorldgenBatch {
                 var candidate = placement.getPotentialStructureChunk(level.getSeed(),
                         region[0] * placement.spacing(), region[1] * placement.spacing());
                 if (!visited.add(candidate.toLong())) throw new IllegalStateException("Duplicate candidate");
+                // Replay the candidate with the same generator and seed, without placing blocks.
+                var generator = level.getChunkSource().getGenerator();
+                var context = new Structure.GenerationContext(level.registryAccess(), generator,
+                        generator.getBiomeSource(), level.getChunkSource().randomState(),
+                        level.getStructureManager(), level.getSeed(), candidate, level,
+                        target.biomes()::contains);
+                boolean placementAllowed = placement.isStructureChunk(
+                        level.getChunkSource().getGeneratorState(), candidate.x, candidate.z);
+                if (!(target instanceof RailSiteStructure rail)) {
+                    throw new IllegalStateException("Unexpected rail structure class");
+                }
+                String layoutOutcome = rail.diagnosticOutcome(context);
                 // Request a FULL chunk from the real Overworld generator.
                 LevelChunk chunk = level.getChunk(candidate.x, candidate.z);
                 var start = chunk.getStartForStructure(target);
@@ -89,6 +102,10 @@ public final class RailWorldgenBatch {
                         + " chunk=" + candidate.x + "," + candidate.z
                         + " biome=" + biome + " start=" + (valid ? 1 : 0)
                         + " physical=" + (physical ? 1 : 0));
+                System.out.println("RAIL_BATCH_DIAGNOSTIC seed=" + level.getSeed()
+                        + " type=" + type + " region=" + region[0] + "," + region[1]
+                        + " placement=" + (placementAllowed ? "ALLOWED" : "REJECTED")
+                        + " layout=" + layoutOutcome);
             }
         }
     }
