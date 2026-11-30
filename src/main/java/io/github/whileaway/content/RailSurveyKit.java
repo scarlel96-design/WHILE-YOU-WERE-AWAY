@@ -31,6 +31,7 @@ public final class RailSurveyKit extends Item {
     public static final int SEARCH_RADIUS_CHUNKS = 6;
     private static final int COOLDOWN_TICKS = 300;
     private static final String OBSERVATIONS_KEY = "whileawayRailObservations";
+    private static final String LAMPS_KEY = "whileawayRailLampObservations";
 
     public RailSurveyKit(Properties properties) {
         super(properties);
@@ -51,6 +52,30 @@ public final class RailSurveyKit extends Item {
         return true;
     }
 
+    public static int lampObservations(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                .copyTag().getInt(LAMPS_KEY) & RailSurveyLogic.LAMP_MASK;
+    }
+
+    public static boolean rememberLamp(ItemStack stack, RailLampObservation.Reading reading) {
+        if (reading == null || reading.site() == Observation.NONE
+                || (observations(stack) & RailSurveyLogic.flag(reading.site())) == 0) return false;
+        int before = lampObservations(stack);
+        int after = RailSurveyLogic.recordLamp(before, reading.site(), reading.lit());
+        if (before == after) return false;
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(LAMPS_KEY, after));
+        return true;
+    }
+
+    private static Component lampSummary(ItemStack stack) {
+        int mask = lampObservations(stack);
+        return Component.translatable("story.whileaway.rail_survey.lamp.summary",
+                Component.translatable("story.whileaway.rail_survey.lamp.state."
+                        + RailSurveyLogic.lampStatus(mask, Observation.SIGNAL_OFFICE)),
+                Component.translatable("story.whileaway.rail_survey.lamp.state."
+                        + RailSurveyLogic.lampStatus(mask, Observation.MAINTENANCE_PASSAGE)));
+    }
+
     /** Read only a real sign's front text. Invalid or altered signs give no fact. */
     public static Observation readSign(Level level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof SignBlockEntity sign)) {
@@ -67,7 +92,30 @@ public final class RailSurveyKit extends Item {
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
         Observation observed = readSign(context.getLevel(), context.getClickedPos());
-        if (observed == Observation.NONE) return InteractionResult.PASS;
+        if (observed == Observation.NONE) {
+            var reading = RailLampObservation.inspect(player.serverLevel(), context.getClickedPos());
+            if (reading == null) return InteractionResult.PASS;
+            ItemStack notebook = context.getItemInHand();
+            if ((observations(notebook) & RailSurveyLogic.flag(reading.site())) == 0) {
+                player.displayClientMessage(Component.translatable(
+                        "story.whileaway.rail_survey.lamp.first_sign"), false);
+                return InteractionResult.SUCCESS;
+            }
+            int previous = lampObservations(notebook);
+            boolean added = rememberLamp(notebook, reading);
+            player.displayClientMessage(Component.translatable(
+                    added ? "story.whileaway.rail_survey.lamp.recorded"
+                          : "story.whileaway.rail_survey.lamp.repeat",
+                    Component.translatable("story.whileaway.rail_survey.lamp.state."
+                            + (reading.lit() ? "on" : "off"))), false);
+            player.displayClientMessage(lampSummary(notebook), false);
+            if (added && !RailSurveyLogic.lampsCompared(previous)
+                    && RailSurveyLogic.lampsCompared(lampObservations(notebook))) {
+                player.displayClientMessage(Component.translatable(
+                        "story.whileaway.rail_survey.lamp.compare"), false);
+            }
+            return InteractionResult.SUCCESS;
+        }
 
         ItemStack stack = context.getItemInHand();
         int before = observations(stack);
@@ -79,6 +127,10 @@ public final class RailSurveyKit extends Item {
         };
         player.displayClientMessage(Component.translatable(added
                 ? key : "story.whileaway.rail_survey.already"), false);
+        if (added) {
+            player.displayClientMessage(Component.translatable(
+                    "story.whileaway.rail_survey.lamp.instructions"), false);
+        }
         if (added && !RailSurveyLogic.complete(before)
                 && RailSurveyLogic.complete(observations(stack))) {
             player.displayClientMessage(
@@ -92,6 +144,14 @@ public final class RailSurveyKit extends Item {
             Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer server)) {
+            return InteractionResultHolder.success(stack);
+        }
+        if (player.isShiftKeyDown()) {
+            server.displayClientMessage(lampSummary(stack), false);
+            if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
+                server.displayClientMessage(Component.translatable(
+                        "story.whileaway.rail_survey.lamp.compare"), false);
+            }
             return InteractionResultHolder.success(stack);
         }
         if (player.getCooldowns().isOnCooldown(this)) {
