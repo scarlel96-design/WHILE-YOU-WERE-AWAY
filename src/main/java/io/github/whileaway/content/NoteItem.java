@@ -30,7 +30,7 @@ public final class NoteItem extends WrittenBookItem {
             Component.translatable("record.whileaway." + kind + ".2"));
         if ("warning".equals(kind)) {
             return List.of(first, second,
-                Filterable.passThrough(Component.translatable("record.whileaway.warning.3")));
+                Filterable.<Component>passThrough(Component.translatable("record.whileaway.warning.3")));
         }
         return List.of(first, second);
     }
