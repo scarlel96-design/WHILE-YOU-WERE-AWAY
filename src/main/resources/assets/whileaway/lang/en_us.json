@@ -132,5 +132,7 @@
   "story.whileaway.rail_survey.lamp.state.on": "lit",
   "story.whileaway.rail_survey.lamp.state.both": "both states observed",
   "story.whileaway.rail_survey.lamp.compare": "Both sites have been observed lit and dark. Lamp states alone do not explain 16 versus 17 or establish a connection. Look for other traces.",
-  "story.whileaway.rail_survey.passage_echo": "A brief knock seems to come from below. The lamp has not changed."
+  "story.whileaway.rail_survey.passage_echo": "A brief knock seems to come from below. The lamp has not changed.",
+  "story.whileaway.passage.approach.steps": "Another set of footsteps echoes from the stairs. The way back has not changed.",
+  "story.whileaway.passage.approach.returned": "You are back at the stairs. The passage looks as it did before."
 }
