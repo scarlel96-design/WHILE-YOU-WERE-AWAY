@@ -126,6 +126,27 @@ public final class RailWorldgenProbe {
         return false;
     }
 
+    static boolean containsWaitingHall(ServerLevel level, StructureStart start) {
+        for (var piece : start.getPieces()) {
+            var box = piece.getBoundingBox();
+            if (!bounded(box.getXSpan(), box.getYSpan(), box.getZSpan())) continue;
+            int magma = 0, repeated = 0;
+            var cursor = new BlockPos.MutableBlockPos();
+            for (int x = box.minX(); x <= box.maxX(); x++) {
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                    for (int y = box.minY(); y <= box.maxY(); y++) {
+                        cursor.set(x, y, z);
+                        if (level.getBlockState(cursor).is(Blocks.MAGMA_BLOCK)) magma++;
+                        if (level.getBlockEntity(cursor) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
+                                && sign.getFrontText().getMessage(0, false).getString().equals("02")) repeated++;
+                    }
+                }
+            }
+            if (magma >= 15 && repeated >= 2) return true;
+        }
+        return false;
+    }
+
     private static boolean bounded(int x, int y, int z) {
         return x > 0 && z > 0 && y > 0 && x <= 32 && z <= 32 && y <= 24;
     }
