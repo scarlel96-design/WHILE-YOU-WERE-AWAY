@@ -95,6 +95,9 @@ public final class WhileAway {
             }));
         });
         NeoForge.EVENT_BUS.register(new StoryEvents());
+        if (System.getProperty("whileaway.railBatchDir") != null) {
+            NeoForge.EVENT_BUS.register(new RailWorldgenBatch());
+        }
         NeoForge.EVENT_BUS.register(new OpeningEvents());
         NeoForge.EVENT_BUS.register(new CityDistrict());
         NeoForge.EVENT_BUS.register(new CityHorror());
