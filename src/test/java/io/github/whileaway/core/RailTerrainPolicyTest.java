@@ -1,0 +1,71 @@
+package io.github.whileaway.core;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class RailTerrainPolicyTest {
+    @Test
+    void acceptsFlatTerrainAfterExactlyTwentyFivePairedSamples() {
+        int[] calls = {0};
+        var result = RailTerrainPolicy.assess(
+                10, 20, 19, 17,
+                (x, z) -> { calls[0]++; return 70; },
+                (x, z) -> { calls[0]++; return 70; });
+
+        assertEquals(RailTerrainPolicy.Outcome.ACCEPTED, result.outcome());
+        assertTrue(result.accepted());
+        assertEquals(25, result.samplesChecked());
+        assertEquals(50, calls[0]);
+    }
+
+    @Test
+    void classifiesMismatchedHeightmapsWithoutCallingThemWater() {
+        var result = RailTerrainPolicy.assess(0, 0, 19, 17,
+                (x, z) -> 70,
+                (x, z) -> 69);
+
+        assertEquals(RailTerrainPolicy.Outcome.HEIGHTMAP_MISMATCH, result.outcome());
+        assertEquals(1, result.samplesChecked());
+        assertFalse(result.accepted());
+    }
+
+    @Test
+    void retainsTwoBlockReliefThreshold() {
+        var accepted = RailTerrainPolicy.assess(0, 0, 19, 17,
+                (x, z) -> 70 + x / 9,
+                (x, z) -> 70 + x / 9);
+        var rejected = RailTerrainPolicy.assess(0, 0, 19, 17,
+                (x, z) -> 70 + x / 6,
+                (x, z) -> 70 + x / 6);
+
+        assertEquals(RailTerrainPolicy.Outcome.ACCEPTED, accepted.outcome());
+        assertEquals(RailTerrainPolicy.Outcome.RELIEF_REJECTED, rejected.outcome());
+        assertTrue(rejected.samplesChecked() >= 1);
+        assertTrue(rejected.samplesChecked() <= 25);
+    }
+
+    @Test
+    void rejectsOversizedFootprintsBeforeQueryingHeightmaps() {
+        int[] calls = {0};
+        var result = RailTerrainPolicy.assess(0, 0, 34, 17,
+                (x, z) -> { calls[0]++; return 70; },
+                (x, z) -> { calls[0]++; return 70; });
+
+        assertEquals(RailTerrainPolicy.Outcome.FOOTPRINT_REJECTED, result.outcome());
+        assertEquals(0, result.samplesChecked());
+        assertEquals(0, calls[0]);
+    }
+
+    @Test
+    void preservesSurfaceThenFloorQueryOrderAndShortCircuit() {
+        StringBuilder order = new StringBuilder();
+        var result = RailTerrainPolicy.assess(0, 0, 19, 17,
+                (x, z) -> { order.append("S"); return 71; },
+                (x, z) -> { order.append("F"); return 70; });
+
+        assertEquals("SF", order.toString());
+        assertEquals(RailTerrainPolicy.Outcome.HEIGHTMAP_MISMATCH, result.outcome());
+        assertEquals(1, result.samplesChecked());
+    }
+}
