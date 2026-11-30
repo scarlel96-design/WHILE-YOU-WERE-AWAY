@@ -121,5 +121,15 @@
   "story.whileaway.rail_survey.direction.north": "north",
   "story.whileaway.rail_survey.direction.northeast": "northeast",
   "record.whileaway.warning.3": "Field-round addendum\n\nLook for a high signal beam on the surface and steps descending into a shallow cutting. Do not assume old rail facilities share an unbroken track.\n\nCompare the numbers on their work signs. No explanation of a mismatch was recorded.",
-  "story.whileaway.rail_survey.station_trail": "Old station round note: a high signal beam and maintenance steps below a cutting. Compare the work signs yourself. A physical link between the sites has not been established."
+  "story.whileaway.rail_survey.station_trail": "Old station round note: a high signal beam and maintenance steps below a cutting. Compare the work signs yourself. A physical link between the sites has not been established.",
+  "story.whileaway.rail_survey.lamp.first_sign": "Transcribe the nearby S-04 sign into the notebook first.",
+  "story.whileaway.rail_survey.lamp.instructions": "Operate the nearby lever and use the notebook on the copper bulb. Record both its dark and lit states.",
+  "story.whileaway.rail_survey.lamp.recorded": "Lamp observation: %s.",
+  "story.whileaway.rail_survey.lamp.repeat": "Lamp state already recorded: %s.",
+  "story.whileaway.rail_survey.lamp.summary": "Lamp observations — signal office: %s / maintenance passage: %s",
+  "story.whileaway.rail_survey.lamp.state.none": "unrecorded",
+  "story.whileaway.rail_survey.lamp.state.off": "dark",
+  "story.whileaway.rail_survey.lamp.state.on": "lit",
+  "story.whileaway.rail_survey.lamp.state.both": "both states observed",
+  "story.whileaway.rail_survey.lamp.compare": "Both sites have been observed lit and dark. Lamp states alone do not explain 16 versus 17 or establish a connection. Look for other traces."
 }
