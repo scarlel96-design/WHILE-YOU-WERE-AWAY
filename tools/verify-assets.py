@@ -31,6 +31,11 @@ for p in R.rglob('*.json'):
 ko=json.loads((R/'assets/whileaway/lang/ko_kr.json').read_text(encoding='utf-8'))
 en=json.loads((R/'assets/whileaway/lang/en_us.json').read_text(encoding='utf-8'))
 check(ko.keys()==en.keys(),'language parity')
+for key in ('record.whileaway.warning.3','story.whileaway.rail_survey.station_trail'):
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(key in data and len(data[key].strip())>60,
+              'non-kit discovery hint '+lang+':'+key)
+
 vanilla=None
 for p in (ROOT/'src/main/java').rglob('*.java'):
     for key in re.findall(r'Component\.translatable\("([a-zA-Z0-9_.]+)"',p.read_text(encoding='utf-8')):

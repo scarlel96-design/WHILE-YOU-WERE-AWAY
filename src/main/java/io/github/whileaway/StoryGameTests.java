@@ -93,7 +93,14 @@ public final class StoryGameTests {
     public static void bookComponentsResolve(GameTestHelper h) {
         var book=WhileAway.WARNING_BOOK.get().getDefaultInstance();
         var pages=book.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
-        h.assertTrue(pages!=null&&pages.pages().size()==2,"localized book pages");h.succeed();
+        h.assertTrue(pages!=null&&pages.pages().size()==3,
+            "new warning books retain two original pages and add optional rail clue");
+        for(var item:java.util.List.of(WhileAway.EVACUATION_BOOK.get(),WhileAway.PERSONAL_BOOK.get())) {
+            var other=item.getDefaultInstance().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+            h.assertTrue(other!=null&&other.pages().size()==2,
+                "unrelated books retain their original two-page contract");
+        }
+        h.succeed();
     }
     @GameTest(template="empty")
     public static void schemaOneMigrates(GameTestHelper h) {

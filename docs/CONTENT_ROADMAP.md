@@ -66,3 +66,7 @@
 - **엔딩:** 준비와 선택의 인과·플레이어 숙련 존중·후일담·월드 지속성.
 
 위 게이트의 "품질"은 구현 여부와 별도로 인간 평가에서 확인한다. 프로그램이 실행된 사실만으로 공포·감동·미감을 확인했다고 주장하지 않는다.
+
+## 6. 2026-11-30 V2-04 candidate continuation
+
+R01–R04 are submitted as cumulative unmerged PRs #6–#9. R04 HEAD `7f7afbc38e6a3a79427e1483d1f1088ade78721a` has successful Linux and Windows CI. The survey notebook and alternative station hints are implementation candidates, not integrated releases. R05 adds an opt-in dedicated-server placement survey: three seeds, 36 facility-specific candidates. New execution evidence is pending. GAP-010 and human discovery remain open. See [V2-04-R05](work/V2-04-R05.md). No change to the campaign scope or completion percentage.

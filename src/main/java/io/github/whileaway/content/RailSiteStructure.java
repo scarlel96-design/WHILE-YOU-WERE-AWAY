@@ -3,6 +3,7 @@ package io.github.whileaway.content;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import io.github.whileaway.WhileAway;
+import io.github.whileaway.core.RailTerrainPolicy;
 import java.util.Optional;
 import java.util.function.IntBinaryOperator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -36,18 +37,15 @@ public final class RailSiteStructure extends Structure {
         return Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder)));
     }
 
-    public static boolean terrainFits(BoundingBox box,IntBinaryOperator surface,IntBinaryOperator solidFloor){
-        if(box.getXSpan()>32||box.getZSpan()>32)return false;
-        int low=Integer.MAX_VALUE,high=Integer.MIN_VALUE;
-        for(int ix=0;ix<5;ix++)for(int iz=0;iz<5;iz++){
-            int x=box.minX()+ix*(box.getXSpan()-1)/4;
-            int z=box.minZ()+iz*(box.getZSpan()-1)/4;
-            int y=surface.applyAsInt(x,z);
-            if(y!=solidFloor.applyAsInt(x,z))return false;
-            low=Math.min(low,y);high=Math.max(high,y);
-            if(high-low>2)return false;
-        }
-        return true;
+    public static RailTerrainPolicy.Assessment terrainAssessment(
+            BoundingBox box, IntBinaryOperator surface, IntBinaryOperator solidFloor) {
+        return RailTerrainPolicy.assess(
+            box.minX(), box.minZ(), box.getXSpan(), box.getZSpan(), surface, solidFloor);
+    }
+
+    public static boolean terrainFits(
+            BoundingBox box, IntBinaryOperator surface, IntBinaryOperator solidFloor) {
+        return terrainAssessment(box, surface, solidFloor).accepted();
     }
 
     @Override public StructureType<?> type(){return WhileAway.RAIL_SITE.get();}
