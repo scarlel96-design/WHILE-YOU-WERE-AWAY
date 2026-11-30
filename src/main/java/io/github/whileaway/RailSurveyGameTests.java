@@ -1,6 +1,10 @@
 package io.github.whileaway;
 
 import io.github.whileaway.content.RailSurveyKit;
+import io.github.whileaway.content.RailLampObservation;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.Rotation;
 import io.github.whileaway.core.RailSurveyLogic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -52,5 +56,66 @@ public final class RailSurveyGameTests {
         helper.assertTrue(RailSurveyLogic.complete(RailSurveyKit.observations(notebook)),
                 "comparison unlocked without story progression");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void rotatedOfficeLampSupportsTwoActualReadings(GameTestHelper h) {
+        var level = h.getLevel();
+        var origin = h.absolutePos(new BlockPos(20, 1, 2));
+        var template = level.getStructureManager().get(WhileAway.id("rail_signal_office")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level, origin, origin,
+                new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),
+                level.getRandom(), Block.UPDATE_ALL), "office placed");
+        var lamp = origin.offset(-6, 1, 7);
+        var lever = origin.offset(-6, 1, 6);
+        var initial = RailLampObservation.inspect(level, lamp);
+        h.assertTrue(initial != null && initial.site() == RailSurveyLogic.Observation.SIGNAL_OFFICE,
+                "rotated original equipment identified");
+        ItemStack notebook = new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        h.assertTrue(!RailSurveyKit.rememberLamp(notebook, initial), "sign is required first");
+        RailSurveyKit.remember(notebook, RailSurveyLogic.Observation.SIGNAL_OFFICE);
+        var blockBefore = level.getBlockState(lamp);
+        h.assertTrue(RailSurveyKit.rememberLamp(notebook, initial), "first reading");
+        h.assertTrue(!RailSurveyKit.rememberLamp(notebook, initial), "duplicate ignored");
+        h.assertTrue(level.getBlockState(lamp).equals(blockBefore), "reading does not edit lamp");
+        ((LeverBlock)Blocks.LEVER).pull(level.getBlockState(lever), level, lever, null);
+        var next = RailLampObservation.inspect(level, lamp);
+        h.assertTrue(next != null && next.lit() != initial.lit(), "actual lever changes lamp");
+        h.assertTrue(RailSurveyKit.rememberLamp(notebook, next), "contrasting reading");
+        h.assertTrue(RailSurveyLogic.lampStatus(RailSurveyKit.lampObservations(notebook.copy()),
+                RailSurveyLogic.Observation.SIGNAL_OFFICE).equals("both"), "copied notebook preserves both");
+        h.assertTrue(!RailSurveyLogic.lampsCompared(RailSurveyKit.lampObservations(notebook)),
+                "office alone does not complete comparison");
+        h.assertTrue(RailSurveyKit.observations(notebook) == RailSurveyLogic.OFFICE_FLAG,
+                "original sign data unchanged");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void passageLampRequiresIntactLocalEquipment(GameTestHelper h) {
+        var level = h.getLevel();
+        var origin = h.absolutePos(new BlockPos(1, 1, 1));
+        var template = level.getStructureManager().get(WhileAway.id("rail_maintenance_passage")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level, origin, origin, new StructurePlaceSettings(),
+                level.getRandom(), Block.UPDATE_ALL), "passage placed");
+        var lamp = origin.offset(10, 1, 8);
+        var lever = origin.offset(10, 1, 7);
+        var first = RailLampObservation.inspect(level, lamp);
+        h.assertTrue(first != null && first.site() == RailSurveyLogic.Observation.MAINTENANCE_PASSAGE,
+                "actual passage equipment identified");
+        ItemStack notebook = new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        RailSurveyKit.remember(notebook, RailSurveyLogic.Observation.MAINTENANCE_PASSAGE);
+        h.assertTrue(RailSurveyKit.rememberLamp(notebook, first), "first reading");
+        ((LeverBlock)Blocks.LEVER).pull(level.getBlockState(lever), level, lever, null);
+        var next = RailLampObservation.inspect(level, lamp);
+        h.assertTrue(next != null && next.lit() != first.lit(), "second actual reading");
+        h.assertTrue(RailSurveyKit.rememberLamp(notebook, next), "contrasting passage state");
+        h.assertTrue(RailSurveyKit.lampObservations(notebook) == 12, "only passage bits set");
+        level.setBlock(lever, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        h.assertTrue(RailLampObservation.inspect(level, lamp) == null, "damaged equipment rejected");
+        h.assertTrue(RailSurveyKit.lampObservations(notebook) == 12, "prior observations preserved");
+        h.assertTrue(RailSurveyKit.lampObservations(new ItemStack(WhileAway.RAIL_SURVEY_KIT.get())) == 0,
+                "another notebook is blank");
+        h.succeed();
     }
 }
