@@ -1,3 +1,13 @@
+# Current GPT handoff / entrypoint — 2026-11-30
+
+**START HERE:** [docs/START_HERE.md](docs/START_HERE.md) is the memory-independent project entrypoint. Read its linked canon, architecture, work rules and latest state before coding.
+
+**LATEST USER OPERATION DECISION (2026-11-30):** GPT is the primary implementer and Codex is used only for bounded exceptions to conserve Codex capacity. This replaces the older 2026-11-02 'Codex-only main implementation line' *staffing* instruction. Preserve all existing canon, storage integrity, world-protection, CI, branch/PR and user playtest safeguards. Apply new instructions to future work without retroactive acceptance changes.
+
+**STATUS:** The new handoff documents are documentation only. They do not implement V2-04, certify a build, establish release readiness or supersede [docs/DESIGN_V05.md](docs/DESIGN_V05.md).
+
+---
+
 # Latest continuity rule — 2026-11-02
 
 **Full attached-session audit (86 turn pairs):** Read `docs/HISTORICAL_SESSION_AUDIT_20260909_0916.md` and `docs/REQUIREMENTS_TRACEABILITY.md` (55 actual IDs). Keep GAP-007–009 open. Do not revive superseded support-agent staffing. No retroactive V2-03 scope change.
