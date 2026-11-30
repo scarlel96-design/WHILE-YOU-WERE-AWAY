@@ -119,5 +119,7 @@
   "story.whileaway.rail_survey.direction.west": "서쪽",
   "story.whileaway.rail_survey.direction.northwest": "북서쪽",
   "story.whileaway.rail_survey.direction.north": "북쪽",
-  "story.whileaway.rail_survey.direction.northeast": "북동쪽"
+  "story.whileaway.rail_survey.direction.northeast": "북동쪽",
+  "record.whileaway.warning.3": "현장 순회 덧글\n\n지상의 높은 신호 가로보와 낮은 절개지의 계단을 찾아볼 것. 오래된 철도 시설이라도 같은 선로에 이어졌다고 단정하지 말 것.\n\n작업 표지의 번호를 직접 비교해 달라. 그 차이가 무엇을 뜻하는지는 적혀 있지 않다.",
+  "story.whileaway.rail_survey.station_trail": "역의 오래된 순회 메모: 높은 신호 가로보, 절개지 아래의 정비 계단. 두 곳의 작업 표지를 직접 대조하자. 같은 선로에 연결됐다는 증거는 없다."
 }
