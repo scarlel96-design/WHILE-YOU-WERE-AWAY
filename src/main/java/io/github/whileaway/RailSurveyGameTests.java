@@ -127,4 +127,37 @@ public final class RailSurveyGameTests {
                 "another notebook is blank");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void passageApproachRecognizesOriginalAndRotatedGeometry(GameTestHelper h) {
+        var level = h.getLevel();
+        var template = level.getStructureManager()
+                .get(WhileAway.id("rail_maintenance_passage")).orElseThrow();
+        var origin = h.absolutePos(new BlockPos(1, 1, 1));
+        h.assertTrue(template.placeInWorld(level, origin, origin, new StructurePlaceSettings(),
+                level.getRandom(), Block.UPDATE_ALL), "original passage placed");
+        var box = new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                origin.getX(), origin.getY(), origin.getZ(),
+                origin.getX()+16, origin.getY()+8, origin.getZ()+20);
+        var site = PassageApproachEvents.inspect(level, box);
+        h.assertTrue(site != null && site.entrance().equals(origin.offset(8,4,1))
+                && site.sign().equals(origin.offset(10,1,12)), "original geometry");
+        var stair = site.entrance().below();
+        level.setBlock(stair, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        h.assertTrue(PassageApproachEvents.inspect(level, box) == null, "missing stair cancels");
+        // Reuse the fixture space to test the rotated template, without adding a second world.
+        var rotatedOrigin = origin.offset(20,0,0);
+        h.assertTrue(template.placeInWorld(level, rotatedOrigin, rotatedOrigin,
+                new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),
+                level.getRandom(), Block.UPDATE_ALL), "rotated passage placed");
+        var rotatedBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                rotatedOrigin.getX()-20, rotatedOrigin.getY(), rotatedOrigin.getZ(),
+                rotatedOrigin.getX(), rotatedOrigin.getY()+8, rotatedOrigin.getZ()+16);
+        var rotatedSite = PassageApproachEvents.inspect(level, rotatedBox);
+        h.assertTrue(rotatedSite != null
+                && rotatedSite.entrance().equals(rotatedOrigin.offset(-1,4,8))
+                && rotatedSite.sign().equals(rotatedOrigin.offset(-12,1,10)),
+                "rotated geometry");
+        h.succeed();
+    }
 }
