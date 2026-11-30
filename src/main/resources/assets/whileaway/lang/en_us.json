@@ -119,5 +119,7 @@
   "story.whileaway.rail_survey.direction.west": "west",
   "story.whileaway.rail_survey.direction.northwest": "northwest",
   "story.whileaway.rail_survey.direction.north": "north",
-  "story.whileaway.rail_survey.direction.northeast": "northeast"
+  "story.whileaway.rail_survey.direction.northeast": "northeast",
+  "record.whileaway.warning.3": "Field-round addendum\n\nLook for a high signal beam on the surface and steps descending into a shallow cutting. Do not assume old rail facilities share an unbroken track.\n\nCompare the numbers on their work signs. No explanation of a mismatch was recorded.",
+  "story.whileaway.rail_survey.station_trail": "Old station round note: a high signal beam and maintenance steps below a cutting. Compare the work signs yourself. A physical link between the sites has not been established."
 }
