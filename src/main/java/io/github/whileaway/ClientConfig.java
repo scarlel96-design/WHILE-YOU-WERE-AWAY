@@ -2,10 +2,11 @@ package io.github.whileaway;
 import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CINEMATIC_OVERLAY;
+    public static final ModConfigSpec.BooleanValue CINEMATIC_OVERLAY, HALL_SPATIAL_EFFECTS;
     static {
         var b=new ModConfigSpec.Builder();
         CINEMATIC_OVERLAY=b.comment("Subtle scene edge shading/captions. No forced camera, strobe or control lock.").define("cinematicOverlay",true);
+        HALL_SPATIAL_EFFECTS=b.comment("Draw the optional waiting hall ceiling illusion. Never changes blocks or collision.").define("hallSpatialEffects",true);
         SPEC=b.build();
     }
     private ClientConfig() {}
