@@ -68,7 +68,11 @@ public final class FoldedFigure extends Monster implements GeoEntity {
         if(!(level() instanceof ServerLevel level))return;
         if(!bound()){discard();return;}
         var player=level.getServer().getPlayerList().getPlayer(witness);
-        if(!eligible(level,player) || HallEchoEvents.zone(site,player.blockPosition())==io.github.whileaway.core.HallEchoLogic.Zone.OUTSIDE
+        if(!eligible(level,player)){discard();return;}
+        var zone=HallEchoEvents.zone(site,player.blockPosition());
+        if(zone==io.github.whileaway.core.HallEchoLogic.Zone.OUTSIDE
+                || zone==io.github.whileaway.core.HallEchoLogic.Zone.END_A
+                || zone==io.github.whileaway.core.HallEchoLogic.Zone.END_B
                 || !withinCenter() || (age%10==0&&!intact(level))){discard();return;}
         age++;
         boolean visible=hasLineOfSight(player);
