@@ -90,3 +90,7 @@ R09 verified Linux/Windows 139/139 each, 17,143 asset assertions and determinist
 ## 11. 2026-12-01 V2-04 waiting hall pressure candidate
 
 R10 actual CI passed Linux/Windows 141/141 each, 17,146 asset assertions and deterministic NBT reproduction. Natural survey retains 54 candidates, one passage and one hall physical signature. R11 adds a single warned server-side 2 HP generic damage request inside the marked yellow boundary during the existing hall anomaly; 40-tick grace, retreat cancellation, health/peaceful/encounters/geometry guards, server opt-out and no extra damage on the two aisles. Existing magma damage is separate. No new monster, NBT, terrain, story-save or packet change. Four JUnit and two GameTests added; new CI and actual player damage delivery pending. GAP-010 OPEN. [R11](work/V2-04-R11.md).
+
+## 12. 2026-12-01 V2-04 folded figure candidate
+
+R11 actual CI passed Linux/Windows 143/143 each, 17,149 asset assertions and 54 natural candidates with passage/hall signatures. R12 adds a distinct short-lived no-save hall creature, separate mesh/atlas and four animated poses, warning/approach/windup/retreat rules, one melee attempt, and an optional variant mutually exclusive with the same visit pressure pulse. Two JUnit and two GameTests added including a mock-player damage adapter test. New CI pending; real connected player, pathfinding, appearance, audio and human experience NOT TESTED. GAP-010 OPEN. [R12](work/V2-04-R12.md).
