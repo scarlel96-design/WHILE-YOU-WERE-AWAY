@@ -1,6 +1,7 @@
 package io.github.whileaway;
 
 import io.github.whileaway.core.HallEchoLogic;
+import io.github.whileaway.entity.FoldedFigure;
 import io.github.whileaway.core.HallPressureLogic;
 import io.github.whileaway.core.HallEchoLogic.*;
 import java.util.HashMap;
@@ -117,7 +118,37 @@ public final class HallEchoEvents {
     private static boolean pressureEligible(ServerPlayer p, Site site) {
         return basePressureEligible(p) && pressureBoundaryIntact(p.serverLevel(),site)
                 && p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),
-                        m->m.getTarget()==p).isEmpty();
+                        m->m.getTarget()==p || m instanceof FoldedFigure).isEmpty();
+    }
+
+    /** No automatic biome spawning. Offer a single optional variant during a hall visit. */
+    private static boolean tryFigure(ServerPlayer p,Site site) {
+        if(!StoryConfig.HALL_FIGURE.get() || !StoryConfig.ENCOUNTERS.get()
+                || p.serverLevel().getDifficulty()==Difficulty.PEACEFUL
+                || !HallPressureLogic.healthEligible(p.getHealth())
+                || p.getAbilities().invulnerable || p.isInvulnerable()
+                || !pressureBoundaryIntact(p.serverLevel(),site)
+                || !p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),
+                    m->m.getTarget()==p || m instanceof FoldedFigure).isEmpty()
+                || p.getRandom().nextInt(3)!=0) return false;
+        var level=p.serverLevel();
+        for(int along:new int[]{-3,3}) {
+            var at=at(site,0,1,along);
+            if(!loaded(level,at) || p.blockPosition().distSqr(at)<16
+                    || !level.getBlockState(at).isAir()
+                    || !level.getBlockState(at.above()).isAir()
+                    || !level.getBlockState(at.above(2)).isAir()
+                    || !level.getBlockState(at.below()).isCollisionShapeFullBlock(level,at.below())) continue;
+            var figure=WhileAway.FOLDED_FIGURE.get().create(level);
+            if(figure==null)return false;
+            figure.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);
+            if(!level.noCollision(figure)||!level.isUnobstructed(figure)
+                    || !level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                         figure.getBoundingBox()).isEmpty()) continue;
+            figure.bind(p.getUUID(),site);
+            if(level.addFreshEntity(figure))return true;
+        }
+        return false;
     }
 
     private static Site locate(ServerLevel level, BlockPos pos) {
@@ -187,7 +218,11 @@ public final class HallEchoEvents {
             visits.put(id,new Visit(null,state,pos,pressure)); return;
         }
         var result=HallEchoLogic.step(state,zone(site,pos),p.serverLevel().getGameTime());
-        if(result.cue()==Cue.START) pressure=HallPressureLogic.initial();
+        if(result.cue()==Cue.START) {
+            pressure=HallPressureLogic.initial();
+            if(tryFigure(p,site))pressure=HallPressureLogic.step(pressure,false,false,
+                    p.serverLevel().getGameTime()).state();
+        }
         if(result.state().phase()!=Phase.ACTIVE) pressure=HallPressureLogic.initial();
         switch(result.cue()) {
             case WARNING -> {
