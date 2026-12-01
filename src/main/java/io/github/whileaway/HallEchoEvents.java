@@ -30,6 +30,7 @@ public final class HallEchoEvents {
     public record Site(BlockPos center, boolean longZ) {}
     private record Visit(Site site, State state, BlockPos last, HallPressureLogic.State pressure) {}
     private final Map<UUID, Visit> visits = new HashMap<>();
+    private final Map<UUID, FoldedFigure> figures = new HashMap<>();
 
     private static boolean loaded(ServerLevel level, BlockPos p) {
         return level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) != null;
@@ -127,7 +128,7 @@ public final class HallEchoEvents {
     }
 
     /** No automatic biome spawning. Offer a single optional variant during a hall visit. */
-    private static boolean tryFigure(ServerPlayer p,Site site) {
+    private static FoldedFigure tryFigure(ServerPlayer p,Site site) {
         if(!StoryConfig.HALL_FIGURE.get() || !StoryConfig.ENCOUNTERS.get()
                 || p.serverLevel().getDifficulty()==Difficulty.PEACEFUL
                 || !HallPressureLogic.healthEligible(p.getHealth())
@@ -135,7 +136,7 @@ public final class HallEchoEvents {
                 || !pressureBoundaryIntact(p.serverLevel(),site)
                 || !p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),
                     m->m.getTarget()==p || m instanceof FoldedFigure).isEmpty()
-                || p.getRandom().nextInt(3)!=0) return false;
+                || p.getRandom().nextInt(3)!=0) return null;
         var level=p.serverLevel();
         for(int along:new int[]{-3,3}) {
             var at=at(site,0,1,along);
@@ -145,15 +146,20 @@ public final class HallEchoEvents {
                     || !level.getBlockState(at.above(2)).isAir()
                     || !level.getBlockState(at.below()).isCollisionShapeFullBlock(level,at.below())) continue;
             var figure=WhileAway.FOLDED_FIGURE.get().create(level);
-            if(figure==null)return false;
+            if(figure==null)return null;
             figure.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);
             if(!level.noCollision(figure)||!level.isUnobstructed(figure)
                     || !level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
                          figure.getBoundingBox()).isEmpty()) continue;
             figure.bind(p.getUUID(),site);
-            if(level.addFreshEntity(figure))return true;
+            if(level.addFreshEntity(figure))return figure;
         }
-        return false;
+        return null;
+    }
+
+    private void cancelFigure(UUID owner) {
+        var figure=figures.remove(owner);
+        if(figure!=null && !figure.isRemoved())figure.endVisit();
     }
 
     private static Site locate(ServerLevel level, BlockPos pos) {
@@ -181,12 +187,26 @@ public final class HallEchoEvents {
     }
 
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event) {
-        visits.remove(event.getEntity().getUUID());
+        var id=event.getEntity().getUUID();
+        cancelFigure(id);
+        visits.remove(id);
     }
 
     @SubscribeEvent public void tick(PlayerTickEvent.Post event) {
         if(!(event.getEntity() instanceof ServerPlayer p)) return;
         UUID id=p.getUUID(); var pos=p.blockPosition();
+        var figure=figures.get(id);
+        if(figure!=null){
+            var visit=visits.get(id);
+            if(figure.isRemoved())figures.remove(id);
+            else if(visit==null || visit.state().phase()!=Phase.ACTIVE
+                    || visit.site()==null || !p.isAlive() || p.isSleeping() || p.isCreative()
+                    || p.isSpectator() || !p.level().dimension().equals(Level.OVERWORLD)
+                    || p.level()!=figure.level() || figure.expiredAt(p.serverLevel().getGameTime())
+                    || pos.distSqr(visit.last())>64
+                    || zone(visit.site(),pos)==Zone.OUTSIDE || zone(visit.site(),pos)==Zone.END_A
+                    || zone(visit.site(),pos)==Zone.END_B)cancelFigure(id);
+        }
         if(p.tickCount%10!=0) {
             // Check retreat every tick during the grace period, without scanning chunks.
             var visit=visits.get(id);
@@ -216,6 +236,7 @@ public final class HallEchoEvents {
         if(site==null || !site.equals(old.site()) || pos.distSqr(old.last())>64) {
             var cancelled=HallEchoLogic.cancel(state);
             if(cancelled.cue()==Cue.STOP && old.site()!=null) send(p,old.site(),false);
+            cancelFigure(id);
             state=cancelled.state();
             pressure=HallPressureLogic.initial();
         }
@@ -225,10 +246,17 @@ public final class HallEchoEvents {
         var result=HallEchoLogic.step(state,zone(site,pos),p.serverLevel().getGameTime());
         if(result.cue()==Cue.START) {
             pressure=HallPressureLogic.initial();
-            if(tryFigure(p,site))pressure=HallPressureLogic.step(pressure,false,false,
-                    p.serverLevel().getGameTime()).state();
+            cancelFigure(id);
+            var spawned=tryFigure(p,site);
+            if(spawned!=null){
+                figures.put(id,spawned);
+                pressure=HallPressureLogic.step(pressure,false,false,p.serverLevel().getGameTime()).state();
+            }
         }
-        if(result.state().phase()!=Phase.ACTIVE) pressure=HallPressureLogic.initial();
+        if(result.state().phase()!=Phase.ACTIVE){
+            cancelFigure(id);
+            pressure=HallPressureLogic.initial();
+        }
         switch(result.cue()) {
             case WARNING -> {
                 StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.center().above(5),.35f);
