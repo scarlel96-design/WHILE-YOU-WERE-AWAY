@@ -98,3 +98,7 @@ R11 actual CI passed Linux/Windows 143/143 each, 17,149 asset assertions and 54 
 ## 13. 2026-12-01 V2-04 folded figure lifecycle candidate
 
 R12 actual CI passed Linux/Windows 145/145 each, 17,187 asset assertions and 54 natural candidates, including mock-player pressure damage. R13 adds absolute expiry, visit-owned creature cancellation, bounded path acceptance, push prevention, final melee rechecks and progressive warning/windup animation. Five GameTests cover real placement and mock-player shared behavior, synthetic path guards, ownership, serialization and expiry; new CI pending. Connected multiplayer, actual chunk unload, natural visit full pursuit, client rendering, load and human experience NOT TESTED. Original audio and further location content deferred. GAP-010 OPEN. [R13](work/V2-04-R13.md).
+
+## 14. 2026-12-01 V2-04 observation annex candidate
+
+R13 actual CI passed Linux/Windows 150/150 each, 17,188 asset assertions and 54 natural candidates with passage/hall signatures. R14 adds a distinct 13×6×15 observation annex with paired sealed booths, contradictory same-time records, vanilla switchable lights, two valid alignment solutions and a notebook-local comparison cue. Adds original 0.5-second figure_unfold Vorbis warning with silent decode and remote SHA256 verification. Three GameTests and one JUnit method, deterministic annex NBT, 72 candidate survey, retained old terrain protections. New CI pending; client interaction, sound quality, natural annex discovery NOT TESTED. GAP-010 OPEN. [R14](work/V2-04-R14.md).
