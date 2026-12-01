@@ -145,5 +145,12 @@
   "entity.whileaway.folded_figure": "Folded Figure",
   "story.whileaway.figure.warning": "The figure begins to unfold. Retreat beyond the yellow boundary.",
   "story.whileaway.figure.windup": "The figure spreads its arms. Move out of reach.",
-  "story.whileaway.figure.withdraw": "The figure withdraws. This threat has ended."
+  "story.whileaway.figure.withdraw": "The figure withdraws. This threat has ended.",
+  "story.whileaway.annex.occupied": "Record 03, 06:10: OCCUPIED. The window record is noted.",
+  "story.whileaway.annex.empty": "Record 03, 06:10: EMPTY. A different record bears the same time.",
+  "story.whileaway.annex.instructions": "Use either lever to match the two lamps, then inspect a lamp with the notebook.",
+  "story.whileaway.annex.first_records": "Record both window signs with the notebook first.",
+  "story.whileaway.annex.recorded": "This annex alignment is already recorded.",
+  "story.whileaway.annex.mismatch": "The lamps differ. Set both on or both off.",
+  "story.whileaway.annex.match": "The lamps match. A knock comes from inside the sealed booth. Its cause is unknown."
 }
