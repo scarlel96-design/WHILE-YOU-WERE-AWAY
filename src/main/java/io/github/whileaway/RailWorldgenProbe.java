@@ -147,6 +147,32 @@ public final class RailWorldgenProbe {
         return false;
     }
 
+    static boolean containsObservationAnnex(ServerLevel level, StructureStart start) {
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            if(!bounded(box.getXSpan(),box.getYSpan(),box.getZSpan()))continue;
+            int bulbs=0,levers=0;boolean occupied=false,empty=false;
+            var p=new BlockPos.MutableBlockPos();
+            for(int x=box.minX();x<=box.maxX();x++)
+                for(int z=box.minZ();z<=box.maxZ();z++)
+                    for(int y=box.minY();y<=box.maxY();y++){
+                        p.set(x,y,z);
+                        var state=level.getBlockState(p);
+                        if(state.is(Blocks.COPPER_BULB))bulbs++;
+                        if(state.is(Blocks.LEVER))levers++;
+                        if(level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
+                                && sign.getFrontText().getMessage(0,false).getString().equals("03")
+                                && sign.getFrontText().getMessage(1,false).getString().equals("06:10")){
+                            var status=sign.getFrontText().getMessage(2,false).getString();
+                            occupied|=status.equals("OCCUPIED");
+                            empty|=status.equals("EMPTY");
+                        }
+                    }
+            if(bulbs>=2&&levers>=2&&occupied&&empty)return true;
+        }
+        return false;
+    }
+
     private static boolean bounded(int x, int y, int z) {
         return x > 0 && z > 0 && y > 0 && x <= 32 && z <= 32 && y <= 24;
     }
