@@ -137,7 +137,12 @@ public final class HallEchoEvents {
                 || !p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),
                     m->m.getTarget()==p || m instanceof FoldedFigure).isEmpty()
                 || p.getRandom().nextInt(3)!=0) return null;
-        var level=p.serverLevel();
+        return spawnFigure(p,site);
+    }
+
+    /** Shared placement adapter. Caller owns the encounter selection and eligibility decision. */
+    static FoldedFigure spawnFigure(net.minecraft.world.entity.player.Player p,Site site) {
+        if(!(p.level() instanceof ServerLevel level))return null;
         for(int along:new int[]{-3,3}) {
             var at=at(site,0,1,along);
             if(!loaded(level,at) || p.blockPosition().distSqr(at)<16
