@@ -105,12 +105,17 @@ public final class HallEchoEvents {
         return true;
     }
 
-    private static boolean pressureEligible(ServerPlayer p, Site site) {
-        return StoryConfig.HALL_PRESSURE.get() && StoryConfig.ENCOUNTERS.get()
+    private static boolean basePressureEligible(ServerPlayer p) {
+        return p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
+                && p.level().dimension().equals(Level.OVERWORLD)
+                && StoryConfig.HALL_PRESSURE.get() && StoryConfig.ENCOUNTERS.get()
                 && p.serverLevel().getDifficulty()!=Difficulty.PEACEFUL
                 && HallPressureLogic.healthEligible(p.getHealth())
-                && !p.getAbilities().invulnerable && !p.isInvulnerable()
-                && pressureBoundaryIntact(p.serverLevel(),site)
+                && !p.getAbilities().invulnerable && !p.isInvulnerable();
+    }
+
+    private static boolean pressureEligible(ServerPlayer p, Site site) {
+        return basePressureEligible(p) && pressureBoundaryIntact(p.serverLevel(),site)
                 && p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),
                         m->m.getTarget()==p).isEmpty();
     }
@@ -144,8 +149,25 @@ public final class HallEchoEvents {
     }
 
     @SubscribeEvent public void tick(PlayerTickEvent.Post event) {
-        if(!(event.getEntity() instanceof ServerPlayer p) || p.tickCount%10!=0) return;
+        if(!(event.getEntity() instanceof ServerPlayer p)) return;
         UUID id=p.getUUID(); var pos=p.blockPosition();
+        if(p.tickCount%10!=0) {
+            // Check retreat every tick during the grace period, without scanning chunks.
+            var visit=visits.get(id);
+            if(visit!=null && visit.site()!=null
+                    && visit.pressure().phase()==HallPressureLogic.Phase.WARNED) {
+                boolean eligible=basePressureEligible(p);
+                boolean inside=pressureZone(visit.site(),pos);
+                if(!eligible || !inside) {
+                    var cancelled=HallPressureLogic.step(visit.pressure(),eligible,inside,
+                            p.serverLevel().getGameTime());
+                    visits.put(id,new Visit(visit.site(),visit.state(),visit.last(),cancelled.state()));
+                    if(cancelled.cue()==HallPressureLogic.Cue.EVADED)
+                        p.displayClientMessage(Component.translatable("story.whileaway.hall.pressure.evaded"),true);
+                }
+            }
+            return;
+        }
         var old=visits.getOrDefault(id,new Visit(null,HallEchoLogic.initial(),pos,HallPressureLogic.initial()));
         Site site=null;
         if(p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
@@ -191,7 +213,9 @@ public final class HallEchoEvents {
             switch(hazard.cue()) {
                 case WARNING -> {
                     StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.center().above(5),.6f);
-                    p.displayClientMessage(Component.translatable("story.whileaway.hall.pressure.warning"),true);
+                    var warning=Component.translatable("story.whileaway.hall.pressure.warning");
+                    p.displayClientMessage(warning,false);
+                    p.displayClientMessage(warning,true);
                 }
                 case STRIKE -> {
                     // Keep normal vanilla damage hooks, immunity and armor behavior.
