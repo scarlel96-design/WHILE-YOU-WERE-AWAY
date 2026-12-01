@@ -137,5 +137,9 @@
   "story.whileaway.passage.approach.returned": "계단에 다시 도착했다. 통로는 처음과 같은 모습이다.",
   "story.whileaway.hall.warning": "천장 위에서 짧은 노크가 들린다. 양쪽 통로와 출구로 돌아갈 수 있다.",
   "story.whileaway.hall.anomaly": "중앙 천장 일부가 내려오는 듯 보인다. 고온 바닥을 피하고 양쪽 통로를 이용하자.",
-  "story.whileaway.hall.recovery": "이상한 천장 형상이 사라진다."
+  "story.whileaway.hall.recovery": "이상한 천장 형상이 사라진다.",
+  "story.whileaway.hall.pressure.warning": "중앙 노란 경계에 압력이 쌓인다. 2초 안에 경계 밖으로 이동하자.",
+  "story.whileaway.hall.pressure.hit": "중앙에서 압력 충격이 발생했다.",
+  "story.whileaway.hall.pressure.resolved": "압력 충격이 끝났다.",
+  "story.whileaway.hall.pressure.evaded": "경계에서 벗어났다. 이번 압력 충격은 사라졌다."
 }
