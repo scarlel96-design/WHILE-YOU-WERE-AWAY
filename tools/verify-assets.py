@@ -125,6 +125,23 @@ for b in geo['bones']:
     for cube in b.get('cubes',[]):
         u,v=cube['uv'];x,y,z=cube['size']
         check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'UV inside atlas')
+figure_geo=json.loads((R/'assets/whileaway/geo/folded_figure.geo.json').read_text())['minecraft:geometry'][0]
+figure_bones={b['name'] for b in figure_geo['bones']}
+check(len(figure_bones)==len(figure_geo['bones']),'figure unique bones')
+for b in figure_geo['bones']:
+    check(not b.get('parent') or b['parent'] in figure_bones,'figure parent exists')
+    for c in b.get('cubes',[]):
+        u,v=c['uv'];x,y,z=c['size']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'figure UV within atlas')
+figure_animations=json.loads((R/'assets/whileaway/animations/folded_figure.animation.json').read_text())['animations']
+check(set(figure_animations)=={'animation.folded_figure.'+n for n in ('idle','warning','walk','windup')},'figure four animation states')
+for a in figure_animations.values():
+    check(set(a['bones'])<=figure_bones,'figure animation bones')
+raw=(R/'assets/whileaway/textures/entity/folded_figure.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n','figure PNG signature')
+check(struct.unpack('>II',raw[16:24])==(128,128),'figure atlas dimensions')
+check(json.loads((R/'data/whileaway/loot_table/entities/folded_figure.json').read_text())['pools']==[],'figure has no loot')
+check('entity.whileaway.folded_figure' in ko,'figure localized entity')
 if len(sys.argv)>1:
     with zipfile.ZipFile(sys.argv[1]) as archive:
         for p in R.rglob('*'):
