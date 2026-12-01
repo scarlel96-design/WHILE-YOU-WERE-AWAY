@@ -33,6 +33,10 @@ public final class AnnexNotebook {
     }
     public static boolean read(ServerPlayer player,ItemStack notebook,BlockPos clicked){
         if(!player.isAlive()||player.isSpectator())return false;
+        var state=player.serverLevel().getBlockState(clicked);
+        if(!state.is(net.minecraft.world.level.block.Blocks.COPPER_BULB)
+                && !(player.serverLevel().getBlockEntity(clicked) instanceof net.minecraft.world.level.block.entity.SignBlockEntity))
+            return false;
         var site=AnnexObservation.locate(player.serverLevel(),clicked);
         if(site==null)return false;
         int before=flags(notebook,site), sign=AnnexObservation.signAt(site,clicked);
