@@ -1,6 +1,7 @@
 package io.github.whileaway;
 
 import io.github.whileaway.core.HallEchoLogic;
+import io.github.whileaway.core.HallPressureLogic;
 import io.github.whileaway.core.HallEchoLogic.*;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,6 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -20,10 +24,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** Read-only natural hall recognition and player-local presentation. */
+/** Natural hall recognition, local presentation and bounded survival pressure. */
 public final class HallEchoEvents {
     public record Site(BlockPos center, boolean longZ) {}
-    private record Visit(Site site, State state, BlockPos last) {}
+    private record Visit(Site site, State state, BlockPos last, HallPressureLogic.State pressure) {}
     private final Map<UUID, Visit> visits = new HashMap<>();
 
     private static boolean loaded(ServerLevel level, BlockPos p) {
@@ -85,6 +89,32 @@ public final class HallEchoEvents {
         return Zone.ROOM;
     }
 
+    public static boolean pressureZone(Site site, BlockPos p) {
+        int across=site.longZ()?p.getX()-site.center().getX():p.getZ()-site.center().getZ();
+        int along=site.longZ()?p.getZ()-site.center().getZ():p.getX()-site.center().getX();
+        return HallPressureLogic.inside(across,along,p.getY()-site.center().getY());
+    }
+
+    /** Require the complete, visible perimeter before any extra hazard is possible. */
+    public static boolean pressureBoundaryIntact(ServerLevel level, Site site) {
+        for(int a=-3;a<=3;a++) for(int l=-2;l<=2;l++) {
+            if(Math.abs(a)!=3 && Math.abs(l)!=2) continue;
+            var floor=at(site,a,0,l);
+            if(!loaded(level,floor) || !level.getBlockState(floor).is(Blocks.YELLOW_CONCRETE)) return false;
+        }
+        return true;
+    }
+
+    private static boolean pressureEligible(ServerPlayer p, Site site) {
+        return StoryConfig.HALL_PRESSURE.get() && StoryConfig.ENCOUNTERS.get()
+                && p.serverLevel().getDifficulty()!=Difficulty.PEACEFUL
+                && HallPressureLogic.healthEligible(p.getHealth())
+                && !p.getAbilities().invulnerable && !p.isInvulnerable()
+                && pressureBoundaryIntact(p.serverLevel(),site)
+                && p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),
+                        m->m.getTarget()==p).isEmpty();
+    }
+
     private static Site locate(ServerLevel level, BlockPos pos) {
         var target=level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                 .get(WhileAway.id("repeated_waiting_hall"));
@@ -116,7 +146,7 @@ public final class HallEchoEvents {
     @SubscribeEvent public void tick(PlayerTickEvent.Post event) {
         if(!(event.getEntity() instanceof ServerPlayer p) || p.tickCount%10!=0) return;
         UUID id=p.getUUID(); var pos=p.blockPosition();
-        var old=visits.getOrDefault(id,new Visit(null,HallEchoLogic.initial(),pos));
+        var old=visits.getOrDefault(id,new Visit(null,HallEchoLogic.initial(),pos,HallPressureLogic.initial()));
         Site site=null;
         if(p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
                 && p.level().dimension().equals(Level.OVERWORLD)) {
@@ -124,16 +154,19 @@ public final class HallEchoEvents {
             if(site!=null && (!StoryStorage.available(p.getServer()) || SceneRecovery.busy(p))) site=null;
         }
         var state=old.state();
+        var pressure=old.pressure();
         if(site==null || !site.equals(old.site()) || pos.distSqr(old.last())>64) {
             var cancelled=HallEchoLogic.cancel(state);
             if(cancelled.cue()==Cue.STOP && old.site()!=null) send(p,old.site(),false);
             state=cancelled.state();
+            pressure=HallPressureLogic.initial();
         }
         if(site==null) {
-            visits.put(id,new Visit(null,state,pos)); return;
+            visits.put(id,new Visit(null,state,pos,pressure)); return;
         }
         var result=HallEchoLogic.step(state,zone(site,pos),p.serverLevel().getGameTime());
-        visits.put(id,new Visit(site,result.state(),pos));
+        if(result.cue()==Cue.START) pressure=HallPressureLogic.initial();
+        if(result.state().phase()!=Phase.ACTIVE) pressure=HallPressureLogic.initial();
         switch(result.cue()) {
             case WARNING -> {
                 StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.center().above(5),.35f);
@@ -148,6 +181,33 @@ public final class HallEchoEvents {
                 p.displayClientMessage(Component.translatable("story.whileaway.hall.recovery"),true);
             }
             case NONE -> {}
+        }
+        if(result.state().phase()==Phase.ACTIVE) {
+            var hazard=HallPressureLogic.step(pressure,pressureEligible(p,site),
+                    pressureZone(site,pos),p.serverLevel().getGameTime());
+            pressure=hazard.state();
+            // Consume the pulse before any damage callback can reenter game code.
+            visits.put(id,new Visit(site,result.state(),pos,pressure));
+            switch(hazard.cue()) {
+                case WARNING -> {
+                    StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.center().above(5),.6f);
+                    p.displayClientMessage(Component.translatable("story.whileaway.hall.pressure.warning"),true);
+                }
+                case STRIKE -> {
+                    // Keep normal vanilla damage hooks, immunity and armor behavior.
+                    if(pressureEligible(p,site) && pressureZone(site,p.blockPosition())) {
+                        boolean hit=p.hurt(p.damageSources().generic(),HallPressureLogic.DAMAGE);
+                        StoryEvents.sound(p,SoundEvents.ANVIL_LAND,SoundSource.BLOCKS,site.center().above(5),.45f);
+                        p.displayClientMessage(Component.translatable(hit
+                                ? "story.whileaway.hall.pressure.hit"
+                                : "story.whileaway.hall.pressure.resolved"),true);
+                    }
+                }
+                case EVADED -> p.displayClientMessage(Component.translatable("story.whileaway.hall.pressure.evaded"),true);
+                case NONE -> {}
+            }
+        } else {
+            visits.put(id,new Visit(site,result.state(),pos,pressure));
         }
     }
 }
