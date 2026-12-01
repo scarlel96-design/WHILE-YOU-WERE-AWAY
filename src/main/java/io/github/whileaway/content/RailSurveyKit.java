@@ -93,6 +93,8 @@ public final class RailSurveyKit extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (AnnexNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         Observation observed = readSign(context.getLevel(), context.getClickedPos());
         if (observed == Observation.NONE) {
             var reading = RailLampObservation.inspect(player.serverLevel(), context.getClickedPos());
