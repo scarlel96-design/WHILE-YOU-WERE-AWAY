@@ -195,6 +195,38 @@ neoForge {
             systemProperty 'whileaway.evidence', file('evidence/stability').absolutePath
         }
         server { server(); programArgument '--nogui' }
+        railBatch {
+            server()
+            programArgument '--nogui'
+            def seed = providers.gradleProperty('railBatchSeed').orElse('203').get()
+            def invocation = java.util.UUID.randomUUID().toString()
+            def directory = file("build/rail-batch/" + invocation)
+            gameDirectory = directory
+            systemProperty 'whileaway.railBatchDir', directory.absolutePath
+            systemProperty 'whileaway.railBatchSeed', seed
+            tasks.matching { it.name == 'runRailBatch' }.configureEach {
+                doFirst {
+                    if (!(seed in ['203', '1482', '81057'])) {
+                        throw new GradleException('Use one of the three fixed survey seeds.')
+                    }
+                    if (providers.gradleProperty('railBatchAcceptEula').orElse('false').get() != 'true') {
+                        throw new GradleException('Accept the Minecraft EULA explicitly before running this server.')
+                    }
+                    directory.mkdirs()
+                    if (new File(directory, 'world').exists() || new File(directory, '.rail-batch').exists()) {
+                        throw new GradleException('Survey directory is not fresh.')
+                    }
+                    new File(directory, 'eula.txt').setText('eula=true\n', 'UTF-8')
+                    new File(directory, 'server.properties').setText(
+                        'level-name=world\nlevel-seed=' + seed +
+                        '\nlevel-type=minecraft:normal\ngenerate-structures=true\n' +
+                        'server-ip=127.0.0.1\nserver-port=25565\nwhite-list=true\n' +
+                        'online-mode=true\nview-distance=3\nsimulation-distance=3\n' +
+                        'max-tick-time=-1\n', 'UTF-8')
+                    new File(directory, '.rail-batch').setText(seed + '\n', 'UTF-8')
+                }
+            }
+        }
         gameTestServer {
             type = 'gameTestServer'
             // GameTests reserve durable actors. Each invocation needs an independent world,
