@@ -97,6 +97,10 @@ public final class StoryEvents {
     @SubscribeEvent public void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("whileaway")
             .then(Commands.literal("debug").requires(s->Boolean.getBoolean("whileaway.debug")&&s.hasPermission(2))
+                .then(Commands.literal("worldgen").requires(s->Boolean.getBoolean("whileaway.worldgenProbe"))
+                    .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0,RailWorldgenProbe.MAX_RADIUS_CHUNKS))
+                        .executes(c->RailWorldgenProbe.run(c.getSource().getPlayerOrException(),
+                            com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"radius")))))
                 .then(Commands.literal("load").executes(c->{
                     var status=StoryStorage.status(c.getSource().getServer().overworld().getDataStorage());
                     c.getSource().sendSuccess(()->Component.literal(status==null?"STORY_LOAD not_attempted":status.diagnostic()),false);return 1;

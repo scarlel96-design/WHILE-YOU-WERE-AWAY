@@ -1,0 +1,179 @@
+package io.github.whileaway;
+
+import java.util.ArrayList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+
+/**
+ * Opt-in developer probe. Generates only a bounded region in a disposable world.
+ * Never enable this command on an existing player save.
+ */
+public final class RailWorldgenProbe {
+    public static final int MAX_RADIUS_CHUNKS = 4;
+
+    private RailWorldgenProbe() {}
+
+    public static int run(ServerPlayer player, int radius) {
+        if (!Boolean.getBoolean("whileaway.debug")
+                || !Boolean.getBoolean("whileaway.worldgenProbe")
+                || !player.serverLevel().dimension().equals(Level.OVERWORLD)
+                || radius < 0 || radius > MAX_RADIUS_CHUNKS) {
+            return 0;
+        }
+
+        ServerLevel level = player.serverLevel();
+        var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Structure office = registry.get(WhileAway.id("rail_signal_office"));
+        Structure passage = registry.get(WhileAway.id("rail_maintenance_passage"));
+        if (office == null || passage == null) {
+            player.sendSystemMessage(Component.literal("WORLDGEN_PROBE missing registered rail structure"));
+            return 0;
+        }
+
+        int chunkX = player.chunkPosition().x;
+        int chunkZ = player.chunkPosition().z;
+        int scanned = 0;
+        var officeStarts = new ArrayList<StructureStart>();
+        var passageStarts = new ArrayList<StructureStart>();
+
+        // getChunk generates terrain. This command is intentionally opt-in and bounded.
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                LevelChunk chunk = level.getChunk(chunkX + dx, chunkZ + dz);
+                scanned++;
+                StructureStart a = chunk.getStartForStructure(office);
+                StructureStart b = chunk.getStartForStructure(passage);
+                if (a != null && a.isValid()) {
+                    officeStarts.add(a);
+                    System.out.println("WORLDGEN_START seed=" + level.getSeed()
+                            + " type=rail_signal_office chunk=" + (chunkX + dx) + "," + (chunkZ + dz));
+                }
+                if (b != null && b.isValid()) {
+                    passageStarts.add(b);
+                    System.out.println("WORLDGEN_START seed=" + level.getSeed()
+                            + " type=rail_maintenance_passage chunk=" + (chunkX + dx) + "," + (chunkZ + dz));
+                }
+            }
+        }
+
+        int officePlaced = 0;
+        int passagePlaced = 0;
+        for (StructureStart start : officeStarts) {
+            if (containsBeam(level, start)) officePlaced++;
+        }
+        for (StructureStart start : passageStarts) {
+            if (containsMaintenanceFurniture(level, start)) passagePlaced++;
+        }
+
+        String centerBiome = level.getBiome(player.blockPosition()).unwrapKey()
+                .map(key -> key.location().toString()).orElse("unknown");
+        String report = "WORLDGEN_PROBE seed=" + level.getSeed()
+                + " centerBiome=" + centerBiome
+                + " chunkCenter=" + chunkX + "," + chunkZ
+                + " radius=" + radius + " scanned=" + scanned
+                + " officeStarts=" + officeStarts.size()
+                + " officeBlocksFound=" + officePlaced
+                + " passageStarts=" + passageStarts.size()
+                + " passageBlocksFound=" + passagePlaced;
+        System.out.println(report);
+        player.sendSystemMessage(Component.literal(report));
+        return scanned;
+    }
+
+    static boolean containsBeam(ServerLevel level, StructureStart start) {
+        for (var piece : start.getPieces()) {
+            var box = piece.getBoundingBox();
+            if (!bounded(box.getXSpan(), box.getYSpan(), box.getZSpan())) continue;
+            var cursor = new BlockPos.MutableBlockPos();
+            for (int x = box.minX(); x <= box.maxX(); x++) {
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                    for (int y = box.minY(); y <= box.maxY(); y++) {
+                        if (level.getBlockState(cursor.set(x, y, z)).is(WhileAway.RAIL_BEAM.get())) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    static boolean containsMaintenanceFurniture(ServerLevel level, StructureStart start) {
+        for (var piece : start.getPieces()) {
+            var box = piece.getBoundingBox();
+            if (!bounded(box.getXSpan(), box.getYSpan(), box.getZSpan())) continue;
+            boolean table = false, barrel = false;
+            var cursor = new BlockPos.MutableBlockPos();
+            for (int x = box.minX(); x <= box.maxX(); x++) {
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                    for (int y = box.minY(); y <= box.maxY(); y++) {
+                        var state = level.getBlockState(cursor.set(x, y, z));
+                        if (state.is(Blocks.CRAFTING_TABLE)) table = true;
+                        if (state.is(Blocks.BARREL)) barrel = true;
+                        if (table && barrel) return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    static boolean containsWaitingHall(ServerLevel level, StructureStart start) {
+        for (var piece : start.getPieces()) {
+            var box = piece.getBoundingBox();
+            if (!bounded(box.getXSpan(), box.getYSpan(), box.getZSpan())) continue;
+            int magma = 0, repeated = 0;
+            var cursor = new BlockPos.MutableBlockPos();
+            for (int x = box.minX(); x <= box.maxX(); x++) {
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                    for (int y = box.minY(); y <= box.maxY(); y++) {
+                        cursor.set(x, y, z);
+                        if (level.getBlockState(cursor).is(Blocks.MAGMA_BLOCK)) magma++;
+                        if (level.getBlockEntity(cursor) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
+                                && sign.getFrontText().getMessage(0, false).getString().equals("02")) repeated++;
+                    }
+                }
+            }
+            if (magma >= 15 && repeated >= 2) return true;
+        }
+        return false;
+    }
+
+    static boolean containsObservationAnnex(ServerLevel level, StructureStart start) {
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            if(!bounded(box.getXSpan(),box.getYSpan(),box.getZSpan()))continue;
+            int bulbs=0,levers=0;boolean occupied=false,empty=false;
+            var p=new BlockPos.MutableBlockPos();
+            for(int x=box.minX();x<=box.maxX();x++)
+                for(int z=box.minZ();z<=box.maxZ();z++)
+                    for(int y=box.minY();y<=box.maxY();y++){
+                        p.set(x,y,z);
+                        var state=level.getBlockState(p);
+                        if(state.is(Blocks.COPPER_BULB))bulbs++;
+                        if(state.is(Blocks.LEVER))levers++;
+                        if(level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
+                                && sign.getFrontText().getMessage(0,false).getString().equals("03")
+                                && sign.getFrontText().getMessage(1,false).getString().equals("06:10")){
+                            var status=sign.getFrontText().getMessage(2,false).getString();
+                            occupied|=status.equals("OCCUPIED");
+                            empty|=status.equals("EMPTY");
+                        }
+                    }
+            if(bulbs>=2&&levers>=2&&occupied&&empty)return true;
+        }
+        return false;
+    }
+
+    private static boolean bounded(int x, int y, int z) {
+        return x > 0 && z > 0 && y > 0 && x <= 32 && z <= 32 && y <= 24;
+    }
+}
