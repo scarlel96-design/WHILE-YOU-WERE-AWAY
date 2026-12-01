@@ -31,6 +31,19 @@ for p in R.rglob('*.json'):
 ko=json.loads((R/'assets/whileaway/lang/ko_kr.json').read_text(encoding='utf-8'))
 en=json.loads((R/'assets/whileaway/lang/en_us.json').read_text(encoding='utf-8'))
 check(ko.keys()==en.keys(),'language parity')
+for key in ('record.whileaway.warning.3','story.whileaway.rail_survey.station_trail'):
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(key in data and len(data[key].strip())>60,
+              'non-kit discovery hint '+lang+':'+key)
+
+for suffix in ('first_sign','instructions','recorded','repeat','summary','state.none','state.off','state.on','state.both','compare'):
+    key='story.whileaway.rail_survey.lamp.'+suffix
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(key in data and bool(data[key].strip()),'lamp observation '+lang+':'+key)
+
+for lang,data in (('ko_kr',ko),('en_us',en)):
+    check(bool(data.get('story.whileaway.rail_survey.passage_echo','').strip()), 'passage echo text '+lang)
+
 vanilla=None
 for p in (ROOT/'src/main/java').rglob('*.java'):
     for key in re.findall(r'Component\.translatable\("([a-zA-Z0-9_.]+)"',p.read_text(encoding='utf-8')):
@@ -78,6 +91,33 @@ for name,extent in [('rail_signal_office',[19,10,17]),('rail_maintenance_passage
         check(0<=b['state']<len(site['palette']),'rail site palette')
     check(not site['entities'],'no actor embedded in optional structure')
     check(not any(p['Name'] in ['whileaway:station_anchor','whileaway:signal_relay'] for p in site['palette']),'optional site cannot impersonate story station')
+hall=readnbt(R/'data/whileaway/structure/repeated_waiting_hall.nbt')
+check(hall['size']==[15,7,19],'waiting hall extent')
+check(not hall['entities'],'no preplaced hall entities')
+hall_blocks={}
+for b in hall['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<hall['size'][i] for i in range(3)),'hall block bounds')
+    check(p not in hall_blocks,'hall unique position')
+    check(0<=b['state']<len(hall['palette']),'hall palette')
+    hall_blocks[p]=hall['palette'][b['state']]['Name']
+check(len(hall_blocks)==15*7*19,'complete hall volume')
+hazard={(x,0,z) for x in range(5,10) for z in range(8,11)}
+check({p for p,n in hall_blocks.items() if n=='minecraft:magma_block'}==hazard,'bounded visible hazard')
+for x in (2,3,11,12):
+    for z in range(1,18):
+        check(hall_blocks[x,0,z]=='minecraft:polished_andesite','safe aisle floor')
+        for y in (1,2):
+            check(hall_blocks[x,y,z]=='minecraft:air','safe aisle headroom')
+for z in (0,18):
+    for x in (6,7,8):
+        for y in (1,2):
+            check(hall_blocks[x,y,z]=='minecraft:air','open exit')
+for b in hall['blocks']:
+    if 'nbt' in b:
+        check(hall_blocks[tuple(b['pos'])]=='minecraft:oak_wall_sign','hall sign data only')
+        check(len(b['nbt']['front_text']['messages'])==4,'four sign lines')
+check(sum('nbt' in b for b in hall['blocks'])==8,'eight hall signs')
 texture=R/'assets/whileaway/textures/entity/wayfarer/workcoat-v2.png'
 raw=texture.read_bytes();check(raw[:8]==b'\x89PNG\r\n\x1a\n','original skin PNG')
 w,h=struct.unpack('>II',raw[16:24]);check(w==h and w>=128,'square original atlas')
@@ -85,6 +125,23 @@ for b in geo['bones']:
     for cube in b.get('cubes',[]):
         u,v=cube['uv'];x,y,z=cube['size']
         check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'UV inside atlas')
+figure_geo=json.loads((R/'assets/whileaway/geo/folded_figure.geo.json').read_text())['minecraft:geometry'][0]
+figure_bones={b['name'] for b in figure_geo['bones']}
+check(len(figure_bones)==len(figure_geo['bones']),'figure unique bones')
+for b in figure_geo['bones']:
+    check(not b.get('parent') or b['parent'] in figure_bones,'figure parent exists')
+    for c in b.get('cubes',[]):
+        u,v=c['uv'];x,y,z=c['size']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'figure UV within atlas')
+figure_animations=json.loads((R/'assets/whileaway/animations/folded_figure.animation.json').read_text())['animations']
+check(set(figure_animations)=={'animation.folded_figure.'+n for n in ('idle','warning','walk','windup')},'figure four animation states')
+for a in figure_animations.values():
+    check(set(a['bones'])<=figure_bones,'figure animation bones')
+raw=(R/'assets/whileaway/textures/entity/folded_figure.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n','figure PNG signature')
+check(struct.unpack('>II',raw[16:24])==(128,128),'figure atlas dimensions')
+check(json.loads((R/'data/whileaway/loot_table/entities/folded_figure.json').read_text())['pools']==[],'figure has no loot')
+check('entity.whileaway.folded_figure' in ko,'figure localized entity')
 if len(sys.argv)>1:
     with zipfile.ZipFile(sys.argv[1]) as archive:
         for p in R.rglob('*'):
