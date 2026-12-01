@@ -118,6 +118,42 @@ for b in hall['blocks']:
         check(hall_blocks[tuple(b['pos'])]=='minecraft:oak_wall_sign','hall sign data only')
         check(len(b['nbt']['front_text']['messages'])==4,'four sign lines')
 check(sum('nbt' in b for b in hall['blocks'])==8,'eight hall signs')
+annex=readnbt(R/'data/whileaway/structure/observation_annex.nbt')
+check(annex['size']==[13,6,15],'annex extent')
+check(not annex['entities'],'annex has no preplaced entities')
+annex_blocks={}
+for b in annex['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<annex['size'][i] for i in range(3)),'annex bounds')
+    check(p not in annex_blocks,'annex unique position')
+    check(0<=b['state']<len(annex['palette']),'annex palette')
+    annex_blocks[p]=(annex['palette'][b['state']],b.get('nbt'))
+check(len(annex_blocks)==13*6*15,'complete annex volume')
+for x,lit in ((4,'true'),(8,'false')):
+    state=annex_blocks[x,1,7][0]
+    check(state['Name']=='minecraft:copper_bulb' and state['Properties']=={'lit':lit,'powered':'false'},'opposite lamp state')
+for x,facing in ((5,'east'),(7,'west')):
+    state=annex_blocks[x,1,7][0]
+    check(state['Name']=='minecraft:lever' and state['Properties']=={'face':'wall','facing':facing,'powered':'false'},'independent lever state')
+for x,z,status in ((5,4,'OCCUPIED'),(7,10,'EMPTY')):
+    state,nbt=annex_blocks[x,2,z]
+    check(state['Name']=='minecraft:oak_wall_sign' and nbt is not None,'annex record sign')
+    check([json.loads(line)['text'] for line in nbt['front_text']['messages'][:3]]==['03','06:10',status],'record content')
+for z in range(15):
+    check(annex_blocks[6,0,z][0]['Name']=='minecraft:polished_andesite','annex route floor')
+    for y in (1,2,3):
+        check(annex_blocks[6,y,z][0]['Name']=='minecraft:air','annex route headroom')
+for x in (4,8):
+    for z in range(5,10):
+        for y in (2,3):
+            check(annex_blocks[x,y,z][0]['Name']=='minecraft:glass','observation window')
+for x in (5,6,7):
+    for z in (0,14):
+        for y in (1,2,3):
+            check(annex_blocks[x,y,z][0]['Name']=='minecraft:air','both annex exits open')
+for suffix in ('occupied','empty','instructions','first_records','recorded','mismatch','match'):
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(bool(data.get('story.whileaway.annex.'+suffix,'').strip()),'annex text '+lang+':'+suffix)
 texture=R/'assets/whileaway/textures/entity/wayfarer/workcoat-v2.png'
 raw=texture.read_bytes();check(raw[:8]==b'\x89PNG\r\n\x1a\n','original skin PNG')
 w,h=struct.unpack('>II',raw[16:24]);check(w==h and w>=128,'square original atlas')
