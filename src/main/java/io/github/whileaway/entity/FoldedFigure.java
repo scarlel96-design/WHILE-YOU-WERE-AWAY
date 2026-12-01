@@ -147,7 +147,7 @@ public final class FoldedFigure extends Monster implements GeoEntity {
     private void notifyPlayer(ServerPlayer player,Cue cue){
         switch(cue){
             case WARN -> {
-                StoryEvents.sound(player,SoundEvents.IRON_DOOR_CLOSE,SoundSource.HOSTILE,blockPosition(),.65f);
+                StoryEvents.sound(player,WhileAway.FIGURE_UNFOLD.get(),SoundSource.HOSTILE,blockPosition(),.65f);
                 var warning=Component.translatable("story.whileaway.figure.warning");
                 player.displayClientMessage(warning,false);
                 player.displayClientMessage(warning,true);
