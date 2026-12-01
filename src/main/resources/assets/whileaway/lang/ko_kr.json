@@ -144,5 +144,6 @@
   "story.whileaway.hall.pressure.evaded": "경계에서 벗어났다. 이번 압력 충격은 사라졌다.",
   "entity.whileaway.folded_figure": "접힌 형상",
   "story.whileaway.figure.warning": "형상이 몸을 펴기 시작한다. 노란 경계 밖으로 물러나자.",
-  "story.whileaway.figure.windup": "형상이 양팔을 펼친다. 거리를 벌리자."
+  "story.whileaway.figure.windup": "형상이 양팔을 펼친다. 거리를 벌리자.",
+  "story.whileaway.figure.withdraw": "형상이 물러났다. 이번 위협은 끝났다."
 }
