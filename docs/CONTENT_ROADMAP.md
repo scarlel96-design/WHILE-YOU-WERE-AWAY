@@ -86,3 +86,7 @@ R08 Linux/Windows 136/136 each and 10,912 asset assertions passed; 36 real place
 ## 10. 2026-12-01 V2-04 waiting hall ceiling echo candidate
 
 R09 verified Linux/Windows 139/139 each, 17,143 asset assertions and deterministic NBT reproduction. Natural survey 54 candidates: one passage and one hall with physical signatures, no office starts. R10 adds player-local warning, bounded overhead tile rendering and voluntary exit/recovery in the existing natural hall. No structure, terrain, collision, damage or story-save change. New packet and client option; combined CI pending and real client rendering NOT TESTED. GAP-010 OPEN. [R10](work/V2-04-R10.md).
+
+## 11. 2026-12-01 V2-04 waiting hall pressure candidate
+
+R10 actual CI passed Linux/Windows 141/141 each, 17,146 asset assertions and deterministic NBT reproduction. Natural survey retains 54 candidates, one passage and one hall physical signature. R11 adds a single warned server-side 2 HP generic damage request inside the marked yellow boundary during the existing hall anomaly; 40-tick grace, retreat cancellation, health/peaceful/encounters/geometry guards, server opt-out and no extra damage on the two aisles. Existing magma damage is separate. No new monster, NBT, terrain, story-save or packet change. Four JUnit and two GameTests added; new CI and actual player damage delivery pending. GAP-010 OPEN. [R11](work/V2-04-R11.md).
