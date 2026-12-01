@@ -148,4 +148,55 @@ public final class LiminalHallGameTests {
                 ==io.github.whileaway.core.HallEchoLogic.Zone.APPROACH,"rotated safe approach");
         h.succeed();
     }
+
+    @GameTest(template="empty")
+    public static void hallPressureUsesVisiblePerimeterAndPreservesBypasses(GameTestHelper h) {
+        var level=h.getLevel();
+        var origin=h.absolutePos(new BlockPos(1,1,1));
+        var template=level.getStructureManager().get(WhileAway.id("repeated_waiting_hall")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level,origin,origin,new StructurePlaceSettings(),
+                level.getRandom(),Block.UPDATE_ALL),"hall placed");
+        var site=new HallEchoEvents.Site(origin.offset(7,0,9),true);
+        h.assertTrue(HallEchoEvents.pressureBoundaryIntact(level,site),"visible perimeter intact");
+        for(int x=1;x<14;x++) for(int z=0;z<19;z++) {
+            var pos=origin.offset(x,1,z);
+            boolean expected=x>=4&&x<=10&&z>=7&&z<=11;
+            h.assertTrue(HallEchoEvents.pressureZone(site,pos)==expected,"pressure bounds "+pos);
+            if(x==2||x==3||x==11||x==12)
+                h.assertTrue(!HallEchoEvents.pressureZone(site,pos),"bypass excluded");
+        }
+        var border=origin.offset(4,0,7);
+        level.setBlock(border,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!HallEchoEvents.pressureBoundaryIntact(level,site),"damaged perimeter disables pressure");
+        h.assertTrue(level.getBlockState(border).is(Blocks.BRICKS),"player block remains intact");
+        h.assertTrue(level.getBlockState(origin.offset(7,0,9)).is(Blocks.MAGMA_BLOCK),"magma unchanged");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void hallPressureRotatesAndRetreatResolvesVisit(GameTestHelper h) {
+        var level=h.getLevel();
+        var origin=h.absolutePos(new BlockPos(20,1,2));
+        var template=level.getStructureManager().get(WhileAway.id("repeated_waiting_hall")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level,origin,origin,
+                new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),
+                level.getRandom(),Block.UPDATE_ALL),"rotated hall placed");
+        var site=new HallEchoEvents.Site(origin.offset(-9,0,7),false);
+        h.assertTrue(HallEchoEvents.pressureBoundaryIntact(level,site),"rotated boundary intact");
+        var danger=origin.offset(-9,1,7);
+        var bypass=origin.offset(-9,1,2);
+        h.assertTrue(HallEchoEvents.pressureZone(site,danger),"rotated center included");
+        h.assertTrue(!HallEchoEvents.pressureZone(site,bypass),"rotated aisle excluded");
+        var warning=io.github.whileaway.core.HallPressureLogic.step(
+                io.github.whileaway.core.HallPressureLogic.initial(),true,
+                HallEchoEvents.pressureZone(site,danger),100);
+        h.assertTrue(warning.cue()==io.github.whileaway.core.HallPressureLogic.Cue.WARNING,"warning first");
+        var retreat=io.github.whileaway.core.HallPressureLogic.step(warning.state(),true,
+                HallEchoEvents.pressureZone(site,bypass),110);
+        h.assertTrue(retreat.cue()==io.github.whileaway.core.HallPressureLogic.Cue.EVADED,"retreat resolves");
+        var reenter=io.github.whileaway.core.HallPressureLogic.step(retreat.state(),true,
+                HallEchoEvents.pressureZone(site,danger),150);
+        h.assertTrue(reenter.cue()==io.github.whileaway.core.HallPressureLogic.Cue.NONE,"no repeat");
+        h.succeed();
+    }
 }
