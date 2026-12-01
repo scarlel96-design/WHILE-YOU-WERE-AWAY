@@ -141,5 +141,8 @@
   "story.whileaway.hall.pressure.warning": "중앙 노란 경계에 압력이 쌓인다. 2초 안에 경계 밖으로 이동하자.",
   "story.whileaway.hall.pressure.hit": "중앙에서 압력 충격이 발생했다.",
   "story.whileaway.hall.pressure.resolved": "압력 충격이 끝났다.",
-  "story.whileaway.hall.pressure.evaded": "경계에서 벗어났다. 이번 압력 충격은 사라졌다."
+  "story.whileaway.hall.pressure.evaded": "경계에서 벗어났다. 이번 압력 충격은 사라졌다.",
+  "entity.whileaway.folded_figure": "접힌 형상",
+  "story.whileaway.figure.warning": "형상이 몸을 펴기 시작한다. 노란 경계 밖으로 물러나자.",
+  "story.whileaway.figure.windup": "형상이 양팔을 펼친다. 거리를 벌리자."
 }
