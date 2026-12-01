@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -14,6 +14,7 @@ public final class StoryConfig {
         SOUND_GAIN = b.comment("Multiplier for this mod's effects; Minecraft sound sliders still apply.").defineInRange("soundGain", 0.65, 0.0, 1.0);
         COOLDOWN_SECONDS = b.comment("Minimum time between scripted events. Reading adds a separate grace period.").defineInRange("eventCooldownSeconds", 90, 20, 900);
         HALL_PRESSURE = b.comment("Allow a single warned pressure pulse inside the marked waiting hall hazard. Disable without changing world data.").define("hallPressure", true);
+        HALL_FIGURE = b.comment("Allow the optional short-lived folded figure encounter in intact waiting halls.").define("hallFigure",true);
         SPEC = b.build();
     }
     private StoryConfig() {}
