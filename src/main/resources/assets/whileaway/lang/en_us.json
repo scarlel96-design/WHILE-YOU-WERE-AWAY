@@ -144,5 +144,6 @@
   "story.whileaway.hall.pressure.evaded": "You left the marked area. This pressure pulse has dissipated.",
   "entity.whileaway.folded_figure": "Folded Figure",
   "story.whileaway.figure.warning": "The figure begins to unfold. Retreat beyond the yellow boundary.",
-  "story.whileaway.figure.windup": "The figure spreads its arms. Move out of reach."
+  "story.whileaway.figure.windup": "The figure spreads its arms. Move out of reach.",
+  "story.whileaway.figure.withdraw": "The figure withdraws. This threat has ended."
 }
