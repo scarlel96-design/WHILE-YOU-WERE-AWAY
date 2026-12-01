@@ -94,3 +94,7 @@ R10 actual CI passed Linux/Windows 141/141 each, 17,146 asset assertions and det
 ## 12. 2026-12-01 V2-04 folded figure candidate
 
 R11 actual CI passed Linux/Windows 143/143 each, 17,149 asset assertions and 54 natural candidates with passage/hall signatures. R12 adds a distinct short-lived no-save hall creature, separate mesh/atlas and four animated poses, warning/approach/windup/retreat rules, one melee attempt, and an optional variant mutually exclusive with the same visit pressure pulse. Two JUnit and two GameTests added including a mock-player damage adapter test. New CI pending; real connected player, pathfinding, appearance, audio and human experience NOT TESTED. GAP-010 OPEN. [R12](work/V2-04-R12.md).
+
+## 13. 2026-12-01 V2-04 folded figure lifecycle candidate
+
+R12 actual CI passed Linux/Windows 145/145 each, 17,187 asset assertions and 54 natural candidates, including mock-player pressure damage. R13 adds absolute expiry, visit-owned creature cancellation, bounded path acceptance, push prevention, final melee rechecks and progressive warning/windup animation. Five GameTests cover real placement and mock-player shared behavior, synthetic path guards, ownership, serialization and expiry; new CI pending. Connected multiplayer, actual chunk unload, natural visit full pursuit, client rendering, load and human experience NOT TESTED. Original audio and further location content deferred. GAP-010 OPEN. [R13](work/V2-04-R13.md).
