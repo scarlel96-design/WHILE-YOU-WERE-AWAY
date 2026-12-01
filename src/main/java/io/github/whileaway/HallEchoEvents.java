@@ -106,6 +106,11 @@ public final class HallEchoEvents {
         return true;
     }
 
+    /** Damage adapter; the live caller must first enforce all encounter guards. */
+    static boolean requestPressureDamage(net.minecraft.world.entity.player.Player p) {
+        return p.hurt(p.damageSources().generic(),HallPressureLogic.DAMAGE);
+    }
+
     private static boolean basePressureEligible(ServerPlayer p) {
         return p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
                 && p.level().dimension().equals(Level.OVERWORLD)
@@ -255,7 +260,7 @@ public final class HallEchoEvents {
                 case STRIKE -> {
                     // Keep normal vanilla damage hooks, immunity and armor behavior.
                     if(pressureEligible(p,site) && pressureZone(site,p.blockPosition())) {
-                        boolean hit=p.hurt(p.damageSources().generic(),HallPressureLogic.DAMAGE);
+                        boolean hit=requestPressureDamage(p);
                         StoryEvents.sound(p,SoundEvents.ANVIL_LAND,SoundSource.BLOCKS,site.center().above(5),.45f);
                         p.displayClientMessage(Component.translatable(hit
                                 ? "story.whileaway.hall.pressure.hit"
