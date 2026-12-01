@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 REGIONS = {(0, 0), (1, 0), (0, 1), (-1, -1), (2, -1), (-1, 2)}
-TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall"}
+TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex"}
 SEEDS = {203, 1482, 81057}
 SAMPLE = re.compile(
     r"RAIL_BATCH_SAMPLE seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
