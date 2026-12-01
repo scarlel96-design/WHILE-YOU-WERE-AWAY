@@ -137,5 +137,9 @@
   "story.whileaway.passage.approach.returned": "You are back at the stairs. The passage looks as it did before.",
   "story.whileaway.hall.warning": "A brief knock comes from above. Both aisles and exits remain available.",
   "story.whileaway.hall.anomaly": "Part of the central ceiling seems to descend. Avoid the hot floor and use either aisle.",
-  "story.whileaway.hall.recovery": "The strange ceiling shape disappears."
+  "story.whileaway.hall.recovery": "The strange ceiling shape disappears.",
+  "story.whileaway.hall.pressure.warning": "Pressure builds inside the yellow boundary. Move outside it within two seconds.",
+  "story.whileaway.hall.pressure.hit": "A pressure pulse strikes the center of the hall.",
+  "story.whileaway.hall.pressure.resolved": "The pressure pulse has ended.",
+  "story.whileaway.hall.pressure.evaded": "You left the marked area. This pressure pulse has dissipated."
 }
