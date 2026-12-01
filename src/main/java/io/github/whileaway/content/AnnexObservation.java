@@ -50,6 +50,30 @@ public final class AnnexObservation {
             var p=s.at(x,y,z);
             if(!loaded(l,p)||!l.getBlockState(p).is(Blocks.GLASS))return false;
         }
+        // The booth sound must not claim a sealed room after a player has opened one.
+        for(int side:new int[]{0,1}){
+            int min=side==0?1:9,max=side==0?3:11,outer=side==0?0:12,inner=side==0?4:8;
+            for(int z=3;z<=11;z++)for(int y=1;y<=4;y++){
+                var p=s.at(outer,y,z);
+                if(!loaded(l,p)||!l.getBlockState(p).is(y==1?Blocks.POLISHED_ANDESITE:Blocks.WHITE_CONCRETE))return false;
+            }
+            for(int z:new int[]{3,11})for(int a=min;a<=max;a++)for(int y=1;y<=4;y++){
+                var p=s.at(a,y,z);
+                if(!loaded(l,p)||!l.getBlockState(p).is(Blocks.WHITE_CONCRETE))return false;
+            }
+            for(int a=min;a<=max;a++)for(int z=4;z<=10;z++)for(int y:new int[]{0,5}){
+                var p=s.at(a,y,z);
+                if(!loaded(l,p))return false;
+                var expected=y==5?Blocks.SMOOTH_STONE:((a+z)%2==1?Blocks.SMOOTH_STONE:Blocks.LIGHT_GRAY_CONCRETE);
+                if(!l.getBlockState(p).is(expected))return false;
+            }
+            for(int z=3;z<=11;z++)for(int y=1;y<=4;y++){
+                var p=s.at(inner,y,z);
+                var expected=y==1&&z==7?Blocks.COPPER_BULB:
+                        y>=2&&y<=3&&z>=5&&z<=9?Blocks.GLASS:Blocks.WHITE_CONCRETE;
+                if(!loaded(l,p)||!l.getBlockState(p).is(expected))return false;
+            }
+        }
         for(int z=0;z<=14;z++){
             var floor=s.at(6,0,z);
             if(!loaded(l,floor)||!l.getBlockState(floor).is(Blocks.POLISHED_ANDESITE)
