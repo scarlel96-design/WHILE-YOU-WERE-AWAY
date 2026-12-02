@@ -60,18 +60,23 @@ public final class ClientAnnexEcho {
     private static Gaze gaze(Minecraft mc){
         var eye=mc.player.getEyePosition();
         var look=mc.player.getLookAngle();
+        boolean forward=false;
         for(int booth=0;booth<2;booth++){
             var base=site.figureBase(booth);
             var target=new Vec3(base.getX()+.5,base.getY()+1.55,base.getZ()+.5);
             var delta=target.subtract(eye);
-            if(delta.lengthSqr()<.01||look.dot(delta.normalize())<.75)continue;
+            if(delta.lengthSqr()<.01)return Gaze.BLOCKED;
+            double alignment=look.dot(delta.normalize());
+            if(alignment>=0)forward=true;
+            if(alignment<.75)continue;
             var hit=world.clip(new ClipContext(eye,target,ClipContext.Block.COLLIDER,
                     ClipContext.Fluid.NONE,mc.player));
             if(hit.getType()!=HitResult.Type.BLOCK||!site.window(hit.getBlockPos(),booth))
                 return Gaze.BLOCKED;
             return booth==0?Gaze.LEFT:Gaze.RIGHT;
         }
-        return Gaze.NEITHER;
+        // A peripheral forward-hemisphere target is not a deliberate look-away.
+        return forward?Gaze.BLOCKED:Gaze.NEITHER;
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         if(world==null)return;
