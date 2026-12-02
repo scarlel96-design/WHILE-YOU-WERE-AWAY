@@ -87,4 +87,39 @@ public final class AnnexGameTests {
                 .containsKey(WhileAway.id("observation_annex")),"structure set registered");
         h.succeed();
     }
+
+    @GameTest(template="empty")
+    public static void annexParadoxRespectsActualRotatedBoothSpace(GameTestHelper h){
+        var site=place(h,true);
+        var l=h.getLevel();
+        h.assertTrue(AnnexObservation.paradoxSpaceClear(l,site),"both original slots are clear");
+        h.assertTrue(site.inCorridor(site.at(6,1,7)),"central corridor admitted");
+        h.assertTrue(!site.inCorridor(site.figureBase(0)),"booth excluded");
+        h.assertTrue(!site.inCorridor(site.at(6,1,0)),"exit excluded");
+        h.assertTrue(site.window(site.at(4,2,8),0),"actual first window");
+        h.assertTrue(!site.window(site.at(8,2,8),0),"opposite window is not first");
+        var changed=site.figureBase(1).above();
+        l.setBlock(changed,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!AnnexObservation.paradoxSpaceClear(l,site),"player fixture suppresses effect");
+        h.assertTrue(l.getBlockState(changed).is(Blocks.BRICKS),"fixture remains unchanged");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void annexParadoxCoordinatesRoundTripInAllRotations(GameTestHelper h){
+        var origin=h.absolutePos(new BlockPos(10,1,10));
+        for(int t=0;t<4;t++){
+            var site=new AnnexObservation.Site(origin,t);
+            for(int x=0;x<13;x++)for(int y=0;y<6;y++)for(int z=0;z<15;z++){
+                h.assertTrue(site.local(site.at(x,y,z)).equals(new BlockPos(x,y,z)),
+                        "rotation "+t+" coordinate round trip");
+            }
+            h.assertTrue(site.figureBase(0).equals(site.at(2,1,8)),"first slot");
+            h.assertTrue(site.figureBase(1).equals(site.at(10,1,8)),"second slot");
+            h.assertTrue(site.inCorridor(site.at(5,1,4)),"corridor lower boundary");
+            h.assertTrue(site.inCorridor(site.at(7,3,10)),"corridor upper boundary");
+            h.assertTrue(!site.inCorridor(site.at(8,3,10)),"window excluded");
+        }
+        h.succeed();
+    }
 }
