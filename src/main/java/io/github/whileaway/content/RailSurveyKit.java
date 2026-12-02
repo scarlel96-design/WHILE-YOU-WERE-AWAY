@@ -176,52 +176,56 @@ public final class RailSurveyKit extends Item {
                     Component.translatable("story.whileaway.rail_survey.overworld"), false);
             return InteractionResultHolder.success(stack);
         }
-        SurveyHit hit = closestLoadedStart(server.serverLevel(), server.blockPosition());
-        if (hit == null) {
+        var hits = closestLoadedStarts(server.serverLevel(), server.blockPosition());
+        if (hits.isEmpty()) {
             server.displayClientMessage(
                     Component.translatable("story.whileaway.rail_survey.no_loaded_site"), false);
             return InteractionResultHolder.success(stack);
         }
 
-        String direction = RailSurveyLogic.direction(hit.dx(), hit.dz());
-        String range = RailSurveyLogic.range(hit.distanceSquared());
-        server.displayClientMessage(Component.translatable(
-                "story.whileaway.rail_survey.reading",
-                Component.translatable("story.whileaway.rail_survey.direction." + direction),
-                Component.translatable("story.whileaway.rail_survey.range." + range)), false);
+        for (var entry : hits.entrySet()) {
+            var hit=entry.getValue();
+            String direction = RailSurveyLogic.direction(hit.dx(), hit.dz());
+            String range = RailSurveyLogic.range(hit.distanceSquared());
+            server.displayClientMessage(Component.translatable(
+                    "story.whileaway.rail_survey.reading_site",
+                    Component.translatable("story.whileaway.rail_survey.site."+entry.getKey()),
+                    Component.translatable("story.whileaway.rail_survey.direction." + direction),
+                    Component.translatable("story.whileaway.rail_survey.range." + range)), false);
+        }
         return InteractionResultHolder.success(stack);
     }
 
     private record SurveyHit(int dx, int dz, long distanceSquared) {}
 
-    private static SurveyHit closestLoadedStart(ServerLevel level, BlockPos playerPos) {
+    private static java.util.Map<String,SurveyHit> closestLoadedStarts(ServerLevel level, BlockPos playerPos) {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        var targets = new ArrayList<Structure>();
+        var targets = new java.util.LinkedHashMap<String,Structure>();
         for(String id:new String[]{"rail_signal_office","rail_maintenance_passage","repeated_waiting_hall","observation_annex"}){
             var target=registry.get(WhileAway.id(id));
-            if(target!=null)targets.add(target);
+            if(target!=null)targets.put(id,target);
         }
-        if(targets.isEmpty())return null;
 
         var chunks = level.getChunkSource();
         int centerX = playerPos.getX() >> 4;
         int centerZ = playerPos.getZ() >> 4;
-        SurveyHit closest = null;
+        var closest = new java.util.LinkedHashMap<String,SurveyHit>();
 
         // getChunkNow does not generate or synchronously load other chunks.
         for (int dx = -SEARCH_RADIUS_CHUNKS; dx <= SEARCH_RADIUS_CHUNKS; dx++) {
             for (int dz = -SEARCH_RADIUS_CHUNKS; dz <= SEARCH_RADIUS_CHUNKS; dz++) {
                 var chunk = chunks.getChunkNow(centerX + dx, centerZ + dz);
                 if (chunk == null) continue;
-                for (Structure site : targets) {
-                    StructureStart start = chunk.getStartForStructure(site);
+                for (var entry : targets.entrySet()) {
+                    StructureStart start = chunk.getStartForStructure(entry.getValue());
                     if (start == null || !start.isValid()) continue;
                     var pos = start.getBoundingBox().getCenter();
                     int east = pos.getX() - playerPos.getX();
                     int south = pos.getZ() - playerPos.getZ();
                     long distance = (long) east * east + (long) south * south;
-                    if (closest == null || distance < closest.distanceSquared()) {
-                        closest = new SurveyHit(east, south, distance);
+                    var previous=closest.get(entry.getKey());
+                    if (previous == null || distance < previous.distanceSquared()) {
+                        closest.put(entry.getKey(),new SurveyHit(east, south, distance));
                     }
                 }
             }
