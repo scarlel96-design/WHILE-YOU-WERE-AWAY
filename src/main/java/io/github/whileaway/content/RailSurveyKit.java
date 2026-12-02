@@ -196,9 +196,12 @@ public final class RailSurveyKit extends Item {
 
     private static SurveyHit closestLoadedStart(ServerLevel level, BlockPos playerPos) {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        Structure office = registry.get(WhileAway.id("rail_signal_office"));
-        Structure passage = registry.get(WhileAway.id("rail_maintenance_passage"));
-        if (office == null || passage == null) return null;
+        var targets = new ArrayList<Structure>();
+        for(String id:new String[]{"rail_signal_office","rail_maintenance_passage","repeated_waiting_hall","observation_annex"}){
+            var target=registry.get(WhileAway.id(id));
+            if(target!=null)targets.add(target);
+        }
+        if(targets.isEmpty())return null;
 
         var chunks = level.getChunkSource();
         int centerX = playerPos.getX() >> 4;
@@ -210,7 +213,7 @@ public final class RailSurveyKit extends Item {
             for (int dz = -SEARCH_RADIUS_CHUNKS; dz <= SEARCH_RADIUS_CHUNKS; dz++) {
                 var chunk = chunks.getChunkNow(centerX + dx, centerZ + dz);
                 if (chunk == null) continue;
-                for (Structure site : new Structure[]{office, passage}) {
+                for (Structure site : targets) {
                     StructureStart start = chunk.getStartForStructure(site);
                     if (start == null || !start.isValid()) continue;
                     var pos = start.getBoundingBox().getCenter();
