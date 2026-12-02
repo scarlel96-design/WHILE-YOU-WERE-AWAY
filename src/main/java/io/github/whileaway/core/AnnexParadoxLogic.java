@@ -3,7 +3,7 @@ package io.github.whileaway.core;
 /** A single bounded visual discrepancy. No game-state or damage authority. */
 public final class AnnexParadoxLogic {
     public static final int LIMIT=160, OBSERVE=12, LOOK_AWAY=10, COOLDOWN=1200;
-    public enum Gaze { LEFT, RIGHT, NEITHER }
+    public enum Gaze { LEFT, RIGHT, NEITHER, BLOCKED }
     public enum Phase { FIRST, FIRST_SEEN, SECOND, SECOND_SEEN, END }
     public record State(Phase phase,int consecutive,int age) {}
     private AnnexParadoxLogic(){}
