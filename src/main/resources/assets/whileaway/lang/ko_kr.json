@@ -153,5 +153,10 @@
   "story.whileaway.annex.recorded": "이미 이 관측실의 일치 상태를 기록했다.",
   "story.whileaway.annex.mismatch": "표시등 상태가 다르다. 두 표시등을 모두 켜거나 모두 끄자.",
   "story.whileaway.annex.match": "표시등이 일치한다. 닫힌 관측실 안쪽에서 노크가 들린다. 원인은 확인되지 않았다.",
-  "subtitles.whileaway.figure_unfold": "형상이 펴지는 금속성 울림"
+  "subtitles.whileaway.figure_unfold": "형상이 펴지는 금속성 울림",
+  "story.whileaway.rail_survey.reading_site": "시설 흔적 [%s]: %s, %s.",
+  "story.whileaway.rail_survey.site.rail_signal_office": "신호 관리소",
+  "story.whileaway.rail_survey.site.rail_maintenance_passage": "정비 통로",
+  "story.whileaway.rail_survey.site.repeated_waiting_hall": "반복 대합실",
+  "story.whileaway.rail_survey.site.observation_annex": "엇갈린 관측실"
 }
