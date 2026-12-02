@@ -23,6 +23,27 @@ public final class AnnexObservation {
                 default -> throw new IllegalStateException("Invalid rotation");
             };
         }
+        public BlockPos local(BlockPos p){
+            int dx=p.getX()-origin.getX(),dy=p.getY()-origin.getY(),dz=p.getZ()-origin.getZ();
+            return switch(turns){
+                case 0 -> new BlockPos(dx,dy,dz);
+                case 1 -> new BlockPos(dz,dy,-dx);
+                case 2 -> new BlockPos(-dx,dy,-dz);
+                case 3 -> new BlockPos(-dz,dy,dx);
+                default -> throw new IllegalStateException("Invalid rotation");
+            };
+        }
+        public boolean inCorridor(BlockPos p){
+            var a=local(p);
+            return a.getX()>=5&&a.getX()<=7&&a.getZ()>=4&&a.getZ()<=10
+                    &&a.getY()>=1&&a.getY()<=3;
+        }
+        public BlockPos figureBase(int booth){return at(booth==0?2:10,1,8);}
+        public boolean window(BlockPos p,int booth){
+            var a=local(p);
+            return a.getX()==(booth==0?4:8)&&a.getZ()>=5&&a.getZ()<=9
+                    &&a.getY()>=2&&a.getY()<=3;
+        }
         public BlockPos occupied(){return at(5,2,4);}
         public BlockPos empty(){return at(7,2,10);}
         public BlockPos firstLamp(){return at(4,1,7);}
@@ -79,6 +100,17 @@ public final class AnnexObservation {
             if(!loaded(l,floor)||!l.getBlockState(floor).is(Blocks.POLISHED_ANDESITE)
                     ||!l.getBlockState(floor.above()).isAir()
                     ||!l.getBlockState(floor.above(2)).isAir())return false;
+        }
+        return true;
+    }
+    public static boolean paradoxSpaceClear(ServerLevel l,Site s){
+        for(int booth=0;booth<2;booth++){
+            var base=s.figureBase(booth);
+            for(int y=0;y<3;y++){
+                var p=base.above(y);
+                if(!loaded(l,p)||!l.getBlockState(p).isAir())return false;
+            }
+            if(!loaded(l,base.below())||!l.getBlockState(base.below()).isCollisionShapeFullBlock(l,base.below()))return false;
         }
         return true;
     }
