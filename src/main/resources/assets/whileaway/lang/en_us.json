@@ -153,5 +153,10 @@
   "story.whileaway.annex.recorded": "This annex alignment is already recorded.",
   "story.whileaway.annex.mismatch": "The lamps differ. Set both on or both off.",
   "story.whileaway.annex.match": "The lamps match. A knock comes from inside the sealed booth. Its cause is unknown.",
-  "subtitles.whileaway.figure_unfold": "Metallic resonance of the unfolding figure"
+  "subtitles.whileaway.figure_unfold": "Metallic resonance of the unfolding figure",
+  "story.whileaway.rail_survey.reading_site": "Facility trace [%s]: %s, %s.",
+  "story.whileaway.rail_survey.site.rail_signal_office": "Signal office",
+  "story.whileaway.rail_survey.site.rail_maintenance_passage": "Maintenance passage",
+  "story.whileaway.rail_survey.site.repeated_waiting_hall": "Repeated waiting hall",
+  "story.whileaway.rail_survey.site.observation_annex": "Observation annex"
 }
