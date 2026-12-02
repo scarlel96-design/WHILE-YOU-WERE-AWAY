@@ -20,7 +20,8 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 /** Opt-in dedicated-server survey. Never runs in a normal game. */
 public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
-    private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},\n            {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
+    private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},
+            {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
     private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex"};
 
     @SubscribeEvent
