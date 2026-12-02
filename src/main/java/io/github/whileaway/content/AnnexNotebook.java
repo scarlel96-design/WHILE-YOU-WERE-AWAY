@@ -66,6 +66,7 @@ public final class AnnexNotebook {
         player.displayClientMessage(Component.translatable("story.whileaway.annex.match"),false);
         // An unexplained sound, not proof of an occupant or an Observer connection.
         StoryEvents.sound(player,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.at(10,2,7),.42f);
+        io.github.whileaway.AnnexEchoOffer.offer(player,site);
         return true;
     }
 }
