@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 REGIONS = {(0, 0), (1, 0), (0, 1), (-1, -1), (2, -1), (-1, 2)}
+ANNEX_REGIONS = REGIONS | {(2, 0), (0, 2), (1, 1), (-1, 0), (0, -1), (2, 2)}
 TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex"}
 SEEDS = {203, 1482, 81057}
 SAMPLE = re.compile(
@@ -21,10 +22,15 @@ DIAGNOSTIC = re.compile(
 )
 
 
+def expected_samples():
+    return {(kind, region) for kind in TYPES
+            for region in (ANNEX_REGIONS if kind == 'observation_annex' else REGIONS)}
+
+
 def parse(log, seed):
     if seed not in SEEDS:
         raise ValueError("unexpected seed")
-    expected = {(kind, region) for kind in TYPES for region in REGIONS}
+    expected = expected_samples()
     seen, chunks, rows, done = set(), set(), [], []
     diagnostics = {}
     for line in log.splitlines():
@@ -79,14 +85,14 @@ def parse(log, seed):
 
 def self_test():
     lines = []
-    for i, (kind, (x, z)) in enumerate(sorted(
-            (kind, region) for kind in TYPES for region in REGIONS)):
+    for i, (kind, (x, z)) in enumerate(sorted(expected_samples())):
         lines.append(f"RAIL_BATCH_SAMPLE seed=203 type={kind} region={x},{z} "
                      f"chunk={i},0 biome=minecraft:plains start=0 physical=0")
         lines.append(f"RAIL_BATCH_DIAGNOSTIC seed=203 type={kind} region={x},{z} "
                      "placement=ALLOWED layout=RELIEF_REJECTED")
-    marker = f"RAIL_BATCH_DONE seed=203 samples={len(TYPES)*len(REGIONS)}"
+    marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
+    assert len(expected_samples()) == 30
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
     positive = full.replace("start=0 physical=0", "start=1 physical=1", 1)
