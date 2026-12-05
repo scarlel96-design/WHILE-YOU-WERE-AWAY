@@ -169,5 +169,8 @@
   "story.whileaway.horizon.warning": "A distant metallic tension is audible. Look toward the open sky ahead.",
   "story.whileaway.horizon.active": "Disconnected railway sections rise above the horizon.",
   "story.whileaway.horizon.recovery": "The railway signal recedes. The surroundings become quiet again.",
-  "story.whileaway.horizon.record": "Notebook: The signal interval following the comparison of the two facility records ended in open terrain. Cause unverified."
+  "story.whileaway.horizon.record": "Notebook: The signal interval following the comparison of the two facility records ended in open terrain. Cause unverified.",
+  "story.whileaway.horizon.trace_departed": "You have moved away from the recorded site. Return to the original position and use the notebook again.",
+  "story.whileaway.horizon.trace_return": "Three remnants appear where the railway signal occurred. The cause remains unverified.",
+  "story.whileaway.horizon.trace_location": "Railway signal location: X %s, Y %s, Z %s. Use the notebook at least 48 blocks away, then return."
 }
