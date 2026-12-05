@@ -779,9 +779,9 @@ tasks.named('runFieldPreview').configure {
     }
     doLast {
         def manifest=new File(fieldPreviewEvidence,'preview.txt')
-        if(!manifest.isFile()||!manifest.text.contains('PASS SCRIPTED_REAL_CLIENT_CAPTURE 9 PNG files')||manifest.text.contains('FAIL '))
+        if(!manifest.isFile()||!manifest.text.contains('PASS SCRIPTED_REAL_CLIENT_CAPTURE 11 PNG files')||manifest.text.contains('FAIL '))
             throw new GradleException('Field screenshot fixture did not complete')
-        def names=['hall-exterior.png','hall-interior.png','annex-exterior.png','annex-interior.png','shelter-exterior.png','shelter-interior.png','horizon-active.png','horizon-trace.png','listener-warning.png']
+        def names=['hall-exterior.png','hall-interior.png','annex-exterior.png','annex-interior.png','shelter-exterior.png','shelter-interior.png','horizon-active.png','horizon-trace.png','listener-warning.png','excavation-interior.png','umbra-warning.png']
         if(!names.every { new File(fieldPreviewEvidence,"screenshots/${it}").isFile() })
             throw new GradleException('Expected screenshot files missing')
     }

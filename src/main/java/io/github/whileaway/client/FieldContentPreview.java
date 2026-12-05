@@ -4,6 +4,7 @@ import io.github.whileaway.*;
 import io.github.whileaway.content.HorizonGeometry;
 import io.github.whileaway.core.EncounterTempo.Kind;
 import io.github.whileaway.entity.Listener;
+import io.github.whileaway.entity.Umbra;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -36,14 +37,16 @@ public final class FieldContentPreview {
     private static final String[] STRUCTURES={"repeated_waiting_hall","observation_annex","return_shelter"};
     private static final String[] SHOTS={"hall-exterior.png","hall-interior.png",
             "annex-exterior.png","annex-interior.png","shelter-exterior.png","shelter-interior.png",
-            "horizon-active.png","horizon-trace.png","listener-warning.png"};
+            "horizon-active.png","horizon-trace.png","listener-warning.png",
+            "excavation-interior.png","umbra-warning.png"};
     private static final int FLOOR=220;
     private static final BlockPos HORIZON=new BlockPos(0,FLOOR+1,80);
+    private static final BlockPos CAVE=new BlockPos(328,-23,88);
     private record Camera(double x,double y,double z,float yaw,float pitch){}
     private static volatile boolean queued,done;
     private static boolean started,captured,cueRequested;
     private static volatile Camera camera;
-    private static volatile UUID listenerId;
+    private static volatile UUID listenerId,umbraId;
     private static int listenerVisibleTicks;
     private static volatile int stage;
     private static int ticks,settled;
@@ -133,6 +136,24 @@ public final class FieldContentPreview {
             move(p,c);p.setGameMode(GameType.SURVIVAL);
             p.getAbilities().flying=false;p.onUpdateAbilities();camera=c;
         }
+        if(shot==9){
+            var origin=new BlockPos(256,-24,0);
+            place(level,"abandoned_excavation",origin,9,11);
+            p.setGameMode(GameType.CREATIVE);p.getAbilities().flying=true;p.onUpdateAbilities();
+            var c=new Camera(origin.getX()+4.5,origin.getY()+1.02,origin.getZ()+1.5,0,0);
+            move(p,c);camera=c;
+        }
+        if(shot==10){
+            // Disposable cave fixture only; never modify an existing world.
+            for(int x=-3;x<=3;x++)for(int z=-2;z<=10;z++)for(int y=-1;y<=3;y++){
+                boolean shell=x==-3||x==3||z==-2||z==10||y==-1||y==3;
+                level.setBlock(CAVE.offset(x,y,z),shell?Blocks.DEEPSLATE.defaultBlockState():Blocks.AIR.defaultBlockState(),3);
+            }
+            level.setBlock(CAVE.offset(-2,0,5),Blocks.SOUL_LANTERN.defaultBlockState(),3);
+            p.setGameMode(GameType.CREATIVE);p.getAbilities().flying=true;p.onUpdateAbilities();
+            var c=new Camera(CAVE.getX()+.5,CAVE.getY(),CAVE.getZ()+.5,0,0);
+            move(p,c);p.setGameMode(GameType.SURVIVAL);p.getAbilities().flying=false;p.onUpdateAbilities();camera=c;
+        }
         note("FIXTURE shot="+SHOTS[shot]+" camera="+camera);
     }
 
@@ -150,6 +171,22 @@ public final class FieldContentPreview {
             check(EncounterCoordinator.reserve(p,Kind.LISTENER),"listener fixture reservation");
             check(level.addFreshEntity(mob),"listener fixture spawn");
             listenerId=mob.getUUID();
+            return;
+        }
+        if(shot==10){
+            var at=CAVE.offset(0,0,6);
+            check(UmbraEvents.eligible(p,null)&&HorizonEvents.outsideFacilities(p),"umbra fixture context");
+            check(UmbraEvents.safeGround(level,at),"umbra fixture ground");
+            check(UmbraEvents.light(level,p.blockPosition())<io.github.whileaway.core.UmbraLogic.BRIGHT
+                    &&UmbraEvents.light(level,at)<io.github.whileaway.core.UmbraLogic.BRIGHT,"umbra fixture brightness");
+            var mob=WhileAway.UMBRA.get().create(level);
+            check(mob!=null,"umbra fixture entity");
+            mob.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);
+            check(level.noCollision(mob)&&level.isUnobstructed(mob)&&mob.hasLineOfSight(p),"umbra fixture placement");
+            mob.bind(p,p.blockPosition());
+            check(EncounterCoordinator.reserve(p,Kind.UMBRA),"umbra fixture reservation");
+            check(level.addFreshEntity(mob),"umbra fixture spawn");
+            umbraId=mob.getUUID();
             return;
         }
         check(HorizonGeometry.clear(level,HORIZON,0,
@@ -185,7 +222,7 @@ public final class FieldContentPreview {
             UUID owner=mc.player.getUUID();
             if(stage>=SHOTS.length){
                 done=true;
-                note("PASS SCRIPTED_REAL_CLIENT_CAPTURE 9 PNG files; not natural gameplay or human quality approval");
+                note("PASS SCRIPTED_REAL_CLIENT_CAPTURE 11 PNG files; not natural gameplay or human quality approval");
                 server.execute(()->{
                     server.saveEverything(true,true,true);
                     server.halt(false);mc.execute(mc::stop);
@@ -211,9 +248,9 @@ public final class FieldContentPreview {
             if(mc.screen!=null||mc.isPaused()||mc.player.distanceToSqr(camera.x(),camera.y(),camera.z())>1
                     ||!mc.level.hasChunkAt(mc.player.blockPosition()))return;
             settled++;
-            if(stage>=6&&!cueRequested){
+            if(stage>=6&&stage!=9&&!cueRequested){
                 // Wait for both client and server to settle, then request one actual S2C cue.
-                if(settled<80||queued)return;
+                if(settled<(stage==10?500:80)||queued)return;
                 queued=true;cueRequested=true;int shot=stage;
                 server.execute(()->{
                     try{
@@ -223,12 +260,19 @@ public final class FieldContentPreview {
                 });return;
             }
             if(!captured){
-                if(stage<6&&settled<80)return;
+                if((stage<6||stage==9)&&settled<80)return;
                 if((stage==6||stage==7)&&(!ClientHorizonEvent.renderedForPreview(stage==7)
                         ||(stage==6&&ClientHorizonEvent.previewAge()<60)))return;
                 if(stage==8){
                     if(listenerId==null||mc.level.getEntitiesOfClass(Listener.class,
                             mc.player.getBoundingBox().inflate(12),mob->listenerId.equals(mob.getUUID())&&mob.isAlive()&&mob.warningPose()).isEmpty()){
+                        listenerVisibleTicks=0;return;
+                    }
+                    if(++listenerVisibleTicks<5)return;
+                }
+                if(stage==10){
+                    if(umbraId==null||mc.level.getEntitiesOfClass(Umbra.class,
+                            mc.player.getBoundingBox().inflate(12),mob->umbraId.equals(mob.getUUID())&&mob.isAlive()&&mob.warningPose()).isEmpty()){
                         listenerVisibleTicks=0;return;
                     }
                     if(++listenerVisibleTicks<5)return;
@@ -239,7 +283,7 @@ public final class FieldContentPreview {
             if(!pngReady(evidence.resolve("screenshots").resolve(SHOTS[stage])))return;
             if(stage==6&&ClientHorizonEvent.previewAge()>=0)return;
             note("CAPTURED "+SHOTS[stage]);
-            stage++;settled=0;captured=false;cueRequested=false;camera=null;
+            stage++;settled=0;captured=false;cueRequested=false;listenerVisibleTicks=0;camera=null;
         }catch(Exception ex){fail(mc,ex);}
     }
 }

@@ -31,11 +31,14 @@ $id = Get-Date -Format yyyyMMdd-HHmmss
 - shelter-exterior.png, shelter-interior.png
 - horizon-active.png, horizon-trace.png
 - listener-warning.png
+- excavation-interior.png, umbra-warning.png
 
-manifest의 PASS SCRIPTED_REAL_CLIENT_CAPTURE 9 PNG files 및 실제 PNG 9개를 대조한다.
+manifest의 PASS SCRIPTED_REAL_CLIENT_CAPTURE 11 PNG files 및 실제 PNG 11개를 대조한다.
 원본 NBT는 테스트 월드의 높은 위치에 직접 배치한다. 자연 생성 지형과 같은 외부 경관을 보장하지 않는다.
 철교는 S2C cue를 직접 제공한다. 정상 수첩 발동 경로 시험은 아니다.
 사람이 이미지의 실제 구도, 조명, 모델, 가독성, 텍스처 및 렌더링 결함을 검사한다. fixture PASS만으로 공포 또는 시각 품질을 승인하지 않는다.
 실패 시 evidence와 로그를 보존하고 다른 ID로 새 실행을 준비한다. 기존 월드 및 증거를 삭제하지 않는다.
 
 R20: 마지막 촬영은 별도 임시 플랫폼의 실제 Listener 개체를 서버에서 귀속 및 생성한다. 클라이언트에 해당 UUID의 살아 있는 경고 자세 개체가 5틱 연속 존재할 때 촬영한다. 이는 렌더 품질, 실제 수첩 제안, 추적 및 피해를 증명하지 않는다. 실행하지 않았다.
+
+R23: 별도 임시 월드의 실제 폐굴착실 NBT 내부 및 암영체 경고 자세를 추가 촬영한다. 암영체는 수동 제작한 지하 fixture에 귀속 후 생성하며 조명 조건과 이전 예약 종료를 확인한다. 이는 일반 채굴 발동·자연 생성·실제 추적 및 피해를 입증하지 않는다. 실제 실행 NOT RUN.
