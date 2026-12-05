@@ -16,10 +16,24 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
 tasks.named('test') { useJUnitPlatform() }
+// Explicit, single-use profile for real-client screenshots. Never select a normal save.
+def fieldPreviewId = (findProperty('fieldPreviewId') ?: 'UNSELECTED').toString()
+if(fieldPreviewId!='UNSELECTED' && !(fieldPreviewId ==~ /[0-9]{8}-[0-9]{6}/))
+    throw new GradleException('Invalid fieldPreviewId; use yyyyMMdd-HHmmss')
+def fieldPreviewProfile = file("../../work/v2-04-field-preview/${fieldPreviewId}")
+def fieldPreviewEvidence = file("evidence/v2-04/field-preview/${fieldPreviewId}")
 neoForge {
     version = neo_version
     runs {
         client { client() }
+        fieldPreview {
+            client()
+            gameDirectory=fieldPreviewProfile
+            systemProperty 'whileaway.fieldPreview','true'
+            systemProperty 'whileaway.fieldPreviewId',fieldPreviewId
+            systemProperty 'whileaway.fieldPreviewDirectory',fieldPreviewProfile.absolutePath
+            systemProperty 'whileaway.evidence',fieldPreviewEvidence.absolutePath
+        }
         clientSmoke {
             client()
             gameDirectory = file('../../work/client-smoke')
@@ -195,6 +209,38 @@ neoForge {
             systemProperty 'whileaway.evidence', file('evidence/stability').absolutePath
         }
         server { server(); programArgument '--nogui' }
+        railBatch {
+            server()
+            programArgument '--nogui'
+            def seed = providers.gradleProperty('railBatchSeed').orElse('203').get()
+            def invocation = java.util.UUID.randomUUID().toString()
+            def directory = file("build/rail-batch/" + invocation)
+            gameDirectory = directory
+            systemProperty 'whileaway.railBatchDir', directory.absolutePath
+            systemProperty 'whileaway.railBatchSeed', seed
+            tasks.matching { it.name == 'runRailBatch' }.configureEach {
+                doFirst {
+                    if (!(seed in ['203', '1482', '81057'])) {
+                        throw new GradleException('Use one of the three fixed survey seeds.')
+                    }
+                    if (providers.gradleProperty('railBatchAcceptEula').orElse('false').get() != 'true') {
+                        throw new GradleException('Accept the Minecraft EULA explicitly before running this server.')
+                    }
+                    directory.mkdirs()
+                    if (new File(directory, 'world').exists() || new File(directory, '.rail-batch').exists()) {
+                        throw new GradleException('Survey directory is not fresh.')
+                    }
+                    new File(directory, 'eula.txt').setText('eula=true\n', 'UTF-8')
+                    new File(directory, 'server.properties').setText(
+                        'level-name=world\nlevel-seed=' + seed +
+                        '\nlevel-type=minecraft:normal\ngenerate-structures=true\n' +
+                        'server-ip=127.0.0.1\nserver-port=25565\nwhite-list=true\n' +
+                        'online-mode=true\nview-distance=3\nsimulation-distance=3\n' +
+                        'max-tick-time=-1\n', 'UTF-8')
+                    new File(directory, '.rail-batch').setText(seed + '\n', 'UTF-8')
+                }
+            }
+        }
         gameTestServer {
             type = 'gameTestServer'
             // GameTests reserve durable actors. Each invocation needs an independent world,
@@ -694,5 +740,49 @@ tasks.named('runRecoveryLegacy').configure {
             if(!file("evidence/v2-opening/client/${mode}.txt").text.contains("PASS ${mode}"))throw new GradleException('Opening client gate incomplete')
             logger.lifecycle("OPENING_CHILD_EXIT=${executionResult.get().exitValue}")
         }
+    }
+}
+
+
+// Never run this fixture in CI or in an existing client profile.
+// Refresh the existing right-secondary DISPLAY1 monitor selector before invocation.
+tasks.named('runFieldPreview').configure {
+    doFirst {
+        if(fieldPreviewId=='UNSELECTED'||!System.getProperty('os.name').startsWith('Windows'))
+            throw new GradleException('Explicit Windows screenshot invocation required')
+        if(System.getenv('CI')!=null)throw new GradleException('No unattended CI client launch')
+        def monitorFile=file('evidence/v2-04/field-preview/monitor.json')
+        if(!monitorFile.isFile()||System.currentTimeMillis()-monitorFile.lastModified()>600000L)
+            throw new GradleException('Refresh the DISPLAY1 monitor selection')
+        def monitor=new groovy.json.JsonSlurper().parse(monitorFile)
+        def agent=file('build/monitor-agent.jar')
+        if(!agent.isFile())throw new GradleException('Build the monitor agent first')
+        if(fieldPreviewEvidence.exists()||new File(fieldPreviewProfile,'saves').exists()
+                ||new File(fieldPreviewProfile,'options.txt').exists()||new File(fieldPreviewProfile,'.field-preview').exists())
+            throw new GradleException('Use a fresh preview ID; do not reuse saves or evidence')
+        fieldPreviewProfile.mkdirs();fieldPreviewEvidence.mkdirs()
+        if(!fieldPreviewProfile.isDirectory()||!fieldPreviewEvidence.isDirectory())
+            throw new GradleException('Cannot create isolated directories')
+        if(!fieldPreviewProfile.canonicalFile.toPath().startsWith(file('../../work/v2-04-field-preview').canonicalFile.toPath())
+                ||!fieldPreviewEvidence.canonicalFile.toPath().startsWith(file('evidence/v2-04/field-preview').canonicalFile.toPath()))
+            throw new GradleException('Unexpected screenshot directory')
+        jvmArgs '--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED',"-javaagent:${agent.absolutePath}=${monitor.x},${monitor.y}"
+        ['Left':'left','Top':'top','Width':'width','Height':'height'].each { k,v -> systemProperty "whileaway.monitor${k}",monitor[v].toString() }
+        def muted=['master','music','record','weather','block','hostile','neutral','player','ambient','voice']
+        def lines=muted.collect { "soundCategory_${it}:0.0" }
+        lines.addAll(['narrator:0','onboardAccessibility:false','tutorialStep:none','pauseOnLostFocus:false','lang:ko_kr','renderDistance:8','simulationDistance:5','fullscreen:false','overrideWidth:1100','overrideHeight:700'])
+        def options=new File(fieldPreviewProfile,'options.txt')
+        options.setText(lines.join('\n')+'\n','UTF-8')
+        if(!muted.every { options.text.contains("soundCategory_${it}:0.0") }||!options.text.contains('narrator:0'))
+            throw new GradleException('Prelaunch mute gate failed')
+        new File(fieldPreviewProfile,'.field-preview').setText(fieldPreviewId,'UTF-8')
+    }
+    doLast {
+        def manifest=new File(fieldPreviewEvidence,'preview.txt')
+        if(!manifest.isFile()||!manifest.text.contains('PASS SCRIPTED_REAL_CLIENT_CAPTURE 9 PNG files')||manifest.text.contains('FAIL '))
+            throw new GradleException('Field screenshot fixture did not complete')
+        def names=['hall-exterior.png','hall-interior.png','annex-exterior.png','annex-interior.png','shelter-exterior.png','shelter-interior.png','horizon-active.png','horizon-trace.png','listener-warning.png']
+        if(!names.every { new File(fieldPreviewEvidence,"screenshots/${it}").isFile() })
+            throw new GradleException('Expected screenshot files missing')
     }
 }

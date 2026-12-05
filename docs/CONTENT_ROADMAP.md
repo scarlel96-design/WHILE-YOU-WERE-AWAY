@@ -66,3 +66,71 @@
 - **엔딩:** 준비와 선택의 인과·플레이어 숙련 존중·후일담·월드 지속성.
 
 위 게이트의 "품질"은 구현 여부와 별도로 인간 평가에서 확인한다. 프로그램이 실행된 사실만으로 공포·감동·미감을 확인했다고 주장하지 않는다.
+
+## 6. 2026-11-30 V2-04 field experiment candidate
+
+R05 (PR #10) is a separate branch from R04: Linux/Windows 133/133 GameTests each; 36 actual candidate observations, one passage start with physical signature, zero office starts. GAP-010 remains OPEN. R06 adds a portable comparison of actual lit/dark copper bulb states at the two existing facilities, using the vanilla lever and local sign geometry. Its CI and human play remain unverified. See [R06](work/V2-04-R06.md). R05 and R06 require a combined verification before integration; no release or completion-rate change.
+
+## 7. 2026-11-30 V2-04 integrated field echo candidate
+
+R07 combines the R05 worldgen survey and R06 field experiment in a separate candidate, preserving the two original PRs. R05 reported real candidate observations: 36, one passage start and physical signature, no office starts. R06 Linux/Windows logs each confirm 135/135 GameTests; Linux assets 10,908. R07 adds a private, item-transition-gated atmospheric knock with a text equivalent after the second contrasting passage lamp observation. No causal lore claim or campaign gate. Combined CI is pending. GAP-010 and human experience remain OPEN/NOT TESTED. See [R07](work/V2-04-R07.md). Overall content percentage remains UNKNOWN.
+
+## 8. 2026-11-30 V2-04 passage approach candidate
+
+R07 combined CI passed: Linux/Windows 135/135 each, 10,910 asset assertions; actual 36 placement samples repeated with the same single passage signature. R08 adds per-candidate placement and layout/terrain/biome replay evidence plus a kit-independent, natural passage entry–interior–return atmosphere event. No new structure or dimension; no danger or physical geometry change. Combined CI pending; GAP-010 OPEN. See [R08](work/V2-04-R08.md). Overall completion remains UNKNOWN.
+
+## 9. 2026-11-30 V2-04 repeated waiting hall candidate
+
+R08 Linux/Windows 136/136 each and 10,912 asset assertions passed; 36 real placement samples, 1 passage signature, zero office starts. Replay: 18 heightmap mismatches, 16 relief rejections, one biome rejection, one accepted; four overlapping placement rejections. R09 adds an independent 15×7×19 natural structure with repeated 02 room markings, visible vanilla magma hazard, two bypasses and two exits. The survey now requires 54 facility candidates including the existing 36. Combined CI and actual hall placement pending. No dynamic spatial change, new Threat, or human quality verification. GAP-010 OPEN. [R09](work/V2-04-R09.md).
+
+## 10. 2026-12-01 V2-04 waiting hall ceiling echo candidate
+
+R09 verified Linux/Windows 139/139 each, 17,143 asset assertions and deterministic NBT reproduction. Natural survey 54 candidates: one passage and one hall with physical signatures, no office starts. R10 adds player-local warning, bounded overhead tile rendering and voluntary exit/recovery in the existing natural hall. No structure, terrain, collision, damage or story-save change. New packet and client option; combined CI pending and real client rendering NOT TESTED. GAP-010 OPEN. [R10](work/V2-04-R10.md).
+
+## 11. 2026-12-01 V2-04 waiting hall pressure candidate
+
+R10 actual CI passed Linux/Windows 141/141 each, 17,146 asset assertions and deterministic NBT reproduction. Natural survey retains 54 candidates, one passage and one hall physical signature. R11 adds a single warned server-side 2 HP generic damage request inside the marked yellow boundary during the existing hall anomaly; 40-tick grace, retreat cancellation, health/peaceful/encounters/geometry guards, server opt-out and no extra damage on the two aisles. Existing magma damage is separate. No new monster, NBT, terrain, story-save or packet change. Four JUnit and two GameTests added; new CI and actual player damage delivery pending. GAP-010 OPEN. [R11](work/V2-04-R11.md).
+
+## 12. 2026-12-01 V2-04 folded figure candidate
+
+R11 actual CI passed Linux/Windows 143/143 each, 17,149 asset assertions and 54 natural candidates with passage/hall signatures. R12 adds a distinct short-lived no-save hall creature, separate mesh/atlas and four animated poses, warning/approach/windup/retreat rules, one melee attempt, and an optional variant mutually exclusive with the same visit pressure pulse. Two JUnit and two GameTests added including a mock-player damage adapter test. New CI pending; real connected player, pathfinding, appearance, audio and human experience NOT TESTED. GAP-010 OPEN. [R12](work/V2-04-R12.md).
+
+## 13. 2026-12-01 V2-04 folded figure lifecycle candidate
+
+R12 actual CI passed Linux/Windows 145/145 each, 17,187 asset assertions and 54 natural candidates, including mock-player pressure damage. R13 adds absolute expiry, visit-owned creature cancellation, bounded path acceptance, push prevention, final melee rechecks and progressive warning/windup animation. Five GameTests cover real placement and mock-player shared behavior, synthetic path guards, ownership, serialization and expiry; new CI pending. Connected multiplayer, actual chunk unload, natural visit full pursuit, client rendering, load and human experience NOT TESTED. Original audio and further location content deferred. GAP-010 OPEN. [R13](work/V2-04-R13.md).
+
+## 14. 2026-12-01 V2-04 observation annex candidate
+
+R13 actual CI passed Linux/Windows 150/150 each, 17,188 asset assertions and 54 natural candidates with passage/hall signatures. R14 adds a distinct 13×6×15 observation annex with paired sealed booths, contradictory same-time records, vanilla switchable lights, two valid alignment solutions and a notebook-local comparison cue. Adds original 0.5-second figure_unfold Vorbis warning with silent decode and remote SHA256 verification. Three GameTests and one JUnit method, deterministic annex NBT, 72 candidate survey, retained old terrain protections. New CI pending; client interaction, sound quality, natural annex discovery NOT TESTED. GAP-010 OPEN. [R14](work/V2-04-R14.md).
+
+## 15. 2026-12-02 V2-04 annex gaze paradox candidate
+
+R14 actual CI passed Linux/Windows 153/153 each, 20,839 asset assertions and 11 audio decodes. Natural survey 72 candidates, passage/hall signatures only; annex 0/18 (12 heightmap mismatch, 6 relief rejection). R15 adds a private, non-physical gaze-dependent silhouette between two intact sealed booths, 12-tick observation/10-tick look-away transitions, 160-tick limit and session rate limit. Extends the notebook to report the nearest loaded start for each of four facility types. Survey expands to 90 candidates without changing terrain protection or NBT. Three JUnit and two GameTests added, new CI pending. Client rendering, connected interaction, and natural annex discovery remain NOT TESTED. GAP-010 OPEN. [R15](work/V2-04-R15.md).
+
+## 16. 2026-12-05 V2-04 return shelter candidate
+
+R15 actual Linux/Windows 155/155, 20,839 assets and 11 audio decodes PASS. Natural survey 90 candidates, three starts/signatures, including first observation annex at seed 1482 chunk (99,5). R16 adds compact 9×6×11 return shelter with usable crafting/storage/furnace furniture, open exits, optional cross-site handover records and a fifth notebook search type. Existing terrain policy retained; 108 natural candidates required. One JUnit and three GameTests added, asset and reproducibility checks extended. New CI pending. Actual client, human recovery and new natural shelter NOT TESTED. GAP-010 OPEN. [R16](work/V2-04-R16.md).
+
+## 17. 2026-12-05 V2-04 horizon event candidate
+
+R16 actual Linux/Windows 158/158, 22,723 asset assertions, 11 audio decodes, 108 natural candidates with four physical signatures including first return shelter (seed 81057 chunk -21,-22). R17 adds a player-local 64-block segmented floating railway with warning/active/recovery, 455-column loaded-sky gate, optional settings, bounded session and notebook-only completion trace. Four JUnit and three GameTests added. New CI pending. Existing terrain and save contracts unchanged. Real client, connected gameplay, human fear, physical persistent scar and full Fear Director NOT TESTED/DEFERRED. GAP-010 OPEN. [R17](work/V2-04-R17.md).
+
+## 18. 2026-12-06 V2-04 horizon trace candidate
+
+R17 actual Linux/Windows overall FAIL at compileTestJava (Minecraft BlockPos dependency in JUnit); GameTest 161/161 both, Linux 22,729 asset assertions and 108 natural candidates/four physical signatures PASS. R18 extracts pure Java column gate, adds notebook-local completion/departure/revisit trace and three stationary railway remnants, iron rail detail, two new GameTests and explicit isolated Windows capture fixture for eight PNGs. New CI pending. Actual screenshot capture, connected gameplay, original horizon audio, physical scar and independent threat NOT RUN/DEFERRED. GAP-010 OPEN. [R18](work/V2-04-R18.md), [capture](work/V2-04-FIELD-PREVIEW.md).
+
+## 19. 2026-12-06 V2-04 Listener threat candidate
+
+R18 actual full Linux/Windows PASS, 163/163 each, 22,737 assets, 11 audio decodes, 108 natural candidates/four signatures. R19 adds independent low quadruped with original geometry/atlas/three animations, movement-sensitive bounded pursuit, quiet escape, warned single strike, facility/overlap guards and cooldown. Four JUnit and two GameTests added. New CI pending. Actual connected movement, damage, renderer and screenshots NOT TESTED. Dedicated audio and full Fear Director deferred. GAP-010 OPEN. [R19](work/V2-04-R19.md).
+
+## 20. 2026-12-06 V2-04 encounter coordination candidate
+
+R19 actual Linux/Windows 165/165, 22,792 asset assertions, 11 decodes, atlas reproduction and 108 natural candidates/four signatures PASS. R20 adds two original locally decoded Vorbis cues, five-kind session-local exclusion and 200-tick recovery, canonical reading/chase gate, deferred annex presentation, ninth real-client capture target, three JUnit and two GameTests. New CI pending. Actual client capture, connected gameplay and hearing/visual quality NOT TESTED. Full Fear Director and independent discovery expansion deferred. GAP-010 OPEN. [R20](work/V2-04-R20.md).
+
+## 21. 2026-12-06 V2-04 deep mining anomaly candidate
+
+R20 verified Linux/Windows 167/167, 22,802 asset assertions, 13 audio decodes, 108 natural candidates and four physical signatures. R21 implements an independent mining-based discovery route from DESIGN_V05 §§26/36: confirmed rock removals, recent three-strike cadence, a fourth extra strike and three rising rock fragments in a read-only existing cave alcove. No notebook or railway prerequisite, new structure or world mutation. Sixth encounter reservation and client opt-out. Three JUnit and two GameTests added; new CI pending. Actual connected mining, cave discovery frequency, human/client quality NOT TESTED. Dedicated underground structure deferred; GAP-010 OPEN. [R21](work/V2-04-R21.md).
+
+## 22. 2026-12-06 V2-04 abandoned excavation candidate
+
+R21 verified full Linux/Windows CI 169/169, 22,811 assets, 13 audio decodes and 108 natural candidates/four signatures. R22 adds 9×6×11 underground excavation NBT with work furniture, shift records, optional notebook comparison and workerless cart presentation. Separate single-chunk dry rock/air noise-column and mouth gate, separate protected block tag, 126 survey candidates, three JUnit and three GameTests. New CI pending. Natural excavation placement, existing-world boundary regression, final cave accessibility, real client/capture and human experience NOT TESTED. GAP-010 OPEN. [R22](work/V2-04-R22.md).
