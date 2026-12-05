@@ -22,6 +22,11 @@ public final class AnnexNotebook {
                 ||tag.getInt("Rotation")!=site.turns())return 0;
         return tag.getInt("Flags")&AnnexLogic.MASK;
     }
+    public static boolean hasBothRecords(ItemStack stack){
+        var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
+        return tag.contains("Origin")&&tag.getInt("Rotation")>=0&&tag.getInt("Rotation")<4
+                &&(tag.getInt("Flags")&3)==3;
+    }
     public static void store(ItemStack stack,AnnexObservation.Site site,int flags){
         CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
             var entry=new net.minecraft.nbt.CompoundTag();
@@ -45,6 +50,7 @@ public final class AnnexNotebook {
             store(notebook,site,next);
             player.displayClientMessage(Component.translatable(sign==AnnexLogic.OCCUPIED
                     ?"story.whileaway.annex.occupied":"story.whileaway.annex.empty"),false);
+            if((next&3)==3)ShelterNotebook.showComparison(player,notebook);
             if((next&3)==3&&!AnnexLogic.completed(next))
                 player.displayClientMessage(Component.translatable("story.whileaway.annex.instructions"),false);
             return true;
