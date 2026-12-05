@@ -1,42 +1,42 @@
 {
   "distant_knock": {
-    "seconds": 4.0,
+    "seconds": 4,
     "channels": 1,
     "peak": 0.57244,
     "origin": "original deterministic synthesis; prototype"
   },
   "returning_steps": {
-    "seconds": 6.0,
+    "seconds": 6,
     "channels": 1,
     "peak": 0.40481,
     "origin": "original deterministic synthesis; prototype"
   },
   "wayfarer_breath": {
-    "seconds": 3.0,
+    "seconds": 3,
     "channels": 1,
     "peak": 0.5032,
     "origin": "original deterministic synthesis; prototype"
   },
   "wayfarer_attack": {
-    "seconds": 2.0,
+    "seconds": 2,
     "channels": 1,
     "peak": 0.47836,
     "origin": "original deterministic synthesis; prototype"
   },
   "signal_wake": {
-    "seconds": 5.0,
+    "seconds": 5,
     "channels": 1,
     "peak": 0.39127,
     "origin": "original deterministic synthesis; prototype"
   },
   "station_unease": {
-    "seconds": 20.0,
+    "seconds": 20,
     "channels": 1,
     "peak": 0.15306,
     "origin": "original deterministic synthesis; prototype"
   },
   "homeward": {
-    "seconds": 22.0,
+    "seconds": 22,
     "channels": 1,
     "peak": 0.1766,
     "origin": "original deterministic synthesis; prototype"
@@ -55,5 +55,12 @@
     "seconds": 3.6,
     "channels": 1,
     "source": "Original deterministic synthesis; tools/generate-wayfarer-audio.py"
+  },
+  "figure_unfold": {
+    "seconds": 0.5,
+    "channels": 1,
+    "peak": 0.5947262644767761,
+    "source": "Original deterministic PCM synthesis; tools/generate-figure-audio.py",
+    "sha256": "7167200e913a9a39feac5da16426f21088f5a51bdb2e2a0e6246bcf762a92061"
   }
 }
