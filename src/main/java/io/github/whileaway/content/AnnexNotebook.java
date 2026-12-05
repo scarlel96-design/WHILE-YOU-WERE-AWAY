@@ -22,6 +22,11 @@ public final class AnnexNotebook {
                 ||tag.getInt("Rotation")!=site.turns())return 0;
         return tag.getInt("Flags")&AnnexLogic.MASK;
     }
+    public static BlockPos recordedOrigin(ItemStack stack){
+        if(!hasBothRecords(stack))return null;
+        var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
+        return BlockPos.of(tag.getLong("Origin"));
+    }
     public static boolean hasBothRecords(ItemStack stack){
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
         return tag.contains("Origin")&&tag.getInt("Rotation")>=0&&tag.getInt("Rotation")<4
