@@ -57,6 +57,9 @@ public final class ShelterNotebook {
             player.displayClientMessage(Component.translatable("story.whileaway.shelter.compare"),false);
             player.displayClientMessage(Component.translatable(horizonRecorded(stack)
                     ?"story.whileaway.horizon.record":"story.whileaway.horizon.hint"),false);
+            var trace=HorizonTrace.read(stack);
+            if(trace!=null)player.displayClientMessage(Component.translatable(
+                    "story.whileaway.horizon.trace_location",trace.origin().getX(),trace.origin().getY(),trace.origin().getZ()),false);
         }
     }
     public static boolean read(ServerPlayer player,ItemStack stack,BlockPos clicked){
