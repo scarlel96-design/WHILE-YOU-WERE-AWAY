@@ -158,5 +158,11 @@
   "story.whileaway.rail_survey.site.rail_signal_office": "신호 관리소",
   "story.whileaway.rail_survey.site.rail_maintenance_passage": "정비 통로",
   "story.whileaway.rail_survey.site.repeated_waiting_hall": "반복 대합실",
-  "story.whileaway.rail_survey.site.observation_annex": "엇갈린 관측실"
+  "story.whileaway.rail_survey.site.observation_annex": "엇갈린 관측실",
+  "story.whileaway.rail_survey.site.return_shelter": "귀환 휴게소",
+  "story.whileaway.shelter.pending": "인계 기록 03, 06:10: 확인 보류.",
+  "story.whileaway.shelter.unverified": "인계 기록 03, 06:10: 미확인.",
+  "story.whileaway.shelter.repeat": "이미 이 인계 기록을 조사첩에 기록했다.",
+  "story.whileaway.shelter.both": "동일한 시각의 두 인계 기록을 확인했다. 여기에는 재실 여부의 확정 결과가 없다.",
+  "story.whileaway.shelter.compare": "관측실과 휴게소 기록의 번호와 시각이 일치한다. 그러나 휴게소에는 확인 보류와 미확인만 적혀 있다. 어느 기록이 사실인지는 아직 알 수 없다."
 }
