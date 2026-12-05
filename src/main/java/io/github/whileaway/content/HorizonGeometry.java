@@ -26,10 +26,13 @@ public final class HorizonGeometry {
     public static boolean clear(Level level,BlockPos origin,int turns,Predicate<BlockPos> loaded){
         if(turns<0||turns>3||origin.getY()+TOP_Y>=level.getMaxBuildHeight()
                 ||origin.getY()+BASE_Y<level.getMinBuildHeight())return false;
+        return clearColumns(origin,turns,loaded,p->level.getHeight(Heightmap.Types.WORLD_SURFACE,p.getX(),p.getZ()));
+    }
+    static boolean clearColumns(BlockPos origin,int turns,Predicate<BlockPos> loaded,java.util.function.ToIntFunction<BlockPos> height){
         for(int a=-HorizonEventLogic.HALF_SPAN;a<=HorizonEventLogic.HALF_SPAN;a++)
             for(int d=-HALF_DEPTH;d<=HALF_DEPTH;d++){
                 var p=at(origin,turns,a,BASE_Y,HorizonEventLogic.DISTANCE+d);
-                if(!loaded.test(p)||level.getHeight(Heightmap.Types.WORLD_SURFACE,p.getX(),p.getZ())>=p.getY()-2)
+                if(!loaded.test(p)||height.applyAsInt(p)>=p.getY()-2)
                     return false;
             }
         return true;
