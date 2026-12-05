@@ -3,6 +3,10 @@ package io.github.whileaway;
 import io.github.whileaway.content.AnnexNotebook;
 import io.github.whileaway.content.AnnexObservation;
 import io.github.whileaway.content.HorizonGeometry;
+import io.github.whileaway.content.HorizonTrace;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.nbt.CompoundTag;
 import io.github.whileaway.content.RailSurveyKit;
 import io.github.whileaway.content.ShelterNotebook;
 import io.github.whileaway.content.ShelterObservation;
@@ -73,6 +77,54 @@ public final class HorizonGameTests {
         h.assertTrue(!ShelterNotebook.horizonRecorded(other),"other item unaffected");
         h.assertTrue(ShelterNotebook.compared(book),"comparison retained");
         h.assertTrue(RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,"rail evidence retained");
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void traceCompletionAndDepartureAreBoundToTheOriginalNotebook(GameTestHelper h){
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        var other=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        var origin=h.absolutePos(new BlockPos(1,1,1));
+        RailSurveyKit.remember(book,RailSurveyLogic.Observation.SIGNAL_OFFICE);
+        AnnexNotebook.store(book,new AnnexObservation.Site(origin,0),3);
+        ShelterNotebook.store(book,new ShelterObservation.Site(origin.offset(128,0,0),0),3);
+        HorizonTrace.complete(book,origin,2);
+        var r=HorizonTrace.read(book);
+        h.assertTrue(r!=null&&r.origin().equals(origin)&&r.turns()==2&&!r.departed(),"atomic spatial record");
+        h.assertTrue(ShelterNotebook.horizonRecorded(book),"completion bit retained");
+        h.assertTrue(!HorizonTrace.near(r,origin),"must depart first");
+        h.assertTrue(!HorizonTrace.noteDeparture(book,origin.offset(47,0,0)),"47 blocks insufficient");
+        h.assertTrue(HorizonTrace.noteDeparture(book,origin.offset(48,0,0)),"48 block departure");
+        h.assertTrue(!HorizonTrace.noteDeparture(book,origin.offset(49,0,0)),"departure idempotent");
+        var copy=book.copy();
+        h.assertTrue(HorizonTrace.near(HorizonTrace.read(copy),origin.offset(12,0,0)),"return boundary");
+        h.assertTrue(!HorizonTrace.near(HorizonTrace.read(copy),origin.offset(13,0,0)),"outside return boundary");
+        HorizonTrace.complete(book,origin.offset(200,0,0),0);
+        h.assertTrue(HorizonTrace.read(book).origin().equals(origin),"no overwrite");
+        h.assertTrue(HorizonTrace.read(other)==null,"independent notebook");
+        h.assertTrue(ShelterNotebook.compared(book)&&RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,
+                "existing facility records preserved");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void legacyOrMalformedTraceDoesNotInventAWorldLocation(GameTestHelper h){
+        var legacy=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        ShelterNotebook.recordHorizon(legacy);
+        h.assertTrue(HorizonTrace.read(legacy)==null,"legacy boolean has no coordinates");
+        HorizonTrace.complete(legacy,h.absolutePos(BlockPos.ZERO),1);
+        h.assertTrue(HorizonTrace.read(legacy)==null,"no fabricated legacy location");
+        CustomData.update(DataComponents.CUSTOM_DATA,legacy,tag->{
+            var bad=new CompoundTag();
+            bad.putLong("Origin",0L);bad.putInt("Turns",4);bad.putBoolean("Departed",true);
+            tag.put("whileawayHorizonTrace",bad);
+        });
+        h.assertTrue(HorizonTrace.read(legacy)==null,"bad rotation rejected");
+        CustomData.update(DataComponents.CUSTOM_DATA,legacy,tag->{
+            var bad=new CompoundTag();
+            bad.putString("Origin","invalid");bad.putInt("Turns",0);bad.putBoolean("Departed",true);
+            tag.put("whileawayHorizonTrace",bad);
+        });
+        h.assertTrue(HorizonTrace.read(legacy)==null,"bad coordinate type rejected");
         h.succeed();
     }
 }
