@@ -36,9 +36,28 @@ public final class ShelterNotebook {
                 &&record.getInt("Rotation")<4
                 &&ShelterRecordLogic.compared(record.getInt("Flags"),AnnexNotebook.hasBothRecords(stack));
     }
+    private static final String HORIZON_KEY="whileawayHorizonInterval";
+    public static boolean horizonRecorded(ItemStack stack){
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(HORIZON_KEY);
+    }
+    public static void recordHorizon(ItemStack stack){
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->tag.putBoolean(HORIZON_KEY,true));
+    }
+    private static boolean far(BlockPos a,BlockPos b){
+        if(a==null)return false;
+        long dx=(long)a.getX()-b.getX(),dz=(long)a.getZ()-b.getZ();
+        return dx*dx+dz*dz>=64L*64L;
+    }
+    public static boolean awayFromRecordedSites(ItemStack stack,BlockPos pos){
+        return compared(stack)&&far(BlockPos.of(entry(stack).getLong("Origin")),pos)
+                &&far(AnnexNotebook.recordedOrigin(stack),pos);
+    }
     public static void showComparison(ServerPlayer player,ItemStack stack){
-        if(compared(stack))player.displayClientMessage(Component.translatable(
-                "story.whileaway.shelter.compare"),false);
+        if(compared(stack)){
+            player.displayClientMessage(Component.translatable("story.whileaway.shelter.compare"),false);
+            player.displayClientMessage(Component.translatable(horizonRecorded(stack)
+                    ?"story.whileaway.horizon.record":"story.whileaway.horizon.hint"),false);
+        }
     }
     public static boolean read(ServerPlayer player,ItemStack stack,BlockPos clicked){
         if(!player.isAlive()||player.isSpectator())return false;
