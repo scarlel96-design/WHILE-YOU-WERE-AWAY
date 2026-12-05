@@ -36,7 +36,7 @@ public final class HorizonTrace {
         var entry=encode(new Record(origin.immutable(),turns,false));
         CustomData.update(DataComponents.CUSTOM_DATA,book,tag->{
             tag.put(KEY,entry);
-            tag.putBoolean("whileawayHorizonInterval",true);
+            tag.putBoolean(ShelterNotebook.HORIZON_KEY,true);
         });
     }
     public static boolean noteDeparture(ItemStack book,BlockPos pos){
