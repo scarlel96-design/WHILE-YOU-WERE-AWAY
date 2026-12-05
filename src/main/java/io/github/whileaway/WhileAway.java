@@ -108,6 +108,8 @@ public final class WhileAway {
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHorizonEvent.receiveTrace(payload)));
             registrar.playToClient(DeepEchoPayload.TYPE,DeepEchoPayload.CODEC,
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientDeepEcho.receive(payload)));
+            registrar.playToClient(ExcavationPayload.TYPE,ExcavationPayload.CODEC,
+                (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientExcavation.receive(payload)));
             registrar.playToServer(SceneAck.TYPE,SceneAck.CODEC,(payload,context)->context.enqueueWork(()->{
                 if(context.player() instanceof net.minecraft.server.level.ServerPlayer p)SceneRecovery.acknowledge(p,payload);
             }));

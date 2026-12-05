@@ -185,6 +185,16 @@ public final class RailWorldgenProbe {
         return false;
     }
 
+    static boolean containsExcavation(ServerLevel level,StructureStart start){
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            if(!bounded(box.getXSpan(),box.getYSpan(),box.getZSpan()))continue;
+            for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)
+                for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)level.getChunk(x,z);
+            if(io.github.whileaway.content.ExcavationObservation.inspect(level,box)!=null)return true;
+        }
+        return false;
+    }
     private static boolean bounded(int x, int y, int z) {
         return x > 0 && z > 0 && y > 0 && x <= 32 && z <= 32 && y <= 24;
     }

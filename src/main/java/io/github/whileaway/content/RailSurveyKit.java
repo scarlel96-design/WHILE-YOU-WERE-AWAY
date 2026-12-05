@@ -93,6 +93,8 @@ public final class RailSurveyKit extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (ExcavationNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (ShelterNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         if (AnnexNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
@@ -163,6 +165,7 @@ public final class RailSurveyKit extends Item {
         if (player.isShiftKeyDown()) {
             server.displayClientMessage(lampSummary(stack), false);
             ShelterNotebook.showComparison(server,stack);
+            ExcavationNotebook.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);

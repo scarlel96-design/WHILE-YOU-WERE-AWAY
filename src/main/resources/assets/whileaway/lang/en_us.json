@@ -183,5 +183,10 @@
   "story.whileaway.annex.echo_deferred": "The observation is recorded. You can inspect an aligned lamp again later.",
   "story.whileaway.deep_echo.repeat": "Distant strikes follow the rhythm of your recent mining.",
   "story.whileaway.deep_echo.extra": "A fourth strike sounds. Small stone fragments rise from the floor.",
-  "story.whileaway.deep_echo.end": "The strikes have ceased. Their cause remains unknown."
+  "story.whileaway.deep_echo.end": "The strikes have ceased. Their cause remains unknown.",
+  "story.whileaway.excavation.stopped": "Shift 05: work stopped after three strikes.",
+  "story.whileaway.excavation.absent": "Shift 05: four strikes, no crew.",
+  "story.whileaway.excavation.repeat": "This excavation record is already noted.",
+  "story.whileaway.excavation.compare": "The same shift records three and four strikes. It is not known whether the extra sound followed the stop.",
+  "story.whileaway.excavation.cue": "Something like a cart drags through the empty excavation chamber."
 }

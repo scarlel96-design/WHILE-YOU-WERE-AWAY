@@ -183,5 +183,10 @@
   "story.whileaway.annex.echo_deferred": "관측 기록은 보존됐다. 잠시 후 일치하는 표시등을 다시 확인할 수 있다.",
   "story.whileaway.deep_echo.repeat": "멀리서 방금 채굴한 박자와 같은 타격이 들려온다.",
   "story.whileaway.deep_echo.extra": "네 번째 타격이 울린다. 바닥의 작은 돌들이 위로 떠오른다.",
-  "story.whileaway.deep_echo.end": "타격음이 멎었다. 원인은 확인되지 않았다."
+  "story.whileaway.deep_echo.end": "타격음이 멎었다. 원인은 확인되지 않았다.",
+  "story.whileaway.excavation.stopped": "교대 기록 05: 세 번의 타격 후 작업 중지.",
+  "story.whileaway.excavation.absent": "교대 기록 05: 네 번의 타격, 작업자 없음.",
+  "story.whileaway.excavation.repeat": "이미 이 굴착 기록을 확인했다.",
+  "story.whileaway.excavation.compare": "같은 교대 기록에 세 번과 네 번의 타격이 남았다. 작업 중지 이후의 소리인지는 확정할 수 없다.",
+  "story.whileaway.excavation.cue": "텅 빈 굴착실에서 수레가 끌리는 소리가 들린다."
 }
