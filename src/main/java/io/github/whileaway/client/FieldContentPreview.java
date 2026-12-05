@@ -2,6 +2,8 @@ package io.github.whileaway.client;
 
 import io.github.whileaway.*;
 import io.github.whileaway.content.HorizonGeometry;
+import io.github.whileaway.core.EncounterTempo.Kind;
+import io.github.whileaway.entity.Listener;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -34,13 +36,15 @@ public final class FieldContentPreview {
     private static final String[] STRUCTURES={"repeated_waiting_hall","observation_annex","return_shelter"};
     private static final String[] SHOTS={"hall-exterior.png","hall-interior.png",
             "annex-exterior.png","annex-interior.png","shelter-exterior.png","shelter-interior.png",
-            "horizon-active.png","horizon-trace.png"};
+            "horizon-active.png","horizon-trace.png","listener-warning.png"};
     private static final int FLOOR=220;
     private static final BlockPos HORIZON=new BlockPos(0,FLOOR+1,80);
     private record Camera(double x,double y,double z,float yaw,float pitch){}
     private static volatile boolean queued,done;
     private static boolean started,captured,cueRequested;
     private static volatile Camera camera;
+    private static volatile UUID listenerId;
+    private static int listenerVisibleTicks;
     private static volatile int stage;
     private static int ticks,settled;
     private static Path evidence;
@@ -108,7 +112,7 @@ public final class FieldContentPreview {
                     ?new Camera(origin.getX()-12,FLOOR+7,depth/2.0,-90,18)
                     :new Camera(origin.getX()+width/2.0,FLOOR+1.02,1.5,0,0);
             move(p,c);camera=c;
-        }else{
+        }else if(shot<8){
             if(shot==6){
                 // Dedicated disposable world only. No player-world placement.
                 for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)
@@ -120,11 +124,34 @@ public final class FieldContentPreview {
             p.getAbilities().flying=false;p.onUpdateAbilities();
             camera=c;
         }
+        if(shot==8){
+            // Isolated fixture platform only. Do not alter a normal player world.
+            level.setDayTime(14000);
+            for(int x=-3;x<=3;x++)for(int z=-3;z<=9;z++)
+                level.setBlock(HORIZON.offset(x,-1,z),Blocks.STONE.defaultBlockState(),3);
+            var c=new Camera(HORIZON.getX()+.5,HORIZON.getY(),HORIZON.getZ()+.5,0,4);
+            move(p,c);p.setGameMode(GameType.SURVIVAL);
+            p.getAbilities().flying=false;p.onUpdateAbilities();camera=c;
+        }
         note("FIXTURE shot="+SHOTS[shot]+" camera="+camera);
     }
 
     private static void requestCue(ServerPlayer p,int shot){
         var level=p.serverLevel();
+        if(shot==8){
+            var at=HORIZON.offset(0,0,6);
+            check(ListenerEvents.eligible(p,null)&&HorizonEvents.outsideFacilities(p),"listener fixture context");
+            check(ListenerEvents.safeFootprint(level,at),"listener fixture footprint");
+            var mob=WhileAway.LISTENER.get().create(level);
+            check(mob!=null,"listener fixture entity");
+            mob.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);
+            check(level.noCollision(mob)&&level.isUnobstructed(mob)&&mob.hasLineOfSight(p),"listener fixture placement");
+            mob.bind(p,p.blockPosition());
+            check(EncounterCoordinator.reserve(p,Kind.LISTENER),"listener fixture reservation");
+            check(level.addFreshEntity(mob),"listener fixture spawn");
+            listenerId=mob.getUUID();
+            return;
+        }
         check(HorizonGeometry.clear(level,HORIZON,0,
                 pos->level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)!=null),
                 "sky volume not ready for screenshot");
@@ -158,7 +185,7 @@ public final class FieldContentPreview {
             UUID owner=mc.player.getUUID();
             if(stage>=SHOTS.length){
                 done=true;
-                note("PASS SCRIPTED_REAL_CLIENT_CAPTURE 8 PNG files; not natural gameplay or human quality approval");
+                note("PASS SCRIPTED_REAL_CLIENT_CAPTURE 9 PNG files; not natural gameplay or human quality approval");
                 server.execute(()->{
                     server.saveEverything(true,true,true);
                     server.halt(false);mc.execute(mc::stop);
@@ -197,8 +224,15 @@ public final class FieldContentPreview {
             }
             if(!captured){
                 if(stage<6&&settled<80)return;
-                if(stage>=6&&(!ClientHorizonEvent.renderedForPreview(stage==7)
+                if((stage==6||stage==7)&&(!ClientHorizonEvent.renderedForPreview(stage==7)
                         ||(stage==6&&ClientHorizonEvent.previewAge()<60)))return;
+                if(stage==8){
+                    if(listenerId==null||mc.level.getEntitiesOfClass(Listener.class,
+                            mc.player.getBoundingBox().inflate(12),mob->listenerId.equals(mob.getUUID())&&mob.isAlive()).isEmpty()){
+                        listenerVisibleTicks=0;return;
+                    }
+                    if(++listenerVisibleTicks<5)return;
+                }
                 Screenshot.grab(evidence.toFile(),SHOTS[stage],mc.getMainRenderTarget(),c->{});
                 captured=true;return;
             }
