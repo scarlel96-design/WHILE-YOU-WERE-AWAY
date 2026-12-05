@@ -179,6 +179,7 @@ public final class RailSurveyKit extends Item {
                     Component.translatable("story.whileaway.rail_survey.overworld"), false);
             return InteractionResultHolder.success(stack);
         }
+        io.github.whileaway.HorizonEvents.offer(server,stack);
         var hits = closestLoadedStarts(server.serverLevel(), server.blockPosition());
         if (hits.isEmpty()) {
             server.displayClientMessage(
