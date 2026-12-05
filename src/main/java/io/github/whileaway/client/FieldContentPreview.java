@@ -173,8 +173,9 @@ public final class FieldContentPreview {
                         if(p==null||!StoryStorage.available(server))return;
                         if(shot==0){
                             var data=NarrativeData.get(server);var entry=data.entry(owner);
-                            while(entry.openingStage!=OpeningStage.COMPLETED)
+                            for(int i=0;i<32&&entry.openingStage!=OpeningStage.COMPLETED;i++)
                                 data.commitOpening(owner,entry.openingStage,p.blockPosition(),0,0,server.registryAccess());
+                            check(entry.openingStage==OpeningStage.COMPLETED,"fixture opening state not completed");
                         }
                         setupShot(p,shot);
                     }catch(Exception ex){fail(mc,ex);}finally{queued=false;}
