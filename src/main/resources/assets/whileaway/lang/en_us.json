@@ -152,7 +152,7 @@
   "story.whileaway.annex.first_records": "Record both window signs with the notebook first.",
   "story.whileaway.annex.recorded": "This annex alignment is already recorded.",
   "story.whileaway.annex.mismatch": "The lamps differ. Set both on or both off.",
-  "story.whileaway.annex.match": "The lamps match. A knock comes from inside the sealed booth. Its cause is unknown.",
+  "story.whileaway.annex.match": "The lamps match. The alignment is recorded.",
   "subtitles.whileaway.figure_unfold": "Metallic resonance of the unfolding figure",
   "story.whileaway.rail_survey.reading_site": "Facility trace [%s]: %s, %s.",
   "story.whileaway.rail_survey.site.rail_signal_office": "Signal office",
@@ -178,5 +178,7 @@
   "story.whileaway.listener.windup": "The Listener lowers its body. Crouch and stay still, or move out of reach.",
   "story.whileaway.listener.evaded": "The Listener loses your movement and withdraws.",
   "subtitles.whileaway.listener_call": "Listener call",
-  "subtitles.whileaway.horizon_tension": "Railway resonance"
+  "subtitles.whileaway.horizon_tension": "Railway resonance",
+  "story.whileaway.annex.echo": "A knock comes from inside the sealed booth. Its cause is unknown.",
+  "story.whileaway.annex.echo_deferred": "The observation is recorded. You can inspect an aligned lamp again later."
 }

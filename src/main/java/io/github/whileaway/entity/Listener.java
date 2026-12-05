@@ -52,6 +52,7 @@ public final class Listener extends Monster implements GeoEntity {
         setTarget(player);
     }
     public Phase phase(){return state.phase();}
+    public boolean warningPose(){return entityData.get(POSE)==Phase.WARNING.ordinal();}
     private void finish(){getNavigation().stop();setTarget(null);discard();}
     private boolean inBounds(BlockPos p){return origin!=null&&origin.distSqr(p)<=16*16;}
     private boolean pathAllowed(ServerLevel l,Path path){

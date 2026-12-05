@@ -33,13 +33,36 @@ public final class AnnexNotebook {
                 &&(tag.getInt("Flags")&3)==3;
     }
     public static void store(ItemStack stack,AnnexObservation.Site site,int flags){
+        boolean offered=echoOffered(stack,site);
         CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
             var entry=new net.minecraft.nbt.CompoundTag();
             entry.putLong("Origin",site.origin().asLong());
             entry.putInt("Rotation",site.turns());
             entry.putInt("Flags",flags&AnnexLogic.MASK);
+            if(offered&&AnnexLogic.completed(flags))entry.putBoolean("EchoOffered",true);
             tag.put(KEY,entry);
         });
+    }
+    public static boolean echoOffered(ItemStack stack,AnnexObservation.Site site){
+        return AnnexLogic.completed(flags(stack,site))
+                &&stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag()
+                    .getCompound(KEY).getBoolean("EchoOffered");
+    }
+    public static boolean markEchoOffered(ItemStack stack,AnnexObservation.Site site){
+        if(!AnnexLogic.completed(flags(stack,site))||echoOffered(stack,site))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var entry=tag.getCompound(KEY);
+            entry.putBoolean("EchoOffered",true);tag.put(KEY,entry);
+        });
+        return true;
+    }
+    private static void offerEcho(ServerPlayer player,ItemStack notebook,AnnexObservation.Site site){
+        if(echoOffered(notebook,site))return;
+        if(io.github.whileaway.AnnexEchoOffer.offer(player,site)){
+            markEchoOffered(notebook,site);
+            StoryEvents.sound(player,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.at(10,2,7),.42f);
+            player.displayClientMessage(Component.translatable("story.whileaway.annex.echo"),false);
+        }else player.displayClientMessage(Component.translatable("story.whileaway.annex.echo_deferred"),false);
     }
     public static boolean read(ServerPlayer player,ItemStack notebook,BlockPos clicked){
         if(!player.isAlive()||player.isSpectator())return false;
@@ -66,6 +89,8 @@ public final class AnnexNotebook {
         }
         if(AnnexLogic.completed(before)){
             player.displayClientMessage(Component.translatable("story.whileaway.annex.recorded"),false);
+            if(AnnexObservation.compare(player.serverLevel(),site,3)==AnnexLogic.MASK)
+                offerEcho(player,notebook,site);
             return true;
         }
         int after=AnnexObservation.compare(player.serverLevel(),site,before);
@@ -75,9 +100,7 @@ public final class AnnexNotebook {
         }
         store(notebook,site,after);
         player.displayClientMessage(Component.translatable("story.whileaway.annex.match"),false);
-        // An unexplained sound, not proof of an occupant or an Observer connection.
-        StoryEvents.sound(player,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.at(10,2,7),.42f);
-        io.github.whileaway.AnnexEchoOffer.offer(player,site);
+        offerEcho(player,notebook,site);
         return true;
     }
 }

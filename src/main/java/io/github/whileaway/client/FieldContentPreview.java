@@ -228,7 +228,7 @@ public final class FieldContentPreview {
                         ||(stage==6&&ClientHorizonEvent.previewAge()<60)))return;
                 if(stage==8){
                     if(listenerId==null||mc.level.getEntitiesOfClass(Listener.class,
-                            mc.player.getBoundingBox().inflate(12),mob->listenerId.equals(mob.getUUID())&&mob.isAlive()).isEmpty()){
+                            mc.player.getBoundingBox().inflate(12),mob->listenerId.equals(mob.getUUID())&&mob.isAlive()&&mob.warningPose()).isEmpty()){
                         listenerVisibleTicks=0;return;
                     }
                     if(++listenerVisibleTicks<5)return;

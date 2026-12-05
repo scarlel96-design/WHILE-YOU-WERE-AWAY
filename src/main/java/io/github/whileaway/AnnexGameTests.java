@@ -89,6 +89,25 @@ public final class AnnexGameTests {
     }
 
     @GameTest(template="empty")
+    public static void annexEchoOfferRecordIsSeparateAndSiteBound(GameTestHelper h){
+        var site=place(h,false);
+        var otherSite=new AnnexObservation.Site(site.origin().offset(100,0,0),site.turns());
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        AnnexNotebook.store(book,site,3);
+        h.assertTrue(!AnnexNotebook.markEchoOffered(book,site),"unsolved cannot consume offer");
+        AnnexNotebook.store(book,site,7);
+        h.assertTrue(!AnnexNotebook.echoOffered(book,site),"solved without presentation remains eligible");
+        h.assertTrue(AnnexNotebook.markEchoOffered(book,site),"first accepted offer");
+        h.assertTrue(!AnnexNotebook.markEchoOffered(book,site),"no repeated offer record");
+        AnnexNotebook.store(book,site,7);
+        h.assertTrue(AnnexNotebook.echoOffered(book.copy(),site),"same-site record survives update and copy");
+        h.assertTrue(!AnnexNotebook.echoOffered(book,otherSite),"other site cannot borrow offer");
+        AnnexNotebook.store(book,otherSite,7);
+        h.assertTrue(!AnnexNotebook.echoOffered(book,otherSite),"new record starts unoffered");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void annexParadoxRespectsActualRotatedBoothSpace(GameTestHelper h){
         var site=place(h,true);
         var l=h.getLevel();
