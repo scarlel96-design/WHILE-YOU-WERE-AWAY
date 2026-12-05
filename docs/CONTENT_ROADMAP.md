@@ -130,3 +130,7 @@ R19 actual Linux/Windows 165/165, 22,792 asset assertions, 11 decodes, atlas rep
 ## 21. 2026-12-06 V2-04 deep mining anomaly candidate
 
 R20 verified Linux/Windows 167/167, 22,802 asset assertions, 13 audio decodes, 108 natural candidates and four physical signatures. R21 implements an independent mining-based discovery route from DESIGN_V05 §§26/36: confirmed rock removals, recent three-strike cadence, a fourth extra strike and three rising rock fragments in a read-only existing cave alcove. No notebook or railway prerequisite, new structure or world mutation. Sixth encounter reservation and client opt-out. Three JUnit and two GameTests added; new CI pending. Actual connected mining, cave discovery frequency, human/client quality NOT TESTED. Dedicated underground structure deferred; GAP-010 OPEN. [R21](work/V2-04-R21.md).
+
+## 22. 2026-12-06 V2-04 abandoned excavation candidate
+
+R21 verified full Linux/Windows CI 169/169, 22,811 assets, 13 audio decodes and 108 natural candidates/four signatures. R22 adds 9×6×11 underground excavation NBT with work furniture, shift records, optional notebook comparison and workerless cart presentation. Separate single-chunk dry rock/air noise-column and mouth gate, separate protected block tag, 126 survey candidates, three JUnit and three GameTests. New CI pending. Natural excavation placement, existing-world boundary regression, final cave accessibility, real client/capture and human experience NOT TESTED. GAP-010 OPEN. [R22](work/V2-04-R22.md).

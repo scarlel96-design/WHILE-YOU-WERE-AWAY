@@ -188,5 +188,6 @@
   "story.whileaway.excavation.absent": "교대 기록 05: 네 번의 타격, 작업자 없음.",
   "story.whileaway.excavation.repeat": "이미 이 굴착 기록을 확인했다.",
   "story.whileaway.excavation.compare": "같은 교대 기록에 세 번과 네 번의 타격이 남았다. 작업 중지 이후의 소리인지는 확정할 수 없다.",
-  "story.whileaway.excavation.cue": "텅 빈 굴착실에서 수레가 끌리는 소리가 들린다."
+  "story.whileaway.excavation.cue": "텅 빈 굴착실에서 수레가 끌리는 소리가 들린다.",
+  "story.whileaway.rail_survey.site.abandoned_excavation": "폐굴착실"
 }

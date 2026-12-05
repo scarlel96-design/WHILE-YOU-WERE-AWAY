@@ -222,6 +222,7 @@ for p,lines in [((2,2,1),['05','폐굴착실','EXCAVATION']),((1,2,6),['SHIFT 05
     state,nbt=cells[p]
     check(state['Name']=='minecraft:oak_wall_sign','excavation sign')
     check([json.loads(line)['text'] for line in nbt['front_text']['messages'][:3]]==lines,'excavation record text')
+for data in (ko,en):check(bool(data.get('story.whileaway.rail_survey.site.abandoned_excavation','').strip()),'excavation search name')
 for suffix in ('stopped','absent','repeat','compare','cue'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.excavation.'+suffix,'').strip()),'excavation text '+lang+':'+suffix)

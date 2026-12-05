@@ -210,7 +210,8 @@ public final class RailSurveyKit extends Item {
     private static java.util.Map<String,SurveyHit> closestLoadedStarts(ServerLevel level, BlockPos playerPos) {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var targets = new java.util.LinkedHashMap<String,Structure>();
-        for(String id:new String[]{"rail_signal_office","rail_maintenance_passage","repeated_waiting_hall","observation_annex","return_shelter"}){
+        for(String id:new String[]{"rail_signal_office","rail_maintenance_passage","repeated_waiting_hall","observation_annex","return_shelter","abandoned_excavation"}){
+            if(id.equals("abandoned_excavation")&&playerPos.getY()>0)continue;
             var target=registry.get(WhileAway.id(id));
             if(target!=null)targets.put(id,target);
         }
