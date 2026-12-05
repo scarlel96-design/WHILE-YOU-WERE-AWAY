@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -16,6 +16,7 @@ public final class StoryConfig {
         HALL_PRESSURE = b.comment("Allow a single warned pressure pulse inside the marked waiting hall hazard. Disable without changing world data.").define("hallPressure", true);
         HALL_FIGURE = b.comment("Allow the optional short-lived folded figure encounter in intact waiting halls.").define("hallFigure",true);
         HORIZON_EVENT = b.comment("Allow the optional distant railway event after field investigation.").define("horizonEvent",true);
+        LISTENER=b.comment("Allow the optional movement-sensitive listener encounter after passage research.").define("listenerEncounter",true);
         SPEC = b.build();
     }
     private StoryConfig() {}

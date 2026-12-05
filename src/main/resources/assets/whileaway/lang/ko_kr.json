@@ -172,5 +172,9 @@
   "story.whileaway.horizon.record": "조사첩: 두 시설의 기록을 비교한 뒤 열린 지형에서 발생한 신호 구간이 종료됐다. 원인은 미확인.",
   "story.whileaway.horizon.trace_departed": "사건 위치에서 충분히 멀어졌다. 처음의 위치로 돌아가 조사첩을 다시 사용해 보자.",
   "story.whileaway.horizon.trace_return": "철교가 있던 자리에 세 개의 잔영이 남아 있다. 신호의 원인은 여전히 미확인이다.",
-  "story.whileaway.horizon.trace_location": "철교 사건 기록 위치: X %s, Y %s, Z %s. 이곳에서 48블록 이상 벗어나 조사첩을 사용한 뒤 돌아오자."
+  "story.whileaway.horizon.trace_location": "철교 사건 기록 위치: X %s, Y %s, Z %s. 이곳에서 48블록 이상 벗어나 조사첩을 사용한 뒤 돌아오자.",
+  "entity.whileaway.listener": "청음체",
+  "story.whileaway.listener.warning": "네발로 웅크린 형상이 당신의 움직임에 반응한다. 웅크리고 가만히 있으면 물러날 수 있다.",
+  "story.whileaway.listener.windup": "청음체가 몸을 낮춘다. 멈추거나 거리를 벌려라.",
+  "story.whileaway.listener.evaded": "청음체가 움직임을 놓치고 물러났다."
 }

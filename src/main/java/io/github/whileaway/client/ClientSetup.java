@@ -3,6 +3,7 @@ package io.github.whileaway.client;
 import io.github.whileaway.WhileAway;
 import io.github.whileaway.entity.Wayfarer;
 import io.github.whileaway.entity.FoldedFigure;
+import io.github.whileaway.entity.Listener;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -19,10 +20,19 @@ public final class ClientSetup {
         event.registerEntityRenderer(WhileAway.WAYFARER.get(), Renderer::new);
         event.registerEntityRenderer(WhileAway.FOLDED_FIGURE.get(), FigureRenderer::new);
         event.registerEntityRenderer(WhileAway.STORY_NPC.get(), NpcRenderer::new);
+        event.registerEntityRenderer(WhileAway.LISTENER.get(), ListenerRenderer::new);
     }
     public static final class NpcRenderer extends net.minecraft.client.renderer.entity.MobRenderer<io.github.whileaway.entity.StoryNpc,net.minecraft.client.model.VillagerModel<io.github.whileaway.entity.StoryNpc>> {
         public NpcRenderer(EntityRendererProvider.Context context){super(context,new net.minecraft.client.model.VillagerModel<>(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.VILLAGER)),.45f);}
         @Override public ResourceLocation getTextureLocation(io.github.whileaway.entity.StoryNpc entity){return ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png");}
+    }
+    public static final class ListenerModel extends GeoModel<Listener> {
+        @Override public ResourceLocation getModelResource(Listener entity){return WhileAway.id("geo/listener.geo.json");}
+        @Override public ResourceLocation getTextureResource(Listener entity){return WhileAway.id("textures/entity/listener.png");}
+        @Override public ResourceLocation getAnimationResource(Listener entity){return WhileAway.id("animations/listener.animation.json");}
+    }
+    public static final class ListenerRenderer extends GeoEntityRenderer<Listener> {
+        public ListenerRenderer(EntityRendererProvider.Context context){super(context,new ListenerModel());shadowRadius=.65f;}
     }
     public static final class FigureModel extends GeoModel<FoldedFigure> {
         @Override public ResourceLocation getModelResource(FoldedFigure entity){return WhileAway.id("geo/folded_figure.geo.json");}

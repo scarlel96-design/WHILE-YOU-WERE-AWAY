@@ -44,7 +44,7 @@ public final class HorizonEvents {
                 pos->level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)!=null);
     }
     /** Reject loaded facilities near the observer, including the rest shelter. */
-    static boolean outsideFacilities(ServerPlayer p){
+    public static boolean outsideFacilities(ServerPlayer p){
         var level=p.serverLevel();var pos=p.blockPosition();
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){

@@ -68,10 +68,11 @@ public final class Listener extends Monster implements GeoEntity {
         var p=owner==null?null:l.getServer().getPlayerList().getPlayer(owner);
         if(p==null||p.level()!=l||age<0||age>=ListenerLogic.LIFE||!ListenerEvents.eligible(p,this)
                 ||!inBounds(blockPosition())||!inBounds(p.blockPosition())
-                ||!ListenerEvents.loaded(l,blockPosition())||!ListenerEvents.loaded(l,p.blockPosition())){
+                ||!ListenerEvents.loaded(l,blockPosition())||!ListenerEvents.loaded(l,p.blockPosition())
+                ||!isAlive()||isRemoved()){
             finish();return;
         }
-        if(age%10==0&&!HorizonEvents.outsideFacilities(p)){finish();return;}
+        if(age%10==0&&(!HorizonEvents.outsideFacilities(p)||!l.canSeeSky(blockPosition().above()))){finish();return;}
         var position=p.position();
         boolean quiet=p.isShiftKeyDown()&&p.onGround()&&position.distanceToSqr(previous)<=.0036;
         previous=position;
@@ -81,7 +82,8 @@ public final class Listener extends Monster implements GeoEntity {
         state=result.state();
         entityData.set(POSE,state.phase().ordinal());
         if(state.phase()==Phase.END){
-            if(result.cue()==Cue.HIT&&!quiet&&visible&&reach&&ListenerEvents.eligible(p,this))
+            if(result.cue()==Cue.HIT&&!quiet&&visible&&reach&&ListenerEvents.eligible(p,this)
+                    &&HorizonEvents.outsideFacilities(p)&&l.canSeeSky(blockPosition().above()))
                 doHurtTarget(p);
             if(result.cue()==Cue.EVADE)p.displayClientMessage(Component.translatable("story.whileaway.listener.evaded"),true);
             finish();return;

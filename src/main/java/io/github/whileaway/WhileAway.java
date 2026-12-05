@@ -4,6 +4,7 @@ import io.github.whileaway.content.*;
 import io.github.whileaway.content.NoteBlock;
 import io.github.whileaway.entity.Wayfarer;
 import io.github.whileaway.entity.FoldedFigure;
+import io.github.whileaway.entity.Listener;
 import io.github.whileaway.entity.StoryNpc;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -51,6 +52,7 @@ public final class WhileAway {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StationEntity>> STATION_ENTITY = BLOCK_ENTITIES.register("station_anchor", () -> BlockEntityType.Builder.of(StationEntity::new, STATION.get()).build(null));
     public static final DeferredHolder<EntityType<?>, EntityType<Wayfarer>> WAYFARER = ENTITIES.register("wayfarer", () -> EntityType.Builder.<Wayfarer>of(Wayfarer::new, MobCategory.MONSTER).sized(0.75f, 2.6f).clientTrackingRange(10).build("whileaway:wayfarer"));
     public static final DeferredHolder<EntityType<?>, EntityType<FoldedFigure>> FOLDED_FIGURE = ENTITIES.register("folded_figure", () -> EntityType.Builder.<FoldedFigure>of(FoldedFigure::new, MobCategory.MONSTER).sized(.85f,2.35f).noSave().clientTrackingRange(8).build("whileaway:folded_figure"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Listener>> LISTENER = ENTITIES.register("listener", () -> EntityType.Builder.<Listener>of(Listener::new, MobCategory.MONSTER).sized(1.3f,1.3f).noSave().clientTrackingRange(8).build("whileaway:listener"));
     public static final DeferredHolder<EntityType<?>, EntityType<StoryNpc>> STORY_NPC = ENTITIES.register("story_npc", () -> EntityType.Builder.<StoryNpc>of(StoryNpc::new, MobCategory.CREATURE).sized(.6f,1.95f).clientTrackingRange(10).build("whileaway:story_npc"));
     public static final DeferredItem<NoteItem> WARNING_BOOK = ITEMS.register("warning_record", () -> new NoteItem("warning"));
     public static final DeferredItem<NoteItem> EVACUATION_BOOK = ITEMS.register("evacuation_record", () -> new NoteItem("evacuation"));
@@ -121,5 +123,5 @@ public final class WhileAway {
         NeoForge.EVENT_BUS.register(new NpcEvents());
         NeoForge.EVENT_BUS.register(new ReturnNetworkEvents());
     }
-    private void attributes(EntityAttributeCreationEvent event) { event.put(WAYFARER.get(), Wayfarer.attributes().build()); event.put(FOLDED_FIGURE.get(),FoldedFigure.attributes().build()); event.put(STORY_NPC.get(),StoryNpc.attributes().build()); }
+    private void attributes(EntityAttributeCreationEvent event) { event.put(WAYFARER.get(), Wayfarer.attributes().build()); event.put(FOLDED_FIGURE.get(),FoldedFigure.attributes().build()); event.put(LISTENER.get(),Listener.attributes().build()); event.put(STORY_NPC.get(),StoryNpc.attributes().build()); }
 }

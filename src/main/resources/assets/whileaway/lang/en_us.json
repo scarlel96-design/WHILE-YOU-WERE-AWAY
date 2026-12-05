@@ -172,5 +172,9 @@
   "story.whileaway.horizon.record": "Notebook: The signal interval following the comparison of the two facility records ended in open terrain. Cause unverified.",
   "story.whileaway.horizon.trace_departed": "You have moved away from the recorded site. Return to the original position and use the notebook again.",
   "story.whileaway.horizon.trace_return": "Three remnants appear where the railway signal occurred. The cause remains unverified.",
-  "story.whileaway.horizon.trace_location": "Railway signal location: X %s, Y %s, Z %s. Use the notebook at least 48 blocks away, then return."
+  "story.whileaway.horizon.trace_location": "Railway signal location: X %s, Y %s, Z %s. Use the notebook at least 48 blocks away, then return.",
+  "entity.whileaway.listener": "Listener",
+  "story.whileaway.listener.warning": "A crouched four-legged shape reacts to your movement. Crouch and stay still to make it withdraw.",
+  "story.whileaway.listener.windup": "The Listener lowers its body. Stop moving or move out of reach.",
+  "story.whileaway.listener.evaded": "The Listener loses your movement and withdraws."
 }
