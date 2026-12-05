@@ -164,5 +164,10 @@
   "story.whileaway.shelter.unverified": "Handover record 03, 06:10: NOT VERIFIED.",
   "story.whileaway.shelter.repeat": "This handover record is already noted.",
   "story.whileaway.shelter.both": "Both handover records share a time. Neither confirms the occupancy status.",
-  "story.whileaway.shelter.compare": "The annex and shelter records share a number and time. The shelter only records CHECK PENDING and NOT VERIFIED. Which account is true remains unknown."
+  "story.whileaway.shelter.compare": "The annex and shelter records share a number and time. The shelter only records CHECK PENDING and NOT VERIFIED. Which account is true remains unknown.",
+  "story.whileaway.horizon.hint": "Use the survey notebook again in open terrain away from both facilities.",
+  "story.whileaway.horizon.warning": "A distant metallic tension is audible. Look toward the open sky ahead.",
+  "story.whileaway.horizon.active": "Disconnected railway sections rise above the horizon.",
+  "story.whileaway.horizon.recovery": "The railway signal recedes. The surroundings become quiet again.",
+  "story.whileaway.horizon.record": "Notebook: The signal interval following the comparison of the two facility records ended in open terrain. Cause unverified."
 }
