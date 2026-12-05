@@ -118,3 +118,7 @@ R16 actual Linux/Windows 158/158, 22,723 asset assertions, 11 audio decodes, 108
 ## 18. 2026-12-06 V2-04 horizon trace candidate
 
 R17 actual Linux/Windows overall FAIL at compileTestJava (Minecraft BlockPos dependency in JUnit); GameTest 161/161 both, Linux 22,729 asset assertions and 108 natural candidates/four physical signatures PASS. R18 extracts pure Java column gate, adds notebook-local completion/departure/revisit trace and three stationary railway remnants, iron rail detail, two new GameTests and explicit isolated Windows capture fixture for eight PNGs. New CI pending. Actual screenshot capture, connected gameplay, original horizon audio, physical scar and independent threat NOT RUN/DEFERRED. GAP-010 OPEN. [R18](work/V2-04-R18.md), [capture](work/V2-04-FIELD-PREVIEW.md).
+
+## 19. 2026-12-06 V2-04 Listener threat candidate
+
+R18 actual full Linux/Windows PASS, 163/163 each, 22,737 assets, 11 audio decodes, 108 natural candidates/four signatures. R19 adds independent low quadruped with original geometry/atlas/three animations, movement-sensitive bounded pursuit, quiet escape, warned single strike, facility/overlap guards and cooldown. Four JUnit and two GameTests added. New CI pending. Actual connected movement, damage, renderer and screenshots NOT TESTED. Dedicated audio and full Fear Director deferred. GAP-010 OPEN. [R19](work/V2-04-R19.md).
