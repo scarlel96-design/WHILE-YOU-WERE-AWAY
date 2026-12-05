@@ -3,6 +3,7 @@ package io.github.whileaway.client;
 import com.mojang.math.Axis;
 import io.github.whileaway.ClientConfig;
 import io.github.whileaway.HorizonPayload;
+import io.github.whileaway.HorizonTracePayload;
 import io.github.whileaway.WhileAway;
 import io.github.whileaway.content.HorizonGeometry;
 import io.github.whileaway.core.HorizonEventLogic;
@@ -26,7 +27,8 @@ public final class ClientHorizonEvent {
     private static ClientLevel world;
     private static BlockPos origin;
     private static int turns,age;
-    private static void clear(){world=null;origin=null;age=0;}
+    private static boolean trace;
+    private static void clear(){world=null;origin=null;age=0;trace=false;}
     public static void receive(HorizonPayload packet){
         if(!packet.active()){
             if(origin!=null&&origin.equals(packet.origin())&&turns==packet.turns())clear();
@@ -35,7 +37,14 @@ public final class ClientHorizonEvent {
         var mc=Minecraft.getInstance();
         if(world!=null||mc.level==null||mc.player==null||packet.turns()<0||packet.turns()>3
                 ||!ClientConfig.HORIZON_SPATIAL_EFFECTS.get())return;
-        world=mc.level;origin=packet.origin();turns=packet.turns();age=0;
+        world=mc.level;origin=packet.origin();turns=packet.turns();age=0;trace=false;
+        if(!eligible(mc)||!volumeClear())clear();
+    }
+    public static void receiveTrace(HorizonTracePayload packet){
+        var mc=Minecraft.getInstance();
+        if(world!=null||mc.level==null||mc.player==null||packet.turns()<0||packet.turns()>3
+                ||!ClientConfig.HORIZON_SPATIAL_EFFECTS.get())return;
+        world=mc.level;origin=packet.origin();turns=packet.turns();age=0;trace=true;
         if(!eligible(mc)||!volumeClear())clear();
     }
     private static boolean eligible(Minecraft mc){
@@ -53,7 +62,7 @@ public final class ClientHorizonEvent {
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         if(world==null)return;
-        if(!eligible(Minecraft.getInstance())||++age>=HorizonEventLogic.ACTIVE||!volumeClear())clear();
+        if(!eligible(Minecraft.getInstance())||++age>=(trace?60:HorizonEventLogic.ACTIVE)||!volumeClear())clear();
     }
     private static void part(Minecraft mc,com.mojang.blaze3d.vertex.PoseStack pose,
             net.minecraft.client.renderer.MultiBufferSource buffers,BlockState block,
@@ -79,10 +88,13 @@ public final class ClientHorizonEvent {
             pose.mulPose(Axis.YP.rotationDegrees(-90f*turns));
             double z=HorizonEventLogic.DISTANCE;
             for(int segment=0;segment<8;segment++){
-                double x=-32+segment*8,y=HorizonGeometry.BASE_Y+HorizonEventLogic.lift(age,segment);
+                if(trace&&segment!=1&&segment!=4&&segment!=6)continue;
+                double x=-32+segment*8,y=HorizonGeometry.BASE_Y+(trace?0:HorizonEventLogic.lift(age,segment));
                 // Each section rises on its own. The whole span occupies the certified sky volume.
                 part(mc,pose,buffers,Blocks.DEEPSLATE_BRICKS.defaultBlockState(),x,y,z-2,8,1.4f,4);
+                // Two visible rail strips sit inside the guarded deck.
                 for(int side:new int[]{-1,1}){
+                    part(mc,pose,buffers,Blocks.IRON_BLOCK.defaultBlockState(),x,y+1.4,z+side*.85-.08,8,.10f,.16f);
                     double edge=z+side*1.7-.25;
                     part(mc,pose,buffers,Blocks.POLISHED_BLACKSTONE.defaultBlockState(),x,y+1.4,edge,8,.55f,.5f);
                     part(mc,pose,buffers,Blocks.DEEPSLATE_TILES.defaultBlockState(),x+.3,y+1.4,edge,.55f,6,.5f);
