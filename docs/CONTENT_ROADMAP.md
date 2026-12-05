@@ -110,3 +110,7 @@ R14 actual CI passed Linux/Windows 153/153 each, 20,839 asset assertions and 11 
 ## 16. 2026-12-05 V2-04 return shelter candidate
 
 R15 actual Linux/Windows 155/155, 20,839 assets and 11 audio decodes PASS. Natural survey 90 candidates, three starts/signatures, including first observation annex at seed 1482 chunk (99,5). R16 adds compact 9×6×11 return shelter with usable crafting/storage/furnace furniture, open exits, optional cross-site handover records and a fifth notebook search type. Existing terrain policy retained; 108 natural candidates required. One JUnit and three GameTests added, asset and reproducibility checks extended. New CI pending. Actual client, human recovery and new natural shelter NOT TESTED. GAP-010 OPEN. [R16](work/V2-04-R16.md).
+
+## 17. 2026-12-05 V2-04 horizon event candidate
+
+R16 actual Linux/Windows 158/158, 22,723 asset assertions, 11 audio decodes, 108 natural candidates with four physical signatures including first return shelter (seed 81057 chunk -21,-22). R17 adds a player-local 64-block segmented floating railway with warning/active/recovery, 455-column loaded-sky gate, optional settings, bounded session and notebook-only completion trace. Four JUnit and three GameTests added. New CI pending. Existing terrain and save contracts unchanged. Real client, connected gameplay, human fear, physical persistent scar and full Fear Director NOT TESTED/DEFERRED. GAP-010 OPEN. [R17](work/V2-04-R17.md).
