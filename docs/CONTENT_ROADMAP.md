@@ -134,3 +134,7 @@ R20 verified Linux/Windows 167/167, 22,802 asset assertions, 13 audio decodes, 1
 ## 22. 2026-12-06 V2-04 abandoned excavation candidate
 
 R21 verified full Linux/Windows CI 169/169, 22,811 assets, 13 audio decodes and 108 natural candidates/four signatures. R22 adds 9×6×11 underground excavation NBT with work furniture, shift records, optional notebook comparison and workerless cart presentation. Separate single-chunk dry rock/air noise-column and mouth gate, separate protected block tag, 126 survey candidates, three JUnit and three GameTests. New CI pending. Natural excavation placement, existing-world boundary regression, final cave accessibility, real client/capture and human experience NOT TESTED. GAP-010 OPEN. [R22](work/V2-04-R22.md).
+
+## 23. 2026-12-06 V2-04 Umbra candidate
+
+R22 verified Linux/Windows 172/172, 24,779 assets and 13 decodes. 126 survey candidates/four existing signatures; excavation 0/18, 12 footprint and 6 entrance rejections. R23 adds an independent light-sensitive underground entity after a completed deep echo, original 15-bone model/atlas/three animations, warned single strike, bright-light escape, common eight-kind encounter exclusion, four JUnit and two GameTests. Adds two isolated screenshot targets (11 total). New CI pending. Actual client/capture/connected gameplay NOT TESTED. Excavation placement unchanged; GAP-010 OPEN. [R23](work/V2-04-R23.md).
