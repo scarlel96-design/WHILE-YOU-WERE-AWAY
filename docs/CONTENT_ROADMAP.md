@@ -122,3 +122,7 @@ R17 actual Linux/Windows overall FAIL at compileTestJava (Minecraft BlockPos dep
 ## 19. 2026-12-06 V2-04 Listener threat candidate
 
 R18 actual full Linux/Windows PASS, 163/163 each, 22,737 assets, 11 audio decodes, 108 natural candidates/four signatures. R19 adds independent low quadruped with original geometry/atlas/three animations, movement-sensitive bounded pursuit, quiet escape, warned single strike, facility/overlap guards and cooldown. Four JUnit and two GameTests added. New CI pending. Actual connected movement, damage, renderer and screenshots NOT TESTED. Dedicated audio and full Fear Director deferred. GAP-010 OPEN. [R19](work/V2-04-R19.md).
+
+## 20. 2026-12-06 V2-04 encounter coordination candidate
+
+R19 actual Linux/Windows 165/165, 22,792 asset assertions, 11 decodes, atlas reproduction and 108 natural candidates/four signatures PASS. R20 adds two original locally decoded Vorbis cues, five-kind session-local exclusion and 200-tick recovery, canonical reading/chase gate, deferred annex presentation, ninth real-client capture target, three JUnit and two GameTests. New CI pending. Actual client capture, connected gameplay and hearing/visual quality NOT TESTED. Full Fear Director and independent discovery expansion deferred. GAP-010 OPEN. [R20](work/V2-04-R20.md).
