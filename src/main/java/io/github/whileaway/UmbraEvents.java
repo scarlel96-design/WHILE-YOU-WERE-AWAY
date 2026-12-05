@@ -31,6 +31,12 @@ public final class UmbraEvents {
         OPPORTUNITIES.put(p,new Opportunity(p.blockPosition().immutable(),now+400,now+1200));
     }
     public static boolean loaded(ServerLevel l,BlockPos p){return ListenerEvents.loaded(l,p);}
+    public static boolean loadedBetween(ServerLevel l,BlockPos a,BlockPos b){
+        for(int x=Math.min(a.getX(),b.getX())>>4;x<=Math.max(a.getX(),b.getX())>>4;x++)
+            for(int z=Math.min(a.getZ(),b.getZ())>>4;z<=Math.max(a.getZ(),b.getZ())>>4;z++)
+                if(l.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
+    }
     public static int light(ServerLevel l,BlockPos p){
         if(!loaded(l,p))return 15;
         return Math.max(l.getBrightness(LightLayer.BLOCK,p),l.getBrightness(LightLayer.BLOCK,p.above()));
@@ -59,7 +65,7 @@ public final class UmbraEvents {
         var origin=p.blockPosition();var front=p.getDirection();
         for(int distance:new int[]{7,8,9})for(int side:new int[]{0,-2,2})for(int dy:new int[]{0,1,-1}){
             var at=origin.relative(front,distance).relative(front.getClockWise(),side).offset(0,dy,0);
-            if(!safeGround(l,at)||light(l,at)>4)continue;
+            if(!safeGround(l,at)||light(l,at)>4||!loadedBetween(l,origin,at))continue;
             var mob=WhileAway.UMBRA.get().create(l);
             if(mob==null)return false;
             mob.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,p.getYRot()+180,0);

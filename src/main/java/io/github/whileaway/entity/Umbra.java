@@ -68,6 +68,7 @@ public final class Umbra extends Monster implements GeoEntity {
                 ||!UmbraEvents.eligible(p,this)||!EncounterCoordinator.active(p,Kind.UMBRA)
                 ||!inside(blockPosition())||!inside(p.blockPosition())
                 ||!UmbraEvents.loaded(l,blockPosition())||!UmbraEvents.loaded(l,p.blockPosition())
+                ||!UmbraEvents.loadedBetween(l,blockPosition(),p.blockPosition())
                 ||l.canSeeSky(blockPosition().above())){
             finish();return;
         }
@@ -95,8 +96,10 @@ public final class Umbra extends Monster implements GeoEntity {
             StoryEvents.sound(p,SoundEvents.STONE_BREAK,SoundSource.HOSTILE,blockPosition(),.55f);
             p.displayClientMessage(Component.translatable("story.whileaway.umbra.windup"),true);
         }
+        var currentPath=getNavigation().getPath();
+        if(currentPath!=null&&!pathAllowed(l,currentPath))getNavigation().stop();
         super.tick();
-        if(!inside(blockPosition()))finish();
+        if(!inside(blockPosition())||!UmbraEvents.loaded(l,blockPosition()))finish();
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar c){
         c.add(new AnimationController<>(this,"body",3,s->s.setAndContinue(switch(entityData.get(POSE)){
