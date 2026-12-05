@@ -7,58 +7,52 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
 
-/** Bounded, notebook-local spatial trace. It never places a world block. */
+/** Notebook-local spatial trace. No seed, world write or campaign authority. */
 public final class HorizonTrace {
     private static final String KEY="whileawayHorizonTrace";
     public static final int MAX_RETURN_DISTANCE=12, DEPARTURE_DISTANCE=48;
-    public record Record(BlockPos origin,int turns,long scope,boolean departed){}
+    public record Record(BlockPos origin,int turns,boolean departed){}
     private HorizonTrace(){}
     public static Record read(ItemStack book){
         var tag=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
         if(!ShelterNotebook.horizonRecorded(book)||!tag.contains("Origin",Tag.TAG_LONG)
-                ||!tag.contains("Turns",Tag.TAG_INT)||!tag.contains("Scope",Tag.TAG_LONG)
-                ||!tag.contains("Departed",Tag.TAG_BYTE))return null;
+                ||!tag.contains("Turns",Tag.TAG_INT)||!tag.contains("Departed",Tag.TAG_BYTE))return null;
         int turns=tag.getInt("Turns");
         if(turns<0||turns>3)return null;
-        return new Record(BlockPos.of(tag.getLong("Origin")),turns,tag.getLong("Scope"),tag.getBoolean("Departed"));
+        return new Record(BlockPos.of(tag.getLong("Origin")),turns,tag.getBoolean("Departed"));
     }
-    public static void write(ItemStack book,Record r){
+    private static CompoundTag encode(Record r){
         if(r.turns()<0||r.turns()>3)throw new IllegalArgumentException("Invalid rotation");
-        CustomData.update(DataComponents.CUSTOM_DATA,book,tag->{
-            var entry=new CompoundTag();
-            entry.putLong("Origin",r.origin().asLong());
-            entry.putInt("Turns",r.turns());
-            entry.putLong("Scope",r.scope());
-            entry.putBoolean("Departed",r.departed());
-            tag.put(KEY,entry);
-        });
+        var entry=new CompoundTag();
+        entry.putLong("Origin",r.origin().asLong());
+        entry.putInt("Turns",r.turns());
+        entry.putBoolean("Departed",r.departed());
+        return entry;
     }
-    public static void complete(ItemStack book,BlockPos origin,int turns,long seed){
+    public static void complete(ItemStack book,BlockPos origin,int turns){
         if(ShelterNotebook.horizonRecorded(book))return;
-        if(turns<0||turns>3)throw new IllegalArgumentException("Invalid rotation");
-        // Commit the completion and spatial trace in one item-data update.
+        var entry=encode(new Record(origin.immutable(),turns,false));
         CustomData.update(DataComponents.CUSTOM_DATA,book,tag->{
-            var entry=new CompoundTag();
-            entry.putLong("Origin",origin.asLong());
-            entry.putInt("Turns",turns);
-            entry.putLong("Scope",scope);
-            entry.putBoolean("Departed",false);
             tag.put(KEY,entry);
             tag.putBoolean("whileawayHorizonInterval",true);
         });
     }
-    public static boolean noteDeparture(ItemStack book,Record r,long seed,BlockPos pos){
-        if(r==null||r.seed()!=seed||r.departed()||r.origin().distSqr(pos)<DEPARTURE_DISTANCE*DEPARTURE_DISTANCE)return false;
-        write(book,new Record(r.origin(),r.turns(),r.seed(),true));
+    public static boolean noteDeparture(ItemStack book,BlockPos pos){
+        var r=read(book);
+        if(r==null||r.departed()||r.origin().distSqr(pos)<DEPARTURE_DISTANCE*DEPARTURE_DISTANCE)return false;
+        var entry=encode(new Record(r.origin(),r.turns(),true));
+        CustomData.update(DataComponents.CUSTOM_DATA,book,tag->tag.put(KEY,entry));
         return true;
     }
-    public static boolean near(Record r,long seed,BlockPos pos){
-        return r!=null&&r.seed()==seed&&r.departed()
+    public static boolean near(Record r,BlockPos pos){
+        return r!=null&&r.departed()
                 &&r.origin().distSqr(pos)<=MAX_RETURN_DISTANCE*MAX_RETURN_DISTANCE;
     }
-    public static boolean clear(ServerLevel level,Record r,long scope){
-        return r!=null&&r.seed()==level.getSeed()&&HorizonGeometry.clear(level,r.origin(),r.turns(),
+    public static boolean clear(ServerLevel level,Record r){
+        return r!=null&&level.dimension().equals(Level.OVERWORLD)
+                &&HorizonGeometry.clear(level,r.origin(),r.turns(),
                 p->level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null);
     }
 }
