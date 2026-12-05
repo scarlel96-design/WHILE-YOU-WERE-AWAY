@@ -114,3 +114,7 @@ R15 actual Linux/Windows 155/155, 20,839 assets and 11 audio decodes PASS. Natur
 ## 17. 2026-12-05 V2-04 horizon event candidate
 
 R16 actual Linux/Windows 158/158, 22,723 asset assertions, 11 audio decodes, 108 natural candidates with four physical signatures including first return shelter (seed 81057 chunk -21,-22). R17 adds a player-local 64-block segmented floating railway with warning/active/recovery, 455-column loaded-sky gate, optional settings, bounded session and notebook-only completion trace. Four JUnit and three GameTests added. New CI pending. Existing terrain and save contracts unchanged. Real client, connected gameplay, human fear, physical persistent scar and full Fear Director NOT TESTED/DEFERRED. GAP-010 OPEN. [R17](work/V2-04-R17.md).
+
+## 18. 2026-12-06 V2-04 horizon trace candidate
+
+R17 actual Linux/Windows overall FAIL at compileTestJava (Minecraft BlockPos dependency in JUnit); GameTest 161/161 both, Linux 22,729 asset assertions and 108 natural candidates/four physical signatures PASS. R18 extracts pure Java column gate, adds notebook-local completion/departure/revisit trace and three stationary railway remnants, iron rail detail, two new GameTests and explicit isolated Windows capture fixture for eight PNGs. New CI pending. Actual screenshot capture, connected gameplay, original horizon audio, physical scar and independent threat NOT RUN/DEFERRED. GAP-010 OPEN. [R18](work/V2-04-R18.md), [capture](work/V2-04-FIELD-PREVIEW.md).
