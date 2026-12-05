@@ -175,6 +175,6 @@
   "story.whileaway.horizon.trace_location": "철교 사건 기록 위치: X %s, Y %s, Z %s. 이곳에서 48블록 이상 벗어나 조사첩을 사용한 뒤 돌아오자.",
   "entity.whileaway.listener": "청음체",
   "story.whileaway.listener.warning": "네발로 웅크린 형상이 당신의 움직임에 반응한다. 웅크리고 가만히 있으면 물러날 수 있다.",
-  "story.whileaway.listener.windup": "청음체가 몸을 낮춘다. 멈추거나 거리를 벌려라.",
+  "story.whileaway.listener.windup": "청음체가 몸을 낮춘다. 웅크리고 정지하거나 거리를 벌려라.",
   "story.whileaway.listener.evaded": "청음체가 움직임을 놓치고 물러났다."
 }

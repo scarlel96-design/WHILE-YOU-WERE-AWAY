@@ -213,6 +213,24 @@ check(raw[:8]==b'\x89PNG\r\n\x1a\n','figure PNG signature')
 check(struct.unpack('>II',raw[16:24])==(128,128),'figure atlas dimensions')
 check(json.loads((R/'data/whileaway/loot_table/entities/folded_figure.json').read_text())['pools']==[],'figure has no loot')
 check('entity.whileaway.folded_figure' in ko,'figure localized entity')
+listener_geo=json.loads((R/'assets/whileaway/geo/listener.geo.json').read_text())['minecraft:geometry'][0]
+listener_bones={b['name'] for b in listener_geo['bones']}
+check(len(listener_bones)==len(listener_geo['bones'])==15,'listener unique bones')
+for b in listener_geo['bones']:
+    check(not b.get('parent') or b['parent'] in listener_bones,'listener parent exists')
+    for c in b.get('cubes',[]):
+        u,v=c['uv'];x,y,z=c['size']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'listener UV within atlas')
+listener_animations=json.loads((R/'assets/whileaway/animations/listener.animation.json').read_text())['animations']
+check(set(listener_animations)=={'animation.listener.'+n for n in ('warning','track','windup')},'listener animation coverage')
+for a in listener_animations.values():
+    check(set(a['bones'])<=listener_bones,'listener animation bones')
+raw=(R/'assets/whileaway/textures/entity/listener.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n','listener PNG signature')
+check(struct.unpack('>II',raw[16:24])==(128,128),'listener atlas dimensions')
+check(json.loads((R/'data/whileaway/loot_table/entities/listener.json').read_text())['pools']==[],'listener has no loot')
+for key in ('entity.whileaway.listener','story.whileaway.listener.warning','story.whileaway.listener.windup','story.whileaway.listener.evaded'):
+    for data in (ko,en):check(bool(data.get(key,'').strip()),'listener localization '+key)
 if len(sys.argv)>1:
     with zipfile.ZipFile(sys.argv[1]) as archive:
         for p in R.rglob('*'):
