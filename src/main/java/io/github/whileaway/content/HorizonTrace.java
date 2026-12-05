@@ -1,6 +1,5 @@
 package io.github.whileaway.content;
 
-import io.github.whileaway.core.HorizonEventLogic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -13,16 +12,16 @@ import net.minecraft.world.item.component.CustomData;
 public final class HorizonTrace {
     private static final String KEY="whileawayHorizonTrace";
     public static final int MAX_RETURN_DISTANCE=12, DEPARTURE_DISTANCE=48;
-    public record Record(BlockPos origin,int turns,long seed,boolean departed){}
+    public record Record(BlockPos origin,int turns,long scope,boolean departed){}
     private HorizonTrace(){}
     public static Record read(ItemStack book){
         var tag=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
         if(!ShelterNotebook.horizonRecorded(book)||!tag.contains("Origin",Tag.TAG_LONG)
-                ||!tag.contains("Turns",Tag.TAG_INT)||!tag.contains("Seed",Tag.TAG_LONG)
+                ||!tag.contains("Turns",Tag.TAG_INT)||!tag.contains("Scope",Tag.TAG_LONG)
                 ||!tag.contains("Departed",Tag.TAG_BYTE))return null;
         int turns=tag.getInt("Turns");
         if(turns<0||turns>3)return null;
-        return new Record(BlockPos.of(tag.getLong("Origin")),turns,tag.getLong("Seed"),tag.getBoolean("Departed"));
+        return new Record(BlockPos.of(tag.getLong("Origin")),turns,tag.getLong("Scope"),tag.getBoolean("Departed"));
     }
     public static void write(ItemStack book,Record r){
         if(r.turns()<0||r.turns()>3)throw new IllegalArgumentException("Invalid rotation");
@@ -30,7 +29,7 @@ public final class HorizonTrace {
             var entry=new CompoundTag();
             entry.putLong("Origin",r.origin().asLong());
             entry.putInt("Turns",r.turns());
-            entry.putLong("Seed",r.seed());
+            entry.putLong("Scope",r.scope());
             entry.putBoolean("Departed",r.departed());
             tag.put(KEY,entry);
         });
@@ -43,7 +42,7 @@ public final class HorizonTrace {
             var entry=new CompoundTag();
             entry.putLong("Origin",origin.asLong());
             entry.putInt("Turns",turns);
-            entry.putLong("Seed",seed);
+            entry.putLong("Scope",scope);
             entry.putBoolean("Departed",false);
             tag.put(KEY,entry);
             tag.putBoolean("whileawayHorizonInterval",true);
@@ -58,7 +57,7 @@ public final class HorizonTrace {
         return r!=null&&r.seed()==seed&&r.departed()
                 &&r.origin().distSqr(pos)<=MAX_RETURN_DISTANCE*MAX_RETURN_DISTANCE;
     }
-    public static boolean clear(ServerLevel level,Record r){
+    public static boolean clear(ServerLevel level,Record r,long scope){
         return r!=null&&r.seed()==level.getSeed()&&HorizonGeometry.clear(level,r.origin(),r.turns(),
                 p->level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null);
     }
