@@ -13,7 +13,7 @@ public final class ListenerLogic {
     public static Result step(State s,int age,boolean eligible,boolean quiet,boolean visible,boolean reach){
         if(s.phase()==Phase.END)return new Result(s,Cue.NONE);
         if(!eligible||age<0||age>=LIFE||age<s.since()
-                ||(s.last()>=0&&age!=s.last()+1))return end(s,age,Cue.END);
+                ||(s.last()<0&&age>1)||(s.last()>=0&&age!=s.last()+1))return end(s,age,Cue.END);
         int count=quiet?s.quiet()+1:0;
         if(count>=QUIET)return end(s,age,Cue.EVADE);
         // Crouched stationary players cannot be struck, even before quiet completes.

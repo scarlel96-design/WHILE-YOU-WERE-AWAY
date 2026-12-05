@@ -33,6 +33,9 @@ public final class ListenerGameTests {
         l.setBlock(p,Blocks.AIR.defaultBlockState(),3);
         l.setBlock(p.above(),Blocks.AIR.defaultBlockState(),3);
         h.assertTrue(ListenerEvents.safeGround(l,p),"clear dry solid ground");
+        l.setBlock(p.below(),Blocks.MAGMA_BLOCK.defaultBlockState(),3);
+        h.assertTrue(!ListenerEvents.safeGround(l,p),"magma rejected");
+        l.setBlock(p.below(),Blocks.STONE.defaultBlockState(),3);
         l.setBlock(p,Blocks.BRICKS.defaultBlockState(),3);
         h.assertTrue(!ListenerEvents.safeGround(l,p),"occupied rejected");
         h.assertTrue(l.getBlockState(p).is(Blocks.BRICKS),"obstacle retained");

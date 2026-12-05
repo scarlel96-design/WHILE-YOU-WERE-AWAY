@@ -29,6 +29,7 @@ public final class HorizonEvents {
     private static final String[] FACILITIES={"rail_signal_office","rail_maintenance_passage",
             "repeated_waiting_hall","observation_annex","return_shelter","abandoned_station"};
 
+    public static boolean activeFor(ServerPlayer p){return ACTIVE.containsKey(p);}
     private static boolean eligible(ServerPlayer p){
         return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&!p.isSleeping()
                 &&p.level().dimension().equals(Level.OVERWORLD)

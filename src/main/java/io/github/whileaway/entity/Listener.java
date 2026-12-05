@@ -58,7 +58,7 @@ public final class Listener extends Monster implements GeoEntity {
         if(path==null||!path.canReach()||path.getNodeCount()==0||path.getNodeCount()>32)return false;
         for(int i=0;i<path.getNodeCount();i++){
             var n=path.getNode(i);var p=new BlockPos(n.x,n.y,n.z);
-            if(!inBounds(p)||!ListenerEvents.safeGround(l,p))return false;
+            if(!inBounds(p)||!ListenerEvents.safeFootprint(l,p))return false;
         }
         return true;
     }

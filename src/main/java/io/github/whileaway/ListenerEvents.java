@@ -18,6 +18,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Blocks;
 
 /** Explicit survey contact only; no natural spawning or canonical actor changes. */
 public final class ListenerEvents {
@@ -25,7 +26,7 @@ public final class ListenerEvents {
     private ListenerEvents(){}
     public static boolean eligible(ServerPlayer p,Listener self){
         var l=p.serverLevel();
-        return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&!p.isSleeping()
+        return !HorizonEvents.activeFor(p)&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&!p.isSleeping()
                 &&!p.isInvulnerable()&&!p.getAbilities().invulnerable&&p.getHealth()>=8
                 &&l.dimension().equals(Level.OVERWORLD)&&l.getDifficulty()!=Difficulty.PEACEFUL
                 &&StoryConfig.ENCOUNTERS.get()&&StoryConfig.LISTENER.get()
@@ -41,8 +42,14 @@ public final class ListenerEvents {
     public static boolean safeGround(ServerLevel l,BlockPos p){
         return loaded(l,p)&&loaded(l,p.below())
                 &&l.getBlockState(p.below()).isCollisionShapeFullBlock(l,p.below())
+                &&!l.getBlockState(p.below()).is(Blocks.MAGMA_BLOCK)
                 &&l.getBlockState(p).isAir()&&l.getBlockState(p.above()).isAir()
                 &&l.getFluidState(p).isEmpty()&&l.getFluidState(p.below()).isEmpty();
+    }
+    public static boolean safeFootprint(ServerLevel l,BlockPos p){
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
+            if(!safeGround(l,p.offset(x,0,z)))return false;
+        return true;
     }
     public static boolean offer(ServerPlayer p,ItemStack book){
         if((RailSurveyKit.lampObservations(book)&12)!=12||ShelterNotebook.compared(book)
@@ -60,7 +67,7 @@ public final class ListenerEvents {
             var pos=origin.relative(front,10).relative(front.getClockWise(),side);
             for(int dy:new int[]{0,1,-1}){
                 var at=pos.offset(0,dy,0);
-                if(!safeGround(l,at)||!l.canSeeSky(at.above()))continue;
+                if(!safeFootprint(l,at)||!l.canSeeSky(at.above()))continue;
                 var mob=WhileAway.LISTENER.get().create(l);
                 if(mob==null)return false;
                 mob.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,p.getYRot()+180,0);

@@ -44,6 +44,7 @@ class ListenerLogicTest {
         }
     }
     @Test void expirationDiscontinuityAndEligibilityEndEncounter(){
+        assertEquals(Cue.END,step(initial(),40,true,false,true,true).cue());
         var s=step(initial(),0,true,false,true,true).state();
         assertEquals(Cue.END,step(s,2,true,false,true,true).cue());
         assertEquals(Cue.END,step(s,1,false,false,true,true).cue());
