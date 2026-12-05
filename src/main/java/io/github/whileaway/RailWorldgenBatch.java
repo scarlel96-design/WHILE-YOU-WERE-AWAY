@@ -22,7 +22,7 @@ public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
     private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},
             {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
-    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter"};
+    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation"};
 
     @SubscribeEvent
     public void started(ServerStartedEvent event) throws IOException {
@@ -80,10 +80,11 @@ public final class RailWorldgenBatch {
                         target.biomes()::contains);
                 boolean placementAllowed = placement.isStructureChunk(
                         level.getChunkSource().getGeneratorState(), candidate.x, candidate.z);
-                if (!(target instanceof RailSiteStructure rail)) {
-                    throw new IllegalStateException("Unexpected rail structure class");
-                }
-                String layoutOutcome = rail.diagnosticOutcome(context);
+                String layoutOutcome;
+                if(target instanceof RailSiteStructure rail)layoutOutcome=rail.diagnosticOutcome(context);
+                else if(target instanceof io.github.whileaway.content.ExcavationStructure excavation)
+                    layoutOutcome=excavation.diagnosticOutcome(context);
+                else throw new IllegalStateException("Unexpected structure class");
                 // Request a FULL chunk from the real Overworld generator.
                 LevelChunk chunk = level.getChunk(candidate.x, candidate.z);
                 var start = chunk.getStartForStructure(target);
@@ -96,6 +97,7 @@ public final class RailWorldgenBatch {
                         case "repeated_waiting_hall" -> RailWorldgenProbe.containsWaitingHall(level, start);
                         case "observation_annex" -> RailWorldgenProbe.containsObservationAnnex(level,start);
                         case "return_shelter" -> RailWorldgenProbe.containsReturnShelter(level,start);
+                        case "abandoned_excavation" -> RailWorldgenProbe.containsExcavation(level,start);
                         default -> throw new IllegalStateException("Unexpected survey type");
                     };
                 }

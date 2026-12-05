@@ -6,7 +6,7 @@ from pathlib import Path
 
 REGIONS = {(0, 0), (1, 0), (0, 1), (-1, -1), (2, -1), (-1, 2)}
 ANNEX_REGIONS = REGIONS | {(2, 0), (0, 2), (1, 1), (-1, 0), (0, -1), (2, 2)}
-TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter"}
+TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation"}
 SEEDS = {203, 1482, 81057}
 SAMPLE = re.compile(
     r"RAIL_BATCH_SAMPLE seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
@@ -18,7 +18,7 @@ DONE = re.compile(r"RAIL_BATCH_DONE seed=(-?\d+) samples=(\d+)\s*$")
 DIAGNOSTIC = re.compile(
     r"RAIL_BATCH_DIAGNOSTIC seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
     r"placement=(ALLOWED|REJECTED) layout=(ACCEPTED|LAYOUT_EMPTY|PIECE_COUNT|"
-    r"FOOTPRINT_REJECTED|HEIGHTMAP_MISMATCH|RELIEF_REJECTED|BIOME_REJECTED)\s*$"
+    r"FOOTPRINT_REJECTED|SUBSTRATE_REJECTED|ENTRANCE_REJECTED|HEIGHTMAP_MISMATCH|RELIEF_REJECTED|BIOME_REJECTED)\s*$"
 )
 
 
@@ -92,7 +92,7 @@ def self_test():
                      "placement=ALLOWED layout=RELIEF_REJECTED")
     marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
-    assert len(expected_samples()) == 36
+    assert len(expected_samples()) == 42
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
     positive = full.replace("start=0 physical=0", "start=1 physical=1", 1)
