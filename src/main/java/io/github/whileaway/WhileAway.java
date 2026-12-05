@@ -64,6 +64,8 @@ public final class WhileAway {
         "rail_survey_kit", () -> new RailSurveyKit(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> WAYFARER_EGG = ITEMS.register("wayfarer_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(WAYFARER, 0x23272b, 0xc6bda4, new Item.Properties()));
     public static final DeferredHolder<SoundEvent, SoundEvent> FIGURE_UNFOLD = sound("figure_unfold");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LISTENER_CALL = sound("listener_call");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HORIZON_TENSION = sound("horizon_tension");
     public static final DeferredHolder<SoundEvent, SoundEvent> KNOCK = sound("distant_knock");
     public static final DeferredHolder<SoundEvent, SoundEvent> STEPS = sound("returning_steps");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREATH = sound("wayfarer_breath");

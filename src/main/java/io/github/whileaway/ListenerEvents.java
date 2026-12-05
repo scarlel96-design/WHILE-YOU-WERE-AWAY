@@ -3,6 +3,7 @@ package io.github.whileaway;
 import io.github.whileaway.content.RailSurveyKit;
 import io.github.whileaway.content.ShelterNotebook;
 import io.github.whileaway.core.ListenerLogic;
+import io.github.whileaway.core.EncounterTempo.Kind;
 import io.github.whileaway.entity.Listener;
 import io.github.whileaway.entity.Wayfarer;
 import java.util.Map;
@@ -52,7 +53,7 @@ public final class ListenerEvents {
         return true;
     }
     public static boolean offer(ServerPlayer p,ItemStack book){
-        if((RailSurveyKit.lampObservations(book)&12)!=12||ShelterNotebook.compared(book)
+        if(!EncounterCoordinator.mayOffer(p)||(RailSurveyKit.lampObservations(book)&12)!=12||ShelterNotebook.compared(book)
                 ||ShelterNotebook.horizonRecorded(book)||!eligible(p,null)
                 ||!HorizonEvents.outsideFacilities(p))return false;
         var l=p.serverLevel();
@@ -76,8 +77,9 @@ public final class ListenerEvents {
                         ||!mob.hasLineOfSight(p))continue;
                 mob.bind(p,origin);
                 if(!l.addFreshEntity(mob))continue;
+                if(!EncounterCoordinator.reserve(p,Kind.LISTENER)){mob.discard();return false;}
                 LAST.put(p,now);
-                StoryEvents.sound(p,WhileAway.STEPS.get(),SoundSource.HOSTILE,at,.75f);
+                StoryEvents.sound(p,WhileAway.LISTENER_CALL.get(),SoundSource.HOSTILE,at,.75f);
                 var warning=Component.translatable("story.whileaway.listener.warning");
                 p.displayClientMessage(warning,false);p.displayClientMessage(warning,true);
                 return true;

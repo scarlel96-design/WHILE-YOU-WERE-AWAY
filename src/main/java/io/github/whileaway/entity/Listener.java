@@ -66,7 +66,7 @@ public final class Listener extends Monster implements GeoEntity {
         if(!(level() instanceof ServerLevel l)){super.tick();return;}
         long age=l.getGameTime()-born;
         var p=owner==null?null:l.getServer().getPlayerList().getPlayer(owner);
-        if(p==null||p.level()!=l||age<0||age>=ListenerLogic.LIFE||!ListenerEvents.eligible(p,this)
+        if(p==null||p.level()!=l||age<0||age>=ListenerLogic.LIFE||!ListenerEvents.eligible(p,this)||!EncounterCoordinator.active(p,io.github.whileaway.core.EncounterTempo.Kind.LISTENER)
                 ||!inBounds(blockPosition())||!inBounds(p.blockPosition())
                 ||!ListenerEvents.loaded(l,blockPosition())||!ListenerEvents.loaded(l,p.blockPosition())
                 ||!isAlive()||isRemoved()){
@@ -83,6 +83,7 @@ public final class Listener extends Monster implements GeoEntity {
         entityData.set(POSE,state.phase().ordinal());
         if(state.phase()==Phase.END){
             if(result.cue()==Cue.HIT&&!quiet&&visible&&reach&&ListenerEvents.eligible(p,this)
+                    &&EncounterCoordinator.active(p,io.github.whileaway.core.EncounterTempo.Kind.LISTENER)
                     &&HorizonEvents.outsideFacilities(p)&&l.canSeeSky(blockPosition().above()))
                 doHurtTarget(p);
             if(result.cue()==Cue.EVADE)p.displayClientMessage(Component.translatable("story.whileaway.listener.evaded"),true);

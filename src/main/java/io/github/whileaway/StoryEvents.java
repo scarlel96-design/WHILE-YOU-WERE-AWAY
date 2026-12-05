@@ -53,6 +53,7 @@ public final class StoryEvents {
         if(e.openingStage!=OpeningStage.COMPLETED)return;
         if(SceneRecovery.busy(p))return;
         if(e.station==null) return;
+        if(EncounterCoordinator.blocked(p))return;
         // The old network must answer before the return route can show its first presence.
         if(data.returnNetwork().stage!=ReturnNetworkState.Stage.COMPLETED)return;
         boolean near=p.blockPosition().distSqr(e.station)<32*32;

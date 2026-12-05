@@ -1,6 +1,7 @@
 package io.github.whileaway;
 
 import io.github.whileaway.core.HallEchoLogic;
+import io.github.whileaway.core.EncounterTempo.Kind;
 import io.github.whileaway.entity.FoldedFigure;
 import io.github.whileaway.core.HallPressureLogic;
 import io.github.whileaway.core.HallEchoLogic.*;
@@ -113,7 +114,7 @@ public final class HallEchoEvents {
     }
 
     private static boolean basePressureEligible(ServerPlayer p) {
-        return p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
+        return EncounterCoordinator.active(p,Kind.HALL) && p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
                 && p.level().dimension().equals(Level.OVERWORLD)
                 && StoryConfig.HALL_PRESSURE.get() && StoryConfig.ENCOUNTERS.get()
                 && p.serverLevel().getDifficulty()!=Difficulty.PEACEFUL
@@ -234,7 +235,7 @@ public final class HallEchoEvents {
         if(p.isAlive() && !p.isCreative() && !p.isSpectator() && !p.isSleeping()
                 && p.level().dimension().equals(Level.OVERWORLD)) {
             site=locate(p.serverLevel(),pos);
-            if(site!=null && (!StoryStorage.available(p.getServer()) || SceneRecovery.busy(p))) site=null;
+            if(site!=null && !EncounterCoordinator.context(p)) site=null;
         }
         var state=old.state();
         var pressure=old.pressure();
@@ -248,7 +249,17 @@ public final class HallEchoEvents {
         if(site==null) {
             visits.put(id,new Visit(null,state,pos,pressure)); return;
         }
+        if((state.phase()==Phase.WARNED||state.phase()==Phase.ACTIVE)
+                &&!EncounterCoordinator.active(p,Kind.HALL)){
+            var cancelled=HallEchoLogic.cancel(state);
+            if(cancelled.cue()==Cue.STOP)send(p,site,false);
+            cancelFigure(id);
+            visits.put(id,new Visit(site,cancelled.state(),pos,HallPressureLogic.initial()));return;
+        }
         var result=HallEchoLogic.step(state,zone(site,pos),p.serverLevel().getGameTime());
+        if(result.cue()==Cue.WARNING&&!EncounterCoordinator.reserve(p,Kind.HALL)){
+            visits.put(id,new Visit(site,HallEchoLogic.cancel(state).state(),pos,HallPressureLogic.initial()));return;
+        }
         if(result.cue()==Cue.START) {
             pressure=HallPressureLogic.initial();
             cancelFigure(id);

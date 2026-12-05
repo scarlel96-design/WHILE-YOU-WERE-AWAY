@@ -5,6 +5,7 @@ import io.github.whileaway.content.HorizonTrace;
 import io.github.whileaway.content.ShelterNotebook;
 import io.github.whileaway.core.HorizonEventLogic;
 import io.github.whileaway.core.HorizonEventLogic.Phase;
+import io.github.whileaway.core.EncounterTempo.Kind;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -65,14 +66,14 @@ public final class HorizonEvents {
     }
 
     public static boolean offer(ServerPlayer p,ItemStack book){
-        if(ACTIVE.containsKey(p)||!ShelterNotebook.compared(book)||ShelterNotebook.horizonRecorded(book)
+        if(!EncounterCoordinator.mayOffer(p)||ACTIVE.containsKey(p)||!ShelterNotebook.compared(book)||ShelterNotebook.horizonRecorded(book)
                 ||!eligible(p)||!ShelterNotebook.awayFromRecordedSites(book,p.blockPosition())
                 ||!outsideFacilities(p))return false;
         long now=p.serverLevel().getGameTime();
         if(!HorizonEventLogic.canStart(now,LAST.getOrDefault(p,-1L)))return false;
         int turns=switch(p.getDirection()){case SOUTH->0;case WEST->1;case NORTH->2;case EAST->3;default->0;};
         var origin=p.blockPosition().immutable();
-        if(!clear(p,origin,turns))return false;
+        if(!clear(p,origin,turns)||!EncounterCoordinator.reserve(p,Kind.HORIZON))return false;
         LAST.put(p,now);
         ACTIVE.put(p,new Visit(origin,turns,HorizonEventLogic.start(now),book));
         StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.AMBIENT,origin.above(8),.55f);
@@ -87,10 +88,11 @@ public final class HorizonEvents {
             return false;
         }
         var trace=HorizonTrace.read(book);
-        if(!HorizonTrace.near(trace,p.blockPosition())||ACTIVE.containsKey(p)||!eligible(p)
+        if(!EncounterCoordinator.mayOffer(p)||!HorizonTrace.near(trace,p.blockPosition())||ACTIVE.containsKey(p)||!eligible(p)
                 ||!outsideFacilities(p)||!HorizonTrace.clear(p.serverLevel(),trace))return false;
         long now=p.serverLevel().getGameTime(),last=LAST_TRACE.getOrDefault(p,-1L);
         if(last>=0&&(now<last||now-last<600))return false;
+        if(!EncounterCoordinator.reserve(p,Kind.TRACE))return false;
         LAST_TRACE.put(p,now);
         PacketDistributor.sendToPlayer(p,new HorizonTracePayload(trace.origin(),trace.turns()));
         p.displayClientMessage(Component.translatable("story.whileaway.horizon.trace_return"),false);
@@ -111,7 +113,9 @@ public final class HorizonEvents {
         var v=ACTIVE.get(p);
         if(v==null)return;
         long now=p.serverLevel().getGameTime();
-        boolean valid=eligible(p)&&HorizonGeometry.within(v.origin(),p.blockPosition())
+        boolean valid=eligible(p)&&EncounterCoordinator.context(p)
+                &&(EncounterCoordinator.active(p,Kind.HORIZON)||now-v.state().started()==HorizonEventLogic.TOTAL)
+                &&HorizonGeometry.within(v.origin(),p.blockPosition())
                 &&(p.getMainHandItem()==v.notebook()||p.getOffhandItem()==v.notebook())
                 &&ShelterNotebook.compared(v.notebook())&&!ShelterNotebook.horizonRecorded(v.notebook())
                 &&ShelterNotebook.awayFromRecordedSites(v.notebook(),p.blockPosition());
@@ -132,7 +136,7 @@ public final class HorizonEvents {
         if(next.phase()==Phase.ACTIVE){
             send(p,v,true);
             var source=HorizonGeometry.at(p.blockPosition(),v.turns(),0,2,6);
-            StoryEvents.sound(p,WhileAway.DRAG.get(),SoundSource.AMBIENT,source,.8f);
+            StoryEvents.sound(p,WhileAway.HORIZON_TENSION.get(),SoundSource.AMBIENT,source,.8f);
             p.displayClientMessage(Component.translatable("story.whileaway.horizon.active"),true);
         }else if(next.phase()==Phase.RECOVERY){
             send(p,v,false);

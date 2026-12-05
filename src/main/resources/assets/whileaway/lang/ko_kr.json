@@ -176,5 +176,7 @@
   "entity.whileaway.listener": "청음체",
   "story.whileaway.listener.warning": "네발로 웅크린 형상이 당신의 움직임에 반응한다. 웅크리고 가만히 있으면 물러날 수 있다.",
   "story.whileaway.listener.windup": "청음체가 몸을 낮춘다. 웅크리고 정지하거나 거리를 벌려라.",
-  "story.whileaway.listener.evaded": "청음체가 움직임을 놓치고 물러났다."
+  "story.whileaway.listener.evaded": "청음체가 움직임을 놓치고 물러났다.",
+  "subtitles.whileaway.listener_call": "청음체의 떨리는 울음",
+  "subtitles.whileaway.horizon_tension": "철교의 금속 공명"
 }

@@ -176,5 +176,7 @@
   "entity.whileaway.listener": "Listener",
   "story.whileaway.listener.warning": "A crouched four-legged shape reacts to your movement. Crouch and stay still to make it withdraw.",
   "story.whileaway.listener.windup": "The Listener lowers its body. Crouch and stay still, or move out of reach.",
-  "story.whileaway.listener.evaded": "The Listener loses your movement and withdraws."
+  "story.whileaway.listener.evaded": "The Listener loses your movement and withdraws.",
+  "subtitles.whileaway.listener_call": "Listener call",
+  "subtitles.whileaway.horizon_tension": "Railway resonance"
 }

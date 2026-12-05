@@ -63,7 +63,7 @@ public final class FoldedFigure extends Monster implements GeoEntity {
     public boolean bound(){return witness!=null && site!=null;}
 
     private boolean eligible(ServerLevel level,ServerPlayer p){
-        return p!=null && p.level()==level && p.isAlive() && !p.isCreative() && !p.isSpectator()
+        return p!=null && p.level()==level && EncounterCoordinator.active(p,io.github.whileaway.core.EncounterTempo.Kind.HALL) && p.isAlive() && !p.isCreative() && !p.isSpectator()
                 && !p.isSleeping() && !p.getAbilities().invulnerable && !p.isInvulnerable()
                 && HallPressureLogic.healthEligible(p.getHealth()) && level.dimension().equals(Level.OVERWORLD)
                 && level.getDifficulty()!=Difficulty.PEACEFUL && StoryConfig.ENCOUNTERS.get()
