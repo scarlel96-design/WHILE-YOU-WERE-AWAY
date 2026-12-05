@@ -158,5 +158,11 @@
   "story.whileaway.rail_survey.site.rail_signal_office": "Signal office",
   "story.whileaway.rail_survey.site.rail_maintenance_passage": "Maintenance passage",
   "story.whileaway.rail_survey.site.repeated_waiting_hall": "Repeated waiting hall",
-  "story.whileaway.rail_survey.site.observation_annex": "Observation annex"
+  "story.whileaway.rail_survey.site.observation_annex": "Observation annex",
+  "story.whileaway.rail_survey.site.return_shelter": "Return shelter",
+  "story.whileaway.shelter.pending": "Handover record 03, 06:10: CHECK PENDING.",
+  "story.whileaway.shelter.unverified": "Handover record 03, 06:10: NOT VERIFIED.",
+  "story.whileaway.shelter.repeat": "This handover record is already noted.",
+  "story.whileaway.shelter.both": "Both handover records share a time. Neither confirms the occupancy status.",
+  "story.whileaway.shelter.compare": "The annex and shelter records share a number and time. The shelter only records CHECK PENDING and NOT VERIFIED. Which account is true remains unknown."
 }
