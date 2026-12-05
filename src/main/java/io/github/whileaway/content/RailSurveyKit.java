@@ -93,6 +93,8 @@ public final class RailSurveyKit extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (ShelterNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (AnnexNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         Observation observed = readSign(context.getLevel(), context.getClickedPos());
@@ -160,6 +162,7 @@ public final class RailSurveyKit extends Item {
         }
         if (player.isShiftKeyDown()) {
             server.displayClientMessage(lampSummary(stack), false);
+            ShelterNotebook.showComparison(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);
@@ -201,7 +204,7 @@ public final class RailSurveyKit extends Item {
     private static java.util.Map<String,SurveyHit> closestLoadedStarts(ServerLevel level, BlockPos playerPos) {
         var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var targets = new java.util.LinkedHashMap<String,Structure>();
-        for(String id:new String[]{"rail_signal_office","rail_maintenance_passage","repeated_waiting_hall","observation_annex"}){
+        for(String id:new String[]{"rail_signal_office","rail_maintenance_passage","repeated_waiting_hall","observation_annex","return_shelter"}){
             var target=registry.get(WhileAway.id(id));
             if(target!=null)targets.put(id,target);
         }
