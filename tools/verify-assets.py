@@ -226,6 +226,24 @@ for data in (ko,en):check(bool(data.get('story.whileaway.rail_survey.site.abando
 for suffix in ('stopped','absent','repeat','compare','cue'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.excavation.'+suffix,'').strip()),'excavation text '+lang+':'+suffix)
+umbra_geo=json.loads((R/'assets/whileaway/geo/umbra.geo.json').read_text())['minecraft:geometry'][0]
+umbra_bones={b['name'] for b in umbra_geo['bones']}
+check(len(umbra_bones)==len(umbra_geo['bones'])==15,'umbra unique bones')
+for b in umbra_geo['bones']:
+    check(not b.get('parent') or b['parent'] in umbra_bones,'umbra parent')
+    for c in b.get('cubes',[]):
+        u,v=c['uv'];x,y,z=c['size']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'umbra UV bounds')
+umbra_anims=json.loads((R/'assets/whileaway/animations/umbra.animation.json').read_text())['animations']
+check(set(umbra_anims)=={'animation.umbra.'+n for n in ('warning','approach','windup')},'umbra animation coverage')
+for a in umbra_anims.values():
+    check(set(a['bones'])<=umbra_bones,'umbra animation bones')
+raw=(R/'assets/whileaway/textures/entity/umbra.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n','umbra PNG signature')
+check(struct.unpack('>II',raw[16:24])==(128,128),'umbra atlas dimensions')
+check(json.loads((R/'data/whileaway/loot_table/entities/umbra.json').read_text())['pools']==[],'umbra no loot')
+for key in ('entity.whileaway.umbra','story.whileaway.umbra.warning','story.whileaway.umbra.windup','story.whileaway.umbra.evaded'):
+    for data in (ko,en):check(bool(data.get(key,'').strip()),'umbra localization '+key)
 texture=R/'assets/whileaway/textures/entity/wayfarer/workcoat-v2.png'
 raw=texture.read_bytes();check(raw[:8]==b'\x89PNG\r\n\x1a\n','original skin PNG')
 w,h=struct.unpack('>II',raw[16:24]);check(w==h and w>=128,'square original atlas')

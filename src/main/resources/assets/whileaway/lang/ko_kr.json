@@ -189,5 +189,9 @@
   "story.whileaway.excavation.repeat": "이미 이 굴착 기록을 확인했다.",
   "story.whileaway.excavation.compare": "같은 교대 기록에 세 번과 네 번의 타격이 남았다. 작업 중지 이후의 소리인지는 확정할 수 없다.",
   "story.whileaway.excavation.cue": "텅 빈 굴착실에서 수레가 끌리는 소리가 들린다.",
-  "story.whileaway.rail_survey.site.abandoned_excavation": "폐굴착실"
+  "story.whileaway.rail_survey.site.abandoned_excavation": "폐굴착실",
+  "entity.whileaway.umbra": "암영체",
+  "story.whileaway.umbra.warning": "어둠 속에서 긴 팔을 늘어뜨린 형상이 나타난다. 횃불을 설치하거나 밝은 곳으로 이동하라.",
+  "story.whileaway.umbra.windup": "암영체가 팔을 들어 올린다. 밝은 곳으로 피하거나 거리를 벌려라.",
+  "story.whileaway.umbra.evaded": "암영체가 빛을 피해 사라졌다."
 }

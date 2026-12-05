@@ -189,5 +189,9 @@
   "story.whileaway.excavation.repeat": "This excavation record is already noted.",
   "story.whileaway.excavation.compare": "The same shift records three and four strikes. It is not known whether the extra sound followed the stop.",
   "story.whileaway.excavation.cue": "Something like a cart drags through the empty excavation chamber.",
-  "story.whileaway.rail_survey.site.abandoned_excavation": "Abandoned excavation"
+  "story.whileaway.rail_survey.site.abandoned_excavation": "Abandoned excavation",
+  "entity.whileaway.umbra": "Umbra",
+  "story.whileaway.umbra.warning": "A long-armed shape stands in the dark. Place a torch or move into light.",
+  "story.whileaway.umbra.windup": "The Umbra raises its arms. Move into light or out of reach.",
+  "story.whileaway.umbra.evaded": "The Umbra withdraws from the light."
 }
