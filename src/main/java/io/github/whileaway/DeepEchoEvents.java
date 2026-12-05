@@ -138,6 +138,7 @@ public final class DeepEchoEvents {
         if(age>=DeepEchoLogic.cueAt(v.rhythm(),3)+DeepEchoLogic.VISUAL){
             cancel(p);
             p.displayClientMessage(Component.translatable("story.whileaway.deep_echo.end"),false);
+            UmbraEvents.arm(p);
             return;
         }
         int cue=v.cue();

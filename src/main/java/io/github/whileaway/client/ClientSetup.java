@@ -4,6 +4,7 @@ import io.github.whileaway.WhileAway;
 import io.github.whileaway.entity.Wayfarer;
 import io.github.whileaway.entity.FoldedFigure;
 import io.github.whileaway.entity.Listener;
+import io.github.whileaway.entity.Umbra;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -21,10 +22,19 @@ public final class ClientSetup {
         event.registerEntityRenderer(WhileAway.FOLDED_FIGURE.get(), FigureRenderer::new);
         event.registerEntityRenderer(WhileAway.STORY_NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(WhileAway.LISTENER.get(), ListenerRenderer::new);
+        event.registerEntityRenderer(WhileAway.UMBRA.get(), UmbraRenderer::new);
     }
     public static final class NpcRenderer extends net.minecraft.client.renderer.entity.MobRenderer<io.github.whileaway.entity.StoryNpc,net.minecraft.client.model.VillagerModel<io.github.whileaway.entity.StoryNpc>> {
         public NpcRenderer(EntityRendererProvider.Context context){super(context,new net.minecraft.client.model.VillagerModel<>(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.VILLAGER)),.45f);}
         @Override public ResourceLocation getTextureLocation(io.github.whileaway.entity.StoryNpc entity){return ResourceLocation.withDefaultNamespace("textures/entity/villager/villager.png");}
+    }
+    public static final class UmbraModel extends GeoModel<Umbra> {
+        @Override public ResourceLocation getModelResource(Umbra entity){return WhileAway.id("geo/umbra.geo.json");}
+        @Override public ResourceLocation getTextureResource(Umbra entity){return WhileAway.id("textures/entity/umbra.png");}
+        @Override public ResourceLocation getAnimationResource(Umbra entity){return WhileAway.id("animations/umbra.animation.json");}
+    }
+    public static final class UmbraRenderer extends GeoEntityRenderer<Umbra> {
+        public UmbraRenderer(EntityRendererProvider.Context context){super(context,new UmbraModel());shadowRadius=.35f;}
     }
     public static final class ListenerModel extends GeoModel<Listener> {
         @Override public ResourceLocation getModelResource(Listener entity){return WhileAway.id("geo/listener.geo.json");}
