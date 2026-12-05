@@ -36,7 +36,7 @@ public final class ShelterObservation {
         return true;
     }
     public static boolean intact(ServerLevel l,Site s){
-        if(!sign(l,s.at(3,2,1),"04","귀환 휴게소","RETURN SHELTER")
+        if(!sign(l,s.at(2,2,1),"04","귀환 휴게소","RETURN SHELTER")
                 ||!sign(l,s.pending(),"03","06:10","CHECK PENDING","확인 보류")
                 ||!sign(l,s.unverified(),"03","06:10","NOT VERIFIED","미확인"))return false;
         for(int z=0;z<=10;z++){

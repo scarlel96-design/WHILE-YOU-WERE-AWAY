@@ -6,7 +6,7 @@ function buildShelter(){
  function add(x,y,z,name,properties,nbt){const s={Name:"minecraft:"+name};if(properties)s.Properties=properties;const key=JSON.stringify(s);if(!idx.has(key)){idx.set(key,palette.length);palette.push(s);}const v={pos:[x,y,z],state:idx.get(key)};if(nbt)v.nbt=nbt;blocks.push(v);}
  const signs=new Map();
  function sign(x,y,z,facing,lines){signs.set(`${x},${y},${z}`,{properties:{facing,waterlogged:"false"},nbt:{id:"minecraft:sign",front_text:{messages:lines.map(text=>JSON.stringify({text})),color:"black"}}});}
- sign(3,2,1,"south",["04","귀환 휴게소","RETURN SHELTER",""]);
+ sign(2,2,1,"south",["04","귀환 휴게소","RETURN SHELTER",""]);
  sign(1,2,7,"east",["03","06:10","CHECK PENDING","확인 보류"]);
  sign(7,2,7,"west",["03","06:10","NOT VERIFIED","미확인"]);
  for(let y=0;y<size[1];y++)for(let z=0;z<size[2];z++)for(let x=0;x<size[0];x++){

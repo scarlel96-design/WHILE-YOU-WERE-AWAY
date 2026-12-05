@@ -66,7 +66,7 @@ public final class ShelterGameTests {
         var s=place(h,true);
         h.assertTrue(ShelterObservation.fact(s,s.pending())==ShelterRecordLogic.PENDING,"pending fact");
         h.assertTrue(ShelterObservation.fact(s,s.unverified())==ShelterRecordLogic.UNVERIFIED,"unverified fact");
-        h.assertTrue(ShelterObservation.fact(s,s.at(3,2,1))==0,"site label is not evidence");
+        h.assertTrue(ShelterObservation.fact(s,s.at(2,2,1))==0,"site label is not evidence");
         var changed=s.at(4,1,5);
         h.getLevel().setBlock(changed,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
         h.assertTrue(!ShelterObservation.intact(h.getLevel(),s),"changed route rejected");
