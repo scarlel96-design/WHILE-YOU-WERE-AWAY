@@ -154,6 +154,38 @@ for x in (5,6,7):
 for suffix in ('occupied','empty','instructions','first_records','recorded','mismatch','match'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.annex.'+suffix,'').strip()),'annex text '+lang+':'+suffix)
+shelter=readnbt(R/'data/whileaway/structure/return_shelter.nbt')
+check(shelter['size']==[9,6,11],'shelter extent')
+check(not shelter['entities'],'shelter has no preplaced entities')
+shelter_blocks={}
+for b in shelter['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<shelter['size'][i] for i in range(3)),'shelter bounds')
+    check(p not in shelter_blocks,'shelter unique position')
+    check(0<=b['state']<len(shelter['palette']),'shelter palette')
+    shelter_blocks[p]=(shelter['palette'][b['state']],b.get('nbt'))
+check(len(shelter_blocks)==9*6*11,'complete shelter volume')
+for p,name in [((1,1,2),'crafting_table'),((7,1,2),'furnace'),((1,1,4),'barrel'),((7,1,4),'barrel')]:
+    state,nbt=shelter_blocks[p]
+    check(state['Name']=='minecraft:'+name,'shelter furniture')
+    check(nbt is None,'no scripted inventory')
+for p,lines in [((2,2,1),['04','귀환 휴게소','RETURN SHELTER']),((1,2,7),['03','06:10','CHECK PENDING']),((7,2,7),['03','06:10','NOT VERIFIED'])]:
+    state,nbt=shelter_blocks[p]
+    check(state['Name']=='minecraft:oak_wall_sign','shelter sign')
+    check([json.loads(line)['text'] for line in nbt['front_text']['messages'][:3]]==lines,'shelter sign text')
+for z in range(11):
+    check(shelter_blocks[4,0,z][0]['Name']=='minecraft:polished_andesite','shelter route floor')
+    for y in (1,2,3):
+        check(shelter_blocks[4,y,z][0]['Name']=='minecraft:air','shelter route clear')
+for x in (3,4,5):
+    for z in (0,10):
+        for y in (1,2,3):
+            check(shelter_blocks[x,y,z][0]['Name']=='minecraft:air','shelter exits open')
+for z in (2,5,8):
+    check(shelter_blocks[4,4,z][0]['Name']=='minecraft:sea_lantern','shelter lighting')
+for suffix in ('pending','unverified','repeat','both','compare'):
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(bool(data.get('story.whileaway.shelter.'+suffix,'').strip()),'shelter text '+lang+':'+suffix)
 texture=R/'assets/whileaway/textures/entity/wayfarer/workcoat-v2.png'
 raw=texture.read_bytes();check(raw[:8]==b'\x89PNG\r\n\x1a\n','original skin PNG')
 w,h=struct.unpack('>II',raw[16:24]);check(w==h and w>=128,'square original atlas')
