@@ -1,6 +1,7 @@
 package io.github.whileaway;
 
 import io.github.whileaway.content.HorizonGeometry;
+import io.github.whileaway.content.HorizonTrace;
 import io.github.whileaway.content.ShelterNotebook;
 import io.github.whileaway.core.HorizonEventLogic;
 import io.github.whileaway.core.HorizonEventLogic.Phase;
@@ -24,6 +25,7 @@ public final class HorizonEvents {
     private record Visit(BlockPos origin,int turns,HorizonEventLogic.State state,ItemStack notebook){}
     private static final Map<ServerPlayer,Visit> ACTIVE=new WeakHashMap<>();
     private static final Map<ServerPlayer,Long> LAST=new WeakHashMap<>();
+    private static final Map<ServerPlayer,Long> LAST_TRACE=new WeakHashMap<>();
     private static final String[] FACILITIES={"rail_signal_office","rail_maintenance_passage",
             "repeated_waiting_hall","observation_annex","return_shelter","abandoned_station"};
 
@@ -77,6 +79,22 @@ public final class HorizonEvents {
         p.displayClientMessage(Component.translatable("story.whileaway.horizon.warning"),true);
         return true;
     }
+    public static boolean offerTrace(ServerPlayer p,ItemStack book){
+        if(!p.level().dimension().equals(Level.OVERWORLD)||!p.isAlive()||p.isSpectator())return false;
+        if(HorizonTrace.noteDeparture(book,p.blockPosition())){
+            p.displayClientMessage(Component.translatable("story.whileaway.horizon.trace_departed"),false);
+            return false;
+        }
+        var trace=HorizonTrace.read(book);
+        if(!HorizonTrace.near(trace,p.blockPosition())||ACTIVE.containsKey(p)||!eligible(p)
+                ||!outsideFacilities(p)||!HorizonTrace.clear(p.serverLevel(),trace))return false;
+        long now=p.serverLevel().getGameTime(),last=LAST_TRACE.getOrDefault(p,-1L);
+        if(last>=0&&(now<last||now-last<600))return false;
+        LAST_TRACE.put(p,now);
+        PacketDistributor.sendToPlayer(p,new HorizonTracePayload(trace.origin(),trace.turns()));
+        p.displayClientMessage(Component.translatable("story.whileaway.horizon.trace_return"),false);
+        return true;
+    }
     private static void send(ServerPlayer p,Visit v,boolean active){
         PacketDistributor.sendToPlayer(p,new HorizonPayload(v.origin(),v.turns(),active));
     }
@@ -85,7 +103,7 @@ public final class HorizonEvents {
         if(v!=null)send(p,v,false);
     }
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event){
-        if(event.getEntity() instanceof ServerPlayer p){ACTIVE.remove(p);LAST.remove(p);}
+        if(event.getEntity() instanceof ServerPlayer p){ACTIVE.remove(p);LAST.remove(p);LAST_TRACE.remove(p);}
     }
     @SubscribeEvent public void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p))return;
@@ -103,7 +121,7 @@ public final class HorizonEvents {
         var next=HorizonEventLogic.step(v.state(),now,valid);
         if(next.phase()==Phase.END){
             if(HorizonEventLogic.completed(v.state(),now,valid)){
-                ShelterNotebook.recordHorizon(v.notebook());
+                HorizonTrace.complete(v.notebook(),v.origin(),v.turns());
                 p.displayClientMessage(Component.translatable("story.whileaway.horizon.record"),false);
             }
             cancel(p);return;
