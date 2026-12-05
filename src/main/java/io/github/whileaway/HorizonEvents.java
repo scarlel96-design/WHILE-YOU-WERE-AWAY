@@ -94,9 +94,11 @@ public final class HorizonEvents {
         long now=p.serverLevel().getGameTime();
         boolean valid=eligible(p)&&HorizonGeometry.within(v.origin(),p.blockPosition())
                 &&(p.getMainHandItem()==v.notebook()||p.getOffhandItem()==v.notebook())
-                &&ShelterNotebook.compared(v.notebook());
+                &&ShelterNotebook.compared(v.notebook())&&!ShelterNotebook.horizonRecorded(v.notebook())
+                &&ShelterNotebook.awayFromRecordedSites(v.notebook(),p.blockPosition());
         // Recheck the complete sky volume before the active phase and every 20 ticks.
-        if(valid&&(now%20==0||now-v.state().started()==HorizonEventLogic.WARNING))
+        if(valid&&(now%20==0||now-v.state().started()==HorizonEventLogic.WARNING
+                ||now-v.state().started()>=HorizonEventLogic.TOTAL))
             valid=clear(p,v.origin(),v.turns())&&outsideFacilities(p);
         var next=HorizonEventLogic.step(v.state(),now,valid);
         if(next.phase()==Phase.END){
@@ -110,12 +112,12 @@ public final class HorizonEvents {
         if(next.phase()==v.state().phase())return;
         if(next.phase()==Phase.ACTIVE){
             send(p,v,true);
-            var source=HorizonGeometry.at(v.origin(),v.turns(),0,HorizonGeometry.BASE_Y,HorizonEventLogic.DISTANCE);
+            var source=HorizonGeometry.at(p.blockPosition(),v.turns(),0,2,6);
             StoryEvents.sound(p,WhileAway.DRAG.get(),SoundSource.AMBIENT,source,.8f);
             p.displayClientMessage(Component.translatable("story.whileaway.horizon.active"),true);
         }else if(next.phase()==Phase.RECOVERY){
             send(p,v,false);
-            StoryEvents.sound(p,WhileAway.DEPART.get(),SoundSource.AMBIENT,v.origin().above(6),.35f);
+            StoryEvents.sound(p,WhileAway.DEPART.get(),SoundSource.AMBIENT,p.blockPosition().above(2),.35f);
             p.displayClientMessage(Component.translatable("story.whileaway.horizon.recovery"),true);
         }
     }
