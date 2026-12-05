@@ -169,5 +169,8 @@
   "story.whileaway.horizon.warning": "멀리서 철재가 팽팽해지는 듯한 소리가 들린다. 고개를 들어 전방을 확인하자.",
   "story.whileaway.horizon.active": "수평선 위에 서로 어긋난 철교의 구간들이 떠오른다.",
   "story.whileaway.horizon.recovery": "철교의 신호가 잦아든다. 주변이 다시 고요해진다.",
-  "story.whileaway.horizon.record": "조사첩: 두 시설의 기록을 비교한 뒤 열린 지형에서 발생한 신호 구간이 종료됐다. 원인은 미확인."
+  "story.whileaway.horizon.record": "조사첩: 두 시설의 기록을 비교한 뒤 열린 지형에서 발생한 신호 구간이 종료됐다. 원인은 미확인.",
+  "story.whileaway.horizon.trace_departed": "사건 위치에서 충분히 멀어졌다. 처음의 위치로 돌아가 조사첩을 다시 사용해 보자.",
+  "story.whileaway.horizon.trace_return": "철교가 있던 자리에 세 개의 잔영이 남아 있다. 신호의 원인은 여전히 미확인이다.",
+  "story.whileaway.horizon.trace_location": "철교 사건 기록 위치: X %s, Y %s, Z %s. 이곳에서 48블록 이상 벗어나 조사첩을 사용한 뒤 돌아오자."
 }
