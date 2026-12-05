@@ -3,6 +3,8 @@ package io.github.whileaway.content;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import io.github.whileaway.WhileAway;
+import net.minecraft.core.QuartPos;
+import io.github.whileaway.core.RailTerrainPolicy;
 import java.util.Optional;
 import java.util.function.IntBinaryOperator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -20,34 +22,48 @@ public final class RailSiteStructure extends Structure {
         this.layout=layout;
     }
 
+    private record Evaluation(Optional<GenerationStub> point, String outcome) {}
+
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext context){
+        return evaluate(context).point();
+    }
+
+    /** Replay the same layout and terrain decision in a fresh diagnostic context. */
+    public String diagnosticOutcome(GenerationContext context){
+        var result = evaluate(context);
+        if (result.point().isEmpty()) return result.outcome();
+        var pos = result.point().orElseThrow().position();
+        var biome = context.chunkGenerator().getBiomeSource().getNoiseBiome(
+                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()),
+                QuartPos.fromBlock(pos.getZ()), context.randomState().sampler());
+        return context.validBiome().test(biome) ? "ACCEPTED" : "BIOME_REJECTED";
+    }
+
+    private Evaluation evaluate(GenerationContext context){
         var candidate=layout.findGenerationPoint(context);
-        if(candidate.isEmpty())return Optional.empty();
+        if(candidate.isEmpty())return new Evaluation(Optional.empty(),"LAYOUT_EMPTY");
         var builder=candidate.orElseThrow().getPiecesBuilder();
         var pieces=builder.build().pieces();
         // These two sites use one bounded template, not an expanding rail network.
-        if(pieces.size()!=1)return Optional.empty();
+        if(pieces.size()!=1)return new Evaluation(Optional.empty(),"PIECE_COUNT");
         var box=pieces.getFirst().getBoundingBox();
-        boolean fits=terrainFits(box,
+        var assessment=terrainAssessment(box,
             (x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState()),
             (x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState()));
-        if(!fits)return Optional.empty();
+        if(!assessment.accepted())return new Evaluation(Optional.empty(),assessment.outcome().name());
         // Reuse the chosen rotation and pieces. Do not consume the layout RNG twice.
-        return Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder)));
+        return new Evaluation(Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder))),"ACCEPTED");
     }
 
-    public static boolean terrainFits(BoundingBox box,IntBinaryOperator surface,IntBinaryOperator solidFloor){
-        if(box.getXSpan()>32||box.getZSpan()>32)return false;
-        int low=Integer.MAX_VALUE,high=Integer.MIN_VALUE;
-        for(int ix=0;ix<5;ix++)for(int iz=0;iz<5;iz++){
-            int x=box.minX()+ix*(box.getXSpan()-1)/4;
-            int z=box.minZ()+iz*(box.getZSpan()-1)/4;
-            int y=surface.applyAsInt(x,z);
-            if(y!=solidFloor.applyAsInt(x,z))return false;
-            low=Math.min(low,y);high=Math.max(high,y);
-            if(high-low>2)return false;
-        }
-        return true;
+    public static RailTerrainPolicy.Assessment terrainAssessment(
+            BoundingBox box, IntBinaryOperator surface, IntBinaryOperator solidFloor) {
+        return RailTerrainPolicy.assess(
+            box.minX(), box.minZ(), box.getXSpan(), box.getZSpan(), surface, solidFloor);
+    }
+
+    public static boolean terrainFits(
+            BoundingBox box, IntBinaryOperator surface, IntBinaryOperator solidFloor) {
+        return terrainAssessment(box, surface, solidFloor).accepted();
     }
 
     @Override public StructureType<?> type(){return WhileAway.RAIL_SITE.get();}
