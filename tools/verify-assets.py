@@ -189,6 +189,9 @@ for suffix in ('pending','unverified','repeat','both','compare'):
 for suffix in ('trace_departed','trace_return','trace_location'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.horizon.'+suffix,'').strip()),'horizon trace text '+lang+':'+suffix)
+for suffix in ('repeat','extra','end'):
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(bool(data.get('story.whileaway.deep_echo.'+suffix,'').strip()),'deep echo text '+lang+':'+suffix)
 texture=R/'assets/whileaway/textures/entity/wayfarer/workcoat-v2.png'
 raw=texture.read_bytes();check(raw[:8]==b'\x89PNG\r\n\x1a\n','original skin PNG')
 w,h=struct.unpack('>II',raw[16:24]);check(w==h and w>=128,'square original atlas')

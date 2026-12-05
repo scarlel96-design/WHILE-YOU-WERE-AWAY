@@ -126,3 +126,7 @@ R18 actual full Linux/Windows PASS, 163/163 each, 22,737 assets, 11 audio decode
 ## 20. 2026-12-06 V2-04 encounter coordination candidate
 
 R19 actual Linux/Windows 165/165, 22,792 asset assertions, 11 decodes, atlas reproduction and 108 natural candidates/four signatures PASS. R20 adds two original locally decoded Vorbis cues, five-kind session-local exclusion and 200-tick recovery, canonical reading/chase gate, deferred annex presentation, ninth real-client capture target, three JUnit and two GameTests. New CI pending. Actual client capture, connected gameplay and hearing/visual quality NOT TESTED. Full Fear Director and independent discovery expansion deferred. GAP-010 OPEN. [R20](work/V2-04-R20.md).
+
+## 21. 2026-12-06 V2-04 deep mining anomaly candidate
+
+R20 verified Linux/Windows 167/167, 22,802 asset assertions, 13 audio decodes, 108 natural candidates and four physical signatures. R21 implements an independent mining-based discovery route from DESIGN_V05 §§26/36: confirmed rock removals, recent three-strike cadence, a fourth extra strike and three rising rock fragments in a read-only existing cave alcove. No notebook or railway prerequisite, new structure or world mutation. Sixth encounter reservation and client opt-out. Three JUnit and two GameTests added; new CI pending. Actual connected mining, cave discovery frequency, human/client quality NOT TESTED. Dedicated underground structure deferred; GAP-010 OPEN. [R21](work/V2-04-R21.md).
