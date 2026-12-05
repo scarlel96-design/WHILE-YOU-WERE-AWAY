@@ -22,7 +22,7 @@ public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
     private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},
             {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
-    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex"};
+    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter"};
 
     @SubscribeEvent
     public void started(ServerStartedEvent event) throws IOException {
@@ -95,6 +95,7 @@ public final class RailWorldgenBatch {
                         case "rail_maintenance_passage" -> RailWorldgenProbe.containsMaintenanceFurniture(level, start);
                         case "repeated_waiting_hall" -> RailWorldgenProbe.containsWaitingHall(level, start);
                         case "observation_annex" -> RailWorldgenProbe.containsObservationAnnex(level,start);
+                        case "return_shelter" -> RailWorldgenProbe.containsReturnShelter(level,start);
                         default -> throw new IllegalStateException("Unexpected survey type");
                     };
                 }
