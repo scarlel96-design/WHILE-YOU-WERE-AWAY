@@ -180,5 +180,8 @@
   "subtitles.whileaway.listener_call": "Listener call",
   "subtitles.whileaway.horizon_tension": "Railway resonance",
   "story.whileaway.annex.echo": "A knock comes from inside the sealed booth. Its cause is unknown.",
-  "story.whileaway.annex.echo_deferred": "The observation is recorded. You can inspect an aligned lamp again later."
+  "story.whileaway.annex.echo_deferred": "The observation is recorded. You can inspect an aligned lamp again later.",
+  "story.whileaway.deep_echo.repeat": "Distant strikes follow the rhythm of your recent mining.",
+  "story.whileaway.deep_echo.extra": "A fourth strike sounds. Small stone fragments rise from the floor.",
+  "story.whileaway.deep_echo.end": "The strikes have ceased. Their cause remains unknown."
 }

@@ -39,7 +39,7 @@ public final class DeepEchoEvents {
     }
     private static boolean context(ServerPlayer p){
         var l=p.serverLevel();
-        return StoryConfig.DEEP_ECHO.get()&&EncounterCoordinator.context(p)
+        return StoryConfig.DEEP_ECHO.get()&&EncounterCoordinator.context(p)&&p.onGround()
                 &&DeepEchoSpace.observer(l,p.blockPosition(),pos->loaded(l,pos))
                 &&l.getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),m->m.getTarget()==p).isEmpty();
     }
@@ -49,7 +49,7 @@ public final class DeepEchoEvents {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public void broken(BlockEvent.BreakEvent e){
-        if(!(e.getPlayer() instanceof ServerPlayer p))return;
+        if(!(e.getPlayer() instanceof ServerPlayer p)||e.getLevel()!=p.serverLevel())return;
         if(visits.containsKey(p)){cancel(p);samples.remove(p);pending.remove(p);return;}
         if(e.isCanceled()||!context(p)||!DeepEchoSpace.rock(e.getState())
                 ||e.getPos().getY()>0||p.blockPosition().distSqr(e.getPos())>36
@@ -66,9 +66,7 @@ public final class DeepEchoEvents {
         if(candidate==null||now==candidate.at())return;
         pending.remove(p);
         var level=p.serverLevel();
-        if(now<candidate.at()||now-candidate.at()>2||!loaded(level,candidate.pos())
-                ||level.getBlockState(candidate.pos()).equals(candidate.before())
-                ||!level.getBlockState(candidate.pos()).isAir()){
+        if(now<candidate.at()||now-candidate.at()>2||!DeepEchoSpace.confirmedRemoval(level,candidate.pos(),candidate.before(),pos->loaded(level,pos))){
             samples.remove(p);return;
         }
         var prior=samples.get(p);
@@ -133,6 +131,7 @@ public final class DeepEchoEvents {
         long age=now-v.start();
         if(age<0||now-v.last()!=1||!EncounterCoordinator.active(p,Kind.DEEP_ECHO)
                 ||v.anchor().distSqr(p.blockPosition())>9||v.origin().distSqr(p.blockPosition())<9
+                ||(age%10==0&&!HorizonEvents.outsideFacilities(p))
                 ||!DeepEchoSpace.clear(l,v.origin(),v.turns(),pos->loaded(l,pos))){
             cancel(p);return;
         }

@@ -36,5 +36,6 @@ class EncounterTempoTest {
         assertTrue(Kind.LISTENER.duration>=ListenerLogic.LIFE);
         assertTrue(Kind.ANNEX.duration>=AnnexParadoxLogic.LIMIT);
         assertEquals(60,Kind.TRACE.duration);
+        assertTrue(Kind.DEEP_ECHO.duration>=DeepEchoLogic.LIMIT);
     }
 }

@@ -22,6 +22,11 @@ public final class DeepEchoSpace {
     }
     public static boolean clear(Level level,BlockPos origin,int turns,Predicate<BlockPos> loaded){
         if(turns<0||turns>3||origin.getY()>0||origin.getY()-1<level.getMinBuildHeight())return false;
+        return shapeClear(level,origin,turns,loaded);
+    }
+    /** Geometry check without the depth policy, also used in the test fixture. */
+    public static boolean shapeClear(Level level,BlockPos origin,int turns,Predicate<BlockPos> loaded){
+        if(turns<0||turns>3)return false;
         // Three visible columns, a second clear row, roof and rear rock face.
         for(int a=-1;a<=1;a++){
             for(int f=0;f<=1;f++){
@@ -37,6 +42,9 @@ public final class DeepEchoSpace {
                 if(!solidRock(level,at(origin,turns,a,y,2),loaded))return false;
         }
         return true;
+    }
+    public static boolean confirmedRemoval(Level level,BlockPos p,BlockState before,Predicate<BlockPos> loaded){
+        return rock(before)&&loaded.test(p)&&level.getBlockState(p).isAir();
     }
     public static boolean observer(Level level,BlockPos p,Predicate<BlockPos> loaded){
         return p.getY()<=0&&loaded.test(p)&&!level.canSeeSky(p.above())
