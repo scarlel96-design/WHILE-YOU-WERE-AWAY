@@ -1,0 +1,208 @@
+package io.github.whileaway.client;
+
+import io.github.whileaway.*;
+import io.github.whileaway.content.HorizonGeometry;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** Opt-in screenshot fixture. It never opens an existing world or proves natural play. */
+@EventBusSubscriber(modid=WhileAway.ID,value=Dist.CLIENT)
+public final class FieldContentPreview {
+    private static final String[] STRUCTURES={"repeated_waiting_hall","observation_annex","return_shelter"};
+    private static final String[] SHOTS={"hall-exterior.png","hall-interior.png",
+            "annex-exterior.png","annex-interior.png","shelter-exterior.png","shelter-interior.png",
+            "horizon-active.png","horizon-trace.png"};
+    private static final int FLOOR=220;
+    private static final BlockPos HORIZON=new BlockPos(0,FLOOR+1,80);
+    private record Camera(double x,double y,double z,float yaw,float pitch){}
+    private static volatile boolean queued,done;
+    private static boolean started,captured,cueRequested;
+    private static volatile Camera camera;
+    private static volatile int stage;
+    private static int ticks,settled;
+    private static Path evidence;
+    private static String id;
+    private FieldContentPreview(){}
+
+    private static void check(boolean ok,String reason){
+        if(!ok)throw new IllegalStateException(reason);
+    }
+    private static void note(String line) throws Exception {
+        Files.writeString(evidence.resolve("preview.txt"),line+"\n",
+                StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+    }
+    private static void fail(Minecraft mc,Exception ex){
+        done=true;
+        ex.printStackTrace();
+        try{if(evidence!=null)note("FAIL "+ex);}catch(Exception ignored){}
+        mc.execute(mc::stop);
+    }
+    private static void start(Minecraft mc) throws Exception {
+        id=System.getProperty("whileaway.fieldPreviewId","");
+        check(id.matches("[0-9]{8}-[0-9]{6}"),"invalid preview invocation");
+        var profile=Path.of(System.getProperty("whileaway.fieldPreviewDirectory","")).toRealPath();
+        check(mc.gameDirectory.toPath().toRealPath().equals(profile),"unexpected client profile");
+        var marker=profile.resolve(".field-preview");
+        check(Files.isRegularFile(marker)&&Files.readString(marker).trim().equals(id),"missing invocation marker");
+        var saves=profile.resolve("saves");
+        if(Files.exists(saves)){
+            try(var children=Files.list(saves)){check(children.findAny().isEmpty(),"existing saved world");}
+        }
+        evidence=Path.of(System.getProperty("whileaway.evidence","")).toRealPath();
+        check(!Files.exists(evidence.resolve("preview.txt")),"existing capture evidence");
+        note(ClientTestEnvironment.verify(evidence,"field-preview"));
+        Files.delete(marker);
+        var rules=new GameRules();
+        rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
+        rules.getRule(GameRules.RULE_DODAYLIGHTCYCLE).set(false,null);
+        rules.getRule(GameRules.RULE_DOWEATHERCYCLE).set(false,null);
+        mc.createWorldOpenFlows().createFreshLevel("field-preview-"+id,
+                new LevelSettings("WWA isolated field screenshot fixture",GameType.CREATIVE,
+                        false,Difficulty.NORMAL,true,rules,WorldDataConfiguration.DEFAULT),
+                new WorldOptions(1482L,false,false),WorldPresets::createNormalWorldDimensions,new TitleScreen());
+    }
+
+    private static void move(ServerPlayer p,Camera c){
+        check(p.teleportTo(p.serverLevel(),c.x(),c.y(),c.z(),Set.of(),c.yaw(),c.pitch()),"camera teleport rejected");
+    }
+    private static void place(ServerLevel l,String name,BlockPos origin,int width,int depth){
+        for(int x=origin.getX()>>4;x<=(origin.getX()+width-1)>>4;x++)
+            for(int z=origin.getZ()>>4;z<=(origin.getZ()+depth-1)>>4;z++)l.getChunk(x,z);
+        var template=l.getStructureManager().get(WhileAway.id(name)).orElseThrow();
+        check(template.placeInWorld(l,origin,origin,new StructurePlaceSettings(),l.getRandom(),3),
+                "structure placement failed "+name);
+    }
+    private static void setupShot(ServerPlayer p,int shot) throws Exception {
+        var level=p.serverLevel();
+        check(level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD),"wrong fixture dimension");
+        level.setDayTime(11000);
+        if(shot<6){
+            int index=shot/2;
+            int width=new int[]{15,13,9}[index],depth=new int[]{19,15,11}[index];
+            var origin=new BlockPos(index*64,FLOOR,0);
+            if(shot%2==0)place(level,STRUCTURES[index],origin,width,depth);
+            p.setGameMode(GameType.CREATIVE);
+            p.getAbilities().flying=true;p.onUpdateAbilities();
+            var c=shot%2==0
+                    ?new Camera(origin.getX()-12,FLOOR+7,depth/2.0,-90,18)
+                    :new Camera(origin.getX()+width/2.0,FLOOR+1.02,1.5,0,0);
+            move(p,c);camera=c;
+        }else{
+            if(shot==6){
+                // Dedicated disposable world only. No player-world placement.
+                for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)
+                    level.setBlock(HORIZON.offset(x,-1,z),Blocks.STONE.defaultBlockState(),3);
+            }
+            var c=new Camera(HORIZON.getX()+.5,HORIZON.getY(),HORIZON.getZ()+.5,0,-25);
+            move(p,c);
+            p.setGameMode(GameType.SURVIVAL);
+            p.getAbilities().flying=false;p.onUpdateAbilities();
+            camera=c;
+        }
+        note("FIXTURE shot="+SHOTS[shot]+" camera="+camera);
+    }
+
+    private static void requestCue(ServerPlayer p,int shot){
+        var level=p.serverLevel();
+        check(HorizonGeometry.clear(level,HORIZON,0,
+                pos->level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)!=null),
+                "sky volume not ready for screenshot");
+        // Direct presentation fixture, not evidence of the normal notebook offer.
+        if(shot==6)PacketDistributor.sendToPlayer(p,new HorizonPayload(HORIZON,0,true));
+        else PacketDistributor.sendToPlayer(p,new HorizonTracePayload(HORIZON,0));
+    }
+    private static boolean pngReady(Path path) throws Exception {
+        if(!Files.isRegularFile(path)||Files.size(path)<32)return false;
+        try(var input=Files.newInputStream(path)){
+            return java.util.Arrays.equals(input.readNBytes(8),
+                    new byte[]{(byte)137,80,78,71,13,10,26,10});
+        }
+    }
+
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event){
+        if(!Boolean.getBoolean("whileaway.fieldPreview")||done)return;
+        var mc=Minecraft.getInstance();
+        try{
+            if(!started&&mc.screen instanceof TitleScreen){
+                started=true;start(mc);return;
+            }
+            if(!started)return;
+            if(++ticks>7200)throw new IllegalStateException("preview timeout stage="+stage);
+            var server=mc.getSingleplayerServer();
+            if(mc.player==null||server==null)return;
+            UUID owner=mc.player.getUUID();
+            if(stage>=SHOTS.length){
+                done=true;
+                note("PASS SCRIPTED_REAL_CLIENT_CAPTURE 8 PNG files; not natural gameplay or human quality approval");
+                server.execute(()->{
+                    server.saveEverything(true,true,true);
+                    server.halt(false);mc.execute(mc::stop);
+                });return;
+            }
+            if(camera==null){
+                if(queued)return;
+                queued=true;int shot=stage;
+                server.execute(()->{
+                    try{
+                        var p=server.getPlayerList().getPlayer(owner);
+                        if(p==null||!StoryStorage.available(server))return;
+                        if(shot==0){
+                            var data=NarrativeData.get(server);var entry=data.entry(owner);
+                            while(entry.openingStage!=OpeningStage.COMPLETED)
+                                data.commitOpening(owner,entry.openingStage,p.blockPosition(),0,0,server.registryAccess());
+                        }
+                        setupShot(p,shot);
+                    }catch(Exception ex){fail(mc,ex);}finally{queued=false;}
+                });return;
+            }
+            if(mc.screen!=null||mc.isPaused()||mc.player.distanceToSqr(camera.x(),camera.y(),camera.z())>1
+                    ||!mc.level.hasChunkAt(mc.player.blockPosition()))return;
+            settled++;
+            if(stage>=6&&!cueRequested){
+                // Wait for both client and server to settle, then request one actual S2C cue.
+                if(settled<80||queued)return;
+                queued=true;cueRequested=true;int shot=stage;
+                server.execute(()->{
+                    try{
+                        var p=server.getPlayerList().getPlayer(owner);
+                        check(p!=null,"missing fixture player");requestCue(p,shot);
+                    }catch(Exception ex){fail(mc,ex);}finally{queued=false;}
+                });return;
+            }
+            if(!captured){
+                if(stage<6&&settled<80)return;
+                if(stage>=6&&(!ClientHorizonEvent.renderedForPreview(stage==7)
+                        ||(stage==6&&ClientHorizonEvent.previewAge()<60)))return;
+                Screenshot.grab(evidence.toFile(),SHOTS[stage],mc.getMainRenderTarget(),c->{});
+                captured=true;return;
+            }
+            if(!pngReady(evidence.resolve("screenshots").resolve(SHOTS[stage])))return;
+            if(stage==6&&ClientHorizonEvent.previewAge()>=0)return;
+            note("CAPTURED "+SHOTS[stage]);
+            stage++;settled=0;captured=false;cueRequested=false;camera=null;
+        }catch(Exception ex){fail(mc,ex);}
+    }
+}
