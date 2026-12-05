@@ -203,6 +203,16 @@ for b in excavation['blocks']:
     check(0<=b['state']<len(excavation['palette']),'excavation palette')
     cells[p]=(excavation['palette'][b['state']],b.get('nbt'))
 check(len(cells)==594,'excavation complete volume')
+exc_pool=json.loads((R/'data/whileaway/worldgen/template_pool/abandoned_excavation.json').read_text())
+check(exc_pool['elements'][0]['element']['processors']=='whileaway:excavation_sites','separate protected excavation processor')
+exc_protected=json.loads((R/'data/whileaway/tags/block/excavation_protected.json').read_text())['values']
+check('#whileaway:rail_site_protected' in exc_protected,'inherit rail protection')
+for tag in ('coal_ores','iron_ores','copper_ores','gold_ores','redstone_ores','lapis_ores','diamond_ores','emerald_ores'):
+    check('#minecraft:'+tag in exc_protected,'excavation ore protection')
+for p,name in [((2,1,4),'crafting_table'),((6,1,4),'furnace'),((2,1,7),'barrel'),((6,1,7),'barrel')]:
+    check(cells[p][0]['Name']=='minecraft:'+name and cells[p][1] is None,'excavation furniture without scripted inventory')
+for z in (2,8):
+    check(cells[4,4,z][0]['Name']=='minecraft:sea_lantern','excavation lights')
 for x in (3,4,5):
     for z in range(11):
         check(cells[x,0,z][0]['Name']=='minecraft:polished_deepslate','excavation floor')

@@ -58,6 +58,8 @@ public final class HorizonEvents {
                 var start=chunk.getStartForStructure(structure);
                 if(start==null||!start.isValid())continue;
                 var box=start.getBoundingBox();
+                if(name.equals("abandoned_excavation")
+                        &&(pos.getY()<box.minY()-32||pos.getY()>box.maxY()+32))continue;
                 if(pos.getX()>=box.minX()-32&&pos.getX()<=box.maxX()+32
                         &&pos.getZ()>=box.minZ()-32&&pos.getZ()<=box.maxZ()+32)return false;
             }
