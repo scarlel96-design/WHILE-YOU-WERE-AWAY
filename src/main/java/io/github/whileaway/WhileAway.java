@@ -97,6 +97,8 @@ public final class WhileAway {
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHallEcho.receive(payload)));
             registrar.playToClient(AnnexEchoPayload.TYPE,AnnexEchoPayload.CODEC,
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientAnnexEcho.receive(payload)));
+            registrar.playToClient(HorizonPayload.TYPE,HorizonPayload.CODEC,
+                (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHorizonEvent.receive(payload)));
             registrar.playToServer(SceneAck.TYPE,SceneAck.CODEC,(payload,context)->context.enqueueWork(()->{
                 if(context.player() instanceof net.minecraft.server.level.ServerPlayer p)SceneRecovery.acknowledge(p,payload);
             }));
@@ -104,6 +106,7 @@ public final class WhileAway {
         NeoForge.EVENT_BUS.register(new StoryEvents());
         NeoForge.EVENT_BUS.register(new PassageApproachEvents());
         NeoForge.EVENT_BUS.register(new HallEchoEvents());
+        NeoForge.EVENT_BUS.register(new HorizonEvents());
         if (System.getProperty("whileaway.railBatchDir") != null) {
             NeoForge.EVENT_BUS.register(new RailWorldgenBatch());
         }
