@@ -18,6 +18,13 @@ public final class ExcavationObservation {
         public BlockPos absent(){return at(7,2,6);}
     }
     private ExcavationObservation(){}
+    public static boolean inside(Site s,BlockPos p){
+        if(s.turns()<0||s.turns()>3)return false;
+        var delta=p.subtract(s.origin());
+        var local=HorizonGeometry.at(BlockPos.ZERO,(4-s.turns())%4,delta.getX(),delta.getY(),delta.getZ());
+        return local.getX()>=1&&local.getX()<=7&&local.getY()>=1&&local.getY()<=3
+                &&local.getZ()>=1&&local.getZ()<=9;
+    }
     public static boolean loaded(ServerLevel l,BlockPos p){
         return l.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null;
     }

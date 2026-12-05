@@ -192,6 +192,29 @@ for suffix in ('trace_departed','trace_return','trace_location'):
 for suffix in ('repeat','extra','end'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.deep_echo.'+suffix,'').strip()),'deep echo text '+lang+':'+suffix)
+excavation=readnbt(R/'data/whileaway/structure/abandoned_excavation.nbt')
+check(excavation['size']==[9,6,11],'excavation extent')
+check(not excavation['entities'],'no preplaced excavation entities')
+cells={}
+for b in excavation['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<excavation['size'][i] for i in range(3)),'excavation bounds')
+    check(p not in cells,'excavation unique position')
+    check(0<=b['state']<len(excavation['palette']),'excavation palette')
+    cells[p]=(excavation['palette'][b['state']],b.get('nbt'))
+check(len(cells)==594,'excavation complete volume')
+for x in (3,4,5):
+    for z in range(11):
+        check(cells[x,0,z][0]['Name']=='minecraft:polished_deepslate','excavation floor')
+        for y in (1,2,3):
+            check(cells[x,y,z][0]['Name']=='minecraft:air','excavation cart volume and mouths')
+for p,lines in [((2,2,1),['05','폐굴착실','EXCAVATION']),((1,2,6),['SHIFT 05','3 STRIKES','STOPPED']),((7,2,6),['SHIFT 05','4 STRIKES','NO CREW'])]:
+    state,nbt=cells[p]
+    check(state['Name']=='minecraft:oak_wall_sign','excavation sign')
+    check([json.loads(line)['text'] for line in nbt['front_text']['messages'][:3]]==lines,'excavation record text')
+for suffix in ('stopped','absent','repeat','compare','cue'):
+    for lang,data in (('ko_kr',ko),('en_us',en)):
+        check(bool(data.get('story.whileaway.excavation.'+suffix,'').strip()),'excavation text '+lang+':'+suffix)
 texture=R/'assets/whileaway/textures/entity/wayfarer/workcoat-v2.png'
 raw=texture.read_bytes();check(raw[:8]==b'\x89PNG\r\n\x1a\n','original skin PNG')
 w,h=struct.unpack('>II',raw[16:24]);check(w==h and w>=128,'square original atlas')

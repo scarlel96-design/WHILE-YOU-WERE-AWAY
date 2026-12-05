@@ -65,7 +65,9 @@ public final class ExcavationNotebook {
         if(after==3){
             summary(p,book);
             if(!offered(book,s)&&StoryConfig.DEEP_ECHO.get()
-                    &&p.blockPosition().distSqr(s.at(4,1,6))<=36
+                    &&ExcavationObservation.inside(s,p.blockPosition())
+                    &&p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,
+                        p.getBoundingBox().inflate(12),m->m.getTarget()==p).isEmpty()
                     &&EncounterCoordinator.reserve(p,Kind.EXCAVATION)){
                 markOffered(book,s);
                 StoryEvents.sound(p,WhileAway.DRAG.get(),SoundSource.BLOCKS,s.at(4,1,8),.45f);
