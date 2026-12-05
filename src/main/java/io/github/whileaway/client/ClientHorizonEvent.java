@@ -27,8 +27,9 @@ public final class ClientHorizonEvent {
     private static ClientLevel world;
     private static BlockPos origin;
     private static int turns,age;
-    private static boolean trace;
-    private static void clear(){world=null;origin=null;age=0;trace=false;}
+    private static boolean trace,previewRendered;
+    private static final boolean PREVIEW=Boolean.getBoolean("whileaway.fieldPreview");
+    private static void clear(){world=null;origin=null;age=0;trace=false;previewRendered=false;}
     public static void receive(HorizonPayload packet){
         if(!packet.active()){
             if(origin!=null&&origin.equals(packet.origin())&&turns==packet.turns())clear();
@@ -46,6 +47,10 @@ public final class ClientHorizonEvent {
                 ||!ClientConfig.HORIZON_SPATIAL_EFFECTS.get())return;
         world=mc.level;origin=packet.origin();turns=packet.turns();age=0;trace=true;
         if(!eligible(mc)||!volumeClear())clear();
+    }
+    static int previewAge(){return PREVIEW&&world!=null?age:-1;}
+    static boolean renderedForPreview(boolean expectedTrace){
+        return PREVIEW&&world!=null&&trace==expectedTrace&&previewRendered;
     }
     private static boolean eligible(Minecraft mc){
         return world!=null&&world==mc.level&&origin!=null&&mc.player!=null
@@ -104,5 +109,6 @@ public final class ClientHorizonEvent {
             }
         }finally{pose.popPose();}
         buffers.endBatch();
+        if(PREVIEW)previewRendered=true;
     }
 }
