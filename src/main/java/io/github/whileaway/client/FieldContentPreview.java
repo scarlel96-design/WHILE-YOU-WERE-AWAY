@@ -77,8 +77,6 @@ public final class FieldContentPreview {
         Files.delete(marker);
         var rules=new GameRules();
         rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
-        rules.getRule(GameRules.RULE_DODAYLIGHTCYCLE).set(false,null);
-        rules.getRule(GameRules.RULE_DOWEATHERCYCLE).set(false,null);
         mc.createWorldOpenFlows().createFreshLevel("field-preview-"+id,
                 new LevelSettings("WWA isolated field screenshot fixture",GameType.CREATIVE,
                         false,Difficulty.NORMAL,true,rules,WorldDataConfiguration.DEFAULT),
@@ -137,9 +135,13 @@ public final class FieldContentPreview {
     private static boolean pngReady(Path path) throws Exception {
         if(!Files.isRegularFile(path)||Files.size(path)<32)return false;
         try(var input=Files.newInputStream(path)){
-            return java.util.Arrays.equals(input.readNBytes(8),
-                    new byte[]{(byte)137,80,78,71,13,10,26,10});
+            if(!java.util.Arrays.equals(input.readNBytes(8),
+                    new byte[]{(byte)137,80,78,71,13,10,26,10}))return false;
         }
+        try{
+            var png=javax.imageio.ImageIO.read(path.toFile());
+            return png!=null&&png.getWidth()>0&&png.getHeight()>0;
+        }catch(java.io.IOException incomplete){return false;}
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
