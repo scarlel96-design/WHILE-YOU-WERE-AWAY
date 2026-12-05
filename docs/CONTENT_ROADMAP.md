@@ -106,3 +106,7 @@ R13 actual CI passed Linux/Windows 150/150 each, 17,188 asset assertions and 54 
 ## 15. 2026-12-02 V2-04 annex gaze paradox candidate
 
 R14 actual CI passed Linux/Windows 153/153 each, 20,839 asset assertions and 11 audio decodes. Natural survey 72 candidates, passage/hall signatures only; annex 0/18 (12 heightmap mismatch, 6 relief rejection). R15 adds a private, non-physical gaze-dependent silhouette between two intact sealed booths, 12-tick observation/10-tick look-away transitions, 160-tick limit and session rate limit. Extends the notebook to report the nearest loaded start for each of four facility types. Survey expands to 90 candidates without changing terrain protection or NBT. Three JUnit and two GameTests added, new CI pending. Client rendering, connected interaction, and natural annex discovery remain NOT TESTED. GAP-010 OPEN. [R15](work/V2-04-R15.md).
+
+## 16. 2026-12-05 V2-04 return shelter candidate
+
+R15 actual Linux/Windows 155/155, 20,839 assets and 11 audio decodes PASS. Natural survey 90 candidates, three starts/signatures, including first observation annex at seed 1482 chunk (99,5). R16 adds compact 9×6×11 return shelter with usable crafting/storage/furnace furniture, open exits, optional cross-site handover records and a fifth notebook search type. Existing terrain policy retained; 108 natural candidates required. One JUnit and three GameTests added, asset and reproducibility checks extended. New CI pending. Actual client, human recovery and new natural shelter NOT TESTED. GAP-010 OPEN. [R16](work/V2-04-R16.md).
