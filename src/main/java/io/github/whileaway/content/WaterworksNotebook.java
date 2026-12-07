@@ -65,7 +65,10 @@ public final class WaterworksNotebook {
             if(flags(book,s)==3)summary(p,book);
             return true;
         }
-        if(flags(book,s)!=3){summary(p,book);return true;}
+        if(flags(book,s)!=3){
+            p.displayClientMessage(Component.translatable("story.whileaway.waterworks.incomplete"),false);
+            return true;
+        }
         p.displayClientMessage(Component.translatable("story.whileaway.waterworks.levels",
                 WaterworksObservation.level(l,s.inlet()),WaterworksObservation.level(l,s.outlet())),false);
         if(reproduced(book,s)||reproduce(l,book,s))summary(p,book);

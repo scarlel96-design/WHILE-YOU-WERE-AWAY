@@ -210,3 +210,6 @@ R56 Linux/Windows 198/198, 70,627 assets/28 silent decodes, 324 candidates/42 st
 
 ## 58. 2026-12-07 V2-04 independent ledger audit
 R57 Linux/Windows 198/198, Linux 70,646 assets and 28 silent decodes; stage PASS, survey in progress at inspection. R58 adds optional B-08/L-12 two-site physical sign rechecks, typed pair-local evidence and atomic invalidation on source changes. Adds three omitted locations to loaded-only notebook discovery list (10 total). Integrated CI and actual gameplay pending; natural generation gate unchanged. [R58](work/V2-04-R58.md).
+
+## 59. 2026-12-07 V2-04 waterworks physical puzzle
+R58 Linux/Windows 199/199, 70,671 assets and 28 silent decodes; survey 324 candidates/42 starts/39 signatures, three depot log obstructions and prior excavation blockage. R59 adds isolated protected-log fixture without loosening protection. Independent 11x8x11 W-03 waterworks with two authored records and real simultaneous cauldron-level reproduction, dedicated open-land biome tag, loaded-only discovery, 360 candidate survey and preserved safety. CI, natural discovery and actual player/art quality pending. [R59](work/V2-04-R59.md).
