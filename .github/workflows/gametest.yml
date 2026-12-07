@@ -1,7 +1,7 @@
 name: Minecraft GameTest CI
 on:
   push: {branches: [master, dev]}
-  pull_request: {branches: [master, dev]}
+  pull_request: {branches: [master, dev, work/v2-playable-core]}
   workflow_dispatch:
 permissions: {contents: read}
 concurrency:
@@ -56,7 +56,7 @@ jobs:
         if: always()
         continue-on-error: true
         shell: bash
-        run: set -o pipefail; python3 tools/verify-assets.py "$(cat evidence/ci/final-jar.txt)" 2>&1 | tee evidence/ci/assets.log
+        run: set -o pipefail; node tools/generate-liminal-hall.mjs --check && node tools/generate-observation-annex.mjs --check && node tools/generate-return-shelter.mjs --check && node tools/generate-return-shelter-v2.mjs --check && node tools/generate-listener-atlas.mjs --check && node tools/generate-excavation.mjs --check && node tools/generate-umbra-atlas.mjs --check && python3 tools/verify-assets.py "$(cat evidence/ci/final-jar.txt)" 2>&1 | tee evidence/ci/assets.log
       - name: Audio
         id: audio
         if: always()

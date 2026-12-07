@@ -66,6 +66,11 @@ public long transitAfter;
 }
 
 public Entry entry(UUID id) { return players.computeIfAbsent(id, ignored -> new Entry()); }
+    /** Read the existing record only. Optional encounters do not create campaign entries. */
+    public boolean optionalEncounterAllowed(UUID id,long now) {
+        var e=players.get(id);
+        return e==null||(e.encounter==null&&now>=e.readingUntil);
+    }
 
 public synchronized ReturnNetworkState returnNetwork(){return returnNetwork;}
 
