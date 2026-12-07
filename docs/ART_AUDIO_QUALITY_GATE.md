@@ -24,3 +24,6 @@ Match the craftsmanship of high-quality Minecraft building-team showcase videos.
 
 ## Status and evidence
 Record DESIGN, IMPLEMENTED, AUTOMATED VERIFIED, CLIENT CAPTURED and HUMAN VERIFIED separately. Mark missing evidence NOT TESTED. A technical PASS does not establish artistic quality. Keep GAP-006 and GAP-010 open until their specific evidence exists. Preserve existing world safety, silent client, right DISPLAY1 and human-test timing. Do not invent a completion percentage.
+
+## Staged quality direction — user update, R56
+Treat current audio assets as prototypes, including technically verified assets. Prioritize playable content and functional encounter hooks now. During the later comprehensive Codex review, improve building detail, monster design, animation and audio across all existing and new content. Preserve the mandatory quality target above, automated safety checks, immutable world/save contracts and user-led perceptual acceptance. No final quality acceptance or Codex execution is implied.

@@ -43,3 +43,5 @@
 | 2026-12-07 | NPC/monster autonomous logic may use high-quality open-source alternatives when justified. | User authorization; optional, no forced dependency. Screen license, compatibility, safety and measurable benefit. | [R41 screening](research/AI_REUSE_R41.md) |
 
 | 2026-12-07 | Codex 작업의 전달은 GPT가 작업지시서를 제공하고 사용자가 Codex에 제출하는 방식으로 진행한다. | 기존 GPT/Codex 협업 정책의 전달 절차 확정. 직접 구현 가능, 실행·독립 검수 분리, 소진 시 GPT 지속. | [R42](work/V2-04-R42.md) |
+
+| 2026-12-07 | 현재 음향은 프로토타입으로 취급; 이후 Codex 전체 검수에서 건물·몬스터 디자인·음향을 고도화. | R56부터 콘텐츠/기능 우선. 기존 최종 품질 기준과 필수 자동 검증 유지. Codex 실행 및 독립 검수는 별도. | [ART_AUDIO_QUALITY_GATE.md](ART_AUDIO_QUALITY_GATE.md), [R56](work/V2-04-R56.md) |

@@ -201,3 +201,6 @@ R53 Linux/Windows/stage PASS; natural survey FAIL seed203 postal signature and e
 
 ## 55. 2026-12-07 V2-04 postal audio and decoration ordering candidate
 R54 Linux 197/197, 67,716 assets, 25 audio decodes; Windows/stage success. Seed203 postal obstruction includes spruce leaves; excavation BLOCKED persists. R55 three original postal cues, silent synthesis validation and pinned metadata, localized subtitles, future postal generation step experiment after vegetation with unchanged protection/signature and leaf regression. New CI, natural resolution, client and human quality pending. R42 reserved. [R55](work/V2-04-R55.md).
+
+## 56. 2026-12-07 V2-04 lost property depot
+R55 Linux/Windows 197/197, Linux 67,729 assets/28 silent decodes; survey 288 candidates/36 starts/36 signatures, prior postal signature now PASS; excavation BLOCKED remains. User classifies audio as prototype, later comprehensive Codex art/monster/audio review; playable content first. R56 adds independent 13x8x13 depot, three same-site records, loaded-only notebook and strict survey expansion. New CI, natural discovery, encounter and human quality pending. [R56](work/V2-04-R56.md).
