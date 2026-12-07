@@ -1,42 +1,42 @@
 {
   "distant_knock": {
-    "seconds": 4.0,
+    "seconds": 4,
     "channels": 1,
     "peak": 0.57244,
     "origin": "original deterministic synthesis; prototype"
   },
   "returning_steps": {
-    "seconds": 6.0,
+    "seconds": 6,
     "channels": 1,
     "peak": 0.40481,
     "origin": "original deterministic synthesis; prototype"
   },
   "wayfarer_breath": {
-    "seconds": 3.0,
+    "seconds": 3,
     "channels": 1,
     "peak": 0.5032,
     "origin": "original deterministic synthesis; prototype"
   },
   "wayfarer_attack": {
-    "seconds": 2.0,
+    "seconds": 2,
     "channels": 1,
     "peak": 0.47836,
     "origin": "original deterministic synthesis; prototype"
   },
   "signal_wake": {
-    "seconds": 5.0,
+    "seconds": 5,
     "channels": 1,
     "peak": 0.39127,
     "origin": "original deterministic synthesis; prototype"
   },
   "station_unease": {
-    "seconds": 20.0,
+    "seconds": 20,
     "channels": 1,
     "peak": 0.15306,
     "origin": "original deterministic synthesis; prototype"
   },
   "homeward": {
-    "seconds": 22.0,
+    "seconds": 22,
     "channels": 1,
     "peak": 0.1766,
     "origin": "original deterministic synthesis; prototype"
@@ -55,5 +55,104 @@
     "seconds": 3.6,
     "channels": 1,
     "source": "Original deterministic synthesis; tools/generate-wayfarer-audio.py"
+  },
+  "figure_unfold": {
+    "seconds": 0.5,
+    "channels": 1,
+    "peak": 0.5947262644767761,
+    "source": "Original deterministic PCM synthesis; tools/generate-figure-audio.py",
+    "sha256": "7167200e913a9a39feac5da16426f21088f5a51bdb2e2a0e6246bcf762a92061"
+  },
+  "listener_call": {
+    "seconds": 0.7,
+    "channels": 1,
+    "peak": 0.43496328592300415,
+    "source": "Original deterministic PCM synthesis; tools/generate-field-audio.py",
+    "sha256": "98c07bc35bc8d979db1756ef04367d1c70d3d88487d6153f0036c89ce4b355ce"
+  },
+  "horizon_tension": {
+    "seconds": 1.4,
+    "channels": 1,
+    "peak": 0.48911184072494507,
+    "source": "Original deterministic PCM synthesis; tools/generate-field-audio.py",
+    "sha256": "f18f821c69bd5282ca35f6aa7889adcd08b253c4c460991dcaa463efc17ffebe"
+  },
+  "excavation_cart": {
+    "seconds": 2.4,
+    "channels": 1,
+    "peak": 0.6707403063774109,
+    "source": "Original deterministic PCM synthesis; tools/generate-r26-audio.py; direct Vorbis",
+    "sha256": "4746b66284671095b98b12eb98bab4621379b21d0ffb3c06c3df1dbec130d7b9"
+  },
+  "umbra_warning": {
+    "seconds": 2.2,
+    "channels": 1,
+    "peak": 0.6647234559059143,
+    "source": "Original deterministic PCM synthesis; tools/generate-r26-audio.py; direct Vorbis",
+    "sha256": "27bcdd8726c6a98cf712289502f5c21d8493e3f8d6cdd27e649364a10192aca1"
+  },
+  "umbra_windup": {
+    "seconds": 1.05,
+    "channels": 1,
+    "peak": 0.6726021766662598,
+    "source": "Original deterministic PCM synthesis; tools/generate-r26-audio.py; direct Vorbis",
+    "sha256": "d33ecc54bfda74a619363714cab7ac6dc61ca5fce8f6d44f09f9cb549904a51a"
+  },
+  "dispatch_departure": {
+    "seconds": 1.25,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.6310952305793762,
+    "bytes": 13350,
+    "sha256": "289948b33f4b784d948397865221f2d94bbbc6a44d571c9c30d685971b632e6c",
+    "source": "Original deterministic PCM synthesis; tools/generate-r37-audio.py; staged direct Vorbis, run 47776934416"
+  },
+  "dispatch_reply": {
+    "seconds": 1.45,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.5294061303138733,
+    "bytes": 13420,
+    "sha256": "223da4da75b01caadc3ca016407ec0b84b4ea07009c9b907c009d93d2cf48a51",
+    "source": "Original deterministic PCM synthesis; tools/generate-r37-audio.py; staged direct Vorbis, run 47776934416"
+  },
+  "dispatch_absent": {
+    "seconds": 1.1,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.5442909002304077,
+    "bytes": 13749,
+    "sha256": "8d8c9233f5df0df1a318112f7c214a8c451dc5e113994665e3020986f2ab87b2",
+    "source": "Original deterministic PCM synthesis; tools/generate-r37-audio.py; staged direct Vorbis, run 47776934416"
+  },
+  "afterimage_warning": {
+    "seconds": 1.65,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.47153007984161377,
+    "rms": 0.08830221107295666,
+    "bytes": 18492,
+    "sha256": "9e5060f04097a15b2476ecdc59632ce31ddd8879d893403617b71fc04360b52e",
+    "source": "Original deterministic PCM synthesis; tools/generate-r48-audio.py; direct Vorbis; staging run 47794765456"
+  },
+  "afterimage_windup": {
+    "seconds": 0.88,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.45857593417167664,
+    "rms": 0.08114605413008895,
+    "bytes": 12101,
+    "sha256": "0cb767c751b107598dedc22fbdc7ca9b23193d351521753ef12e3ff7ecc2870f",
+    "source": "Original deterministic PCM synthesis; tools/generate-r48-audio.py; direct Vorbis; staging run 47794765456"
+  },
+  "afterimage_withdraw": {
+    "seconds": 0.72,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.4617692530155182,
+    "rms": 0.08511544585594115,
+    "bytes": 10578,
+    "sha256": "6be7c7c998dfc5dfbf7f2df9dc1d2656c98a08ab33c2712100ac48e7525873ca",
+    "source": "Original deterministic PCM synthesis; tools/generate-r48-audio.py; direct Vorbis; staging run 47794765456"
   }
 }
