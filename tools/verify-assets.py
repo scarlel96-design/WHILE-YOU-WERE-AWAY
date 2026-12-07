@@ -666,4 +666,18 @@ for suffix in ('begin','appear','gone','hint','recorded','repeat','record'):
 for suffix in ('hint','unavailable','begin','recover','record','home_compare'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.memory_fragment.'+suffix,'')),'memory fragment text')
 for lang in (ko,en):check(bool(lang.get('story.whileaway.wall_trace.record','')),'wall trace observation')
+weather_v2=readnbt(R/'data/whileaway/structure/weather_station_v2.nbt')
+wv=station_cells(weather_v2)
+check(weather_v2['size']==weather['size'] and not weather_v2['entities'],'viewpoint revision extent')
+changed={p for p in wc if wc[p]!=wv[p]}
+check(changed=={(1,2,7),(11,2,5)},'only authored viewpoint plates changed')
+for p,lines in (((1,2,7),['V-07','EYE 6 6 6','VIEW DOWN','시점']),((11,2,5),['V-07','TARGET 6 2 6','FRAME 01','대상'])):
+    check(wv[p][0]['Name']=='minecraft:oak_wall_sign','viewpoint plate')
+    check([json.loads(t)['text'] for t in wv[p][1]['front_text']['messages']]==lines,'viewpoint exact record')
+check(wv[6,6,6][0]['Name']=='minecraft:weathered_cut_copper','eye inside solid roof')
+check(wv[6,5,6][0]['Name']=='minecraft:dark_oak_planks','occluding ceiling')
+check(wv[6,2,6][0]['Name']=='minecraft:air','target volume')
+check(wp['elements'][0]['element']['location']=='whileaway:weather_station_v2','new starts use revision')
+for suffix in ('source','eye','target','hint','plates','changed','record'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.viewpoint.'+suffix,'')),'viewpoint text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

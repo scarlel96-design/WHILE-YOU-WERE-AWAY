@@ -80,6 +80,7 @@ public final class WeatherNotebook {
         if(!p.isAlive()||p.isSpectator())return false;
         var s=WeatherObservation.locate(p.serverLevel(),pos);
         if(s==null)return false;
+        if(ViewpointTrace.read(p,stack,s,pos))return true;
         if(s.detector().equals(pos)){
             if(flags(stack,s)!=3)p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_hint"),false);
             else if(reading(stack,s)!=null)summary(p,stack);

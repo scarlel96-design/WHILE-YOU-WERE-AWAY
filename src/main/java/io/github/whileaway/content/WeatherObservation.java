@@ -69,10 +69,12 @@ public final class WeatherObservation {
         return true;
     }
     public static int fact(Site s,BlockPos p){return s.first().equals(p)?1:s.second().equals(p)?2:0;}
-    public static boolean target(Site s,BlockPos p){return fact(s,p)!=0||s.detector().equals(p);}
+    public static boolean target(Site s,BlockPos p){return fact(s,p)!=0||s.detector().equals(p)
+            ||ViewpointTrace.eyeSign(s).equals(p)||ViewpointTrace.targetSign(s).equals(p)||ViewpointTrace.ceiling(s).equals(p);}
     public static Site locate(ServerLevel l,BlockPos p){
         if(!l.dimension().equals(Level.OVERWORLD)||!loaded(l,p))return null;
-        if(!(l.getBlockEntity(p) instanceof SignBlockEntity)&&!l.getBlockState(p).is(Blocks.DAYLIGHT_DETECTOR))return null;
+        if(!(l.getBlockEntity(p) instanceof SignBlockEntity)&&!l.getBlockState(p).is(Blocks.DAYLIGHT_DETECTOR)
+                &&!l.getBlockState(p).is(Blocks.DARK_OAK_PLANKS))return null;
         var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(WhileAway.id("weather_station"));
         if(type==null)return null;
         Site found=null;

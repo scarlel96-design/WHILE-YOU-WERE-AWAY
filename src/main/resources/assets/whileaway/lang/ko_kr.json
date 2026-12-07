@@ -352,5 +352,12 @@
   "story.whileaway.memory_fragment.recover": "기록소는 변하지 않았다. 기억만으로 도착 누락의 원인은 알 수 없다.",
   "story.whileaway.memory_fragment.record": "기억 파편: 철로, 봉쇄된 통로, 기억에 없는 걸음, 계속 가라는 경고. 정체와 날짜, 이 기록소와의 연관성은 확인되지 않았다.",
   "story.whileaway.memory_fragment.home_compare": "대조: 집에서 나타난 어긋난 문과 기억 속 봉쇄 통로에는 불확실한 이동이라는 공통점이 있다. 두 관찰은 별개이며 동일 장소나 원인의 증거는 아니다.",
-  "story.whileaway.wall_trace.record": "03, 06:10. 공실의 벽에서 그림자와 비슷한 흔적을 관찰했다. 그 위치에 실체가 있었는지는 확인하지 못했다."
+  "story.whileaway.wall_trace.record": "03, 06:10. 공실의 벽에서 그림자와 비슷한 흔적을 관찰했다. 그 위치에 실체가 있었는지는 확인하지 못했다.",
+  "story.whileaway.viewpoint.source": "먼저 기상 관측소의 일반 기록 두 개를 조사하자.",
+  "story.whileaway.viewpoint.eye": "V-07: 기록상 관찰 시점 (6, 6, 6), 아래 방향. 관측소 내부 기준 좌표다.",
+  "story.whileaway.viewpoint.target": "V-07: 관찰 대상 (6, 2, 6), 프레임 01. 관측소 내부 기준 좌표다.",
+  "story.whileaway.viewpoint.hint": "두 좌표는 관측소 중앙의 같은 수직선에 있다. 조사 수첩으로 중앙 통로 바로 위 천장을 확인하자.",
+  "story.whileaway.viewpoint.plates": "V-07의 두 기록판을 먼저 읽자.",
+  "story.whileaway.viewpoint.changed": "현재 천장 또는 기록 좌표의 구조가 일치하지 않는다. 대조 결과를 기록하지 않았다.",
+  "story.whileaway.viewpoint.record": "V-07: 기록상 관찰 시점은 단단한 구리 지붕 내부에 있다. 목재 천장도 아래쪽 시야를 차단한다. 현재 구조와 모순되지만 기록 날짜, 당시 구조 및 기록의 출처는 알 수 없다."
 }
