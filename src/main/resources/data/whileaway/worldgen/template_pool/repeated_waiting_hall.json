@@ -1,0 +1,15 @@
+{
+  "name": "whileaway:repeated_waiting_hall",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "whileaway:repeated_waiting_hall_v2",
+        "processors": "whileaway:rail_sites",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
