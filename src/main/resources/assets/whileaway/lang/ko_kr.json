@@ -207,5 +207,10 @@
   "story.whileaway.dispatch.repeat": "이미 이 장소의 기록을 대조했다.",
   "story.whileaway.dispatch.summary": "운행 기록 대조: %s",
   "story.whileaway.dispatch.complete": "완료",
-  "story.whileaway.dispatch.incomplete": "미완료"
+  "story.whileaway.dispatch.incomplete": "미완료",
+  "story.whileaway.dispatch.echo_warning": "출발 쪽 설비에서 짧은 금속음이 들린다.",
+  "story.whileaway.dispatch.echo_return": "빈 도착 쪽에서 같은 신호에 응답하는 듯한 소리가 들린다.",
+  "story.whileaway.dispatch.echo_absent": "도착 신호등은 여전히 꺼져 있다.",
+  "story.whileaway.dispatch.echo_recovery": "소리가 멎었다. 두 신호 상태는 변하지 않았다.",
+  "story.whileaway.dispatch.echo_record": "수첩: 도착 기록 0편. 응답음은 있었으나 도착 여부는 확인되지 않았다."
 }

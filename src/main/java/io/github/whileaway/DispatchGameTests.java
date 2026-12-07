@@ -38,6 +38,24 @@ public final class DispatchGameTests {
         h.assertTrue(DispatchNotebook.flags(book,s)==7,"prior evidence retained");h.succeed();
     }
     @GameTest(template="empty")
+    public static void dispatchEchoCompletionIsSeparateFromComparison(GameTestHelper h){
+        var s=new DispatchObservation.Site(h.absolutePos(BlockPos.ZERO),0);
+        var other=new DispatchObservation.Site(s.origin().offset(100,0,0),0);
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        h.assertTrue(!DispatchNotebook.completeEcho(book,s),"comparison required");
+        DispatchNotebook.record(book,s,1);DispatchNotebook.record(book,s,2);
+        DispatchNotebook.compare(book,s,true);
+        h.assertTrue(!DispatchNotebook.echoCompleted(book,s),"legacy comparison remains eligible");
+        h.assertTrue(DispatchNotebook.completeEcho(book,s),"complete only after echo");
+        h.assertTrue(!DispatchNotebook.completeEcho(book,s),"idempotent");
+        h.assertTrue(DispatchNotebook.echoCompleted(book.copy(),s),"copy retains completion");
+        h.assertTrue(!DispatchNotebook.echoCompleted(book,other),"other site not completed");
+        h.assertTrue(DispatchNotebook.flags(book,s)==7,"original record retained");
+        DispatchNotebook.record(book,other,1);
+        h.assertTrue(!DispatchNotebook.echoCompleted(book,other),"replacement clears old echo");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void archiveNotebookIsSiteLocalAndRetainsPriorRecords(GameTestHelper h){
         var o=h.absolutePos(BlockPos.ZERO);
         var s=new DispatchObservation.Site(o,0);var other=new DispatchObservation.Site(o.offset(100,0,0),0);

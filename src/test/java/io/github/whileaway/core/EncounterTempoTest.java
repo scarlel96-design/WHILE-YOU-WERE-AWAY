@@ -39,5 +39,6 @@ class EncounterTempoTest {
         assertTrue(Kind.DEEP_ECHO.duration>=DeepEchoLogic.LIMIT);
         assertTrue(Kind.EXCAVATION.duration>=ExcavationCartLogic.LIMIT);
         assertTrue(Kind.UMBRA.duration>=UmbraLogic.LIFE);
+        assertTrue(Kind.DISPATCH.duration>DispatchEchoLogic.TOTAL);
     }
 }

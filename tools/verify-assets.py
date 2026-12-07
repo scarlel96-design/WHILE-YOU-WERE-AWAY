@@ -96,7 +96,7 @@ for p,lines in (((1,2,5),['06','22:40','DEPARTED 01','출발 1']),((11,2,5),['06
     check([json.loads(t)['text'] for t in ar[p][1]['front_text']['messages']]==lines,'archive exact record')
 archive_pool=json.loads((R/'data/whileaway/worldgen/template_pool/dispatch_archive.json').read_text())
 check(archive_pool['elements'][0]['element']['processors']=='whileaway:rail_sites','archive protection')
-for suffix in ('departure','arrival','first','instructions','mismatch','match','repeat','summary'):
+for suffix in ('departure','arrival','first','instructions','mismatch','match','repeat','summary','echo_warning','echo_return','echo_absent','echo_recovery','echo_record'):
     for data in (ko,en):check(bool(data.get('story.whileaway.dispatch.'+suffix,'').strip()),'archive text')
 station_rev=readnbt(R/'data/whileaway/structure/abandoned_station_v2.nbt')
 check(station_rev['size']==station['size']==[19,10,19] and not station_rev['entities'],'station revision extent')

@@ -1,16 +1,11 @@
 package io.github.whileaway.content;
 
-import io.github.whileaway.EncounterCoordinator;
-import io.github.whileaway.StoryEvents;
-import io.github.whileaway.WhileAway;
-import io.github.whileaway.core.EncounterTempo.Kind;
-import net.minecraft.core.BlockPos;
+import io.github.whileaway.DispatchEchoEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
@@ -47,6 +42,17 @@ public final class DispatchNotebook {
         if(!matching||flags(stack,s)!=3)return false;
         store(stack,s,7);return true;
     }
+    public static boolean echoCompleted(ItemStack stack,DispatchObservation.Site s){
+        var t=entry(stack);
+        return flags(stack,s)==7&&t.contains("EchoCompleted",Tag.TAG_BYTE)&&t.getBoolean("EchoCompleted");
+    }
+    public static boolean completeEcho(ItemStack stack,DispatchObservation.Site s){
+        if(flags(stack,s)!=7||echoCompleted(stack,s))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("EchoCompleted",true);tag.put(KEY,t);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);
         if(valid(t))p.displayClientMessage(Component.translatable("story.whileaway.dispatch.summary",
@@ -67,12 +73,12 @@ public final class DispatchNotebook {
         String message;
         if(before==7)message="story.whileaway.dispatch.repeat";
         else if(before!=3)message="story.whileaway.dispatch.first";
-        else if(compare(stack,site,DispatchObservation.matches(p.serverLevel(),site))){
+        else if(compare(stack,site,DispatchObservation.matches(p.serverLevel(),site)))
             message="story.whileaway.dispatch.match";
-            if(EncounterCoordinator.reserve(p,Kind.DISPATCH))
-                StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,site.at(6,4,11),.40f);
-        }else message="story.whileaway.dispatch.mismatch";
+        else message="story.whileaway.dispatch.mismatch";
         p.displayClientMessage(Component.translatable(message),false);
+        if(flags(stack,site)==7&&!echoCompleted(stack,site))
+            DispatchEchoEvents.offer(p,stack,site);
         return true;
     }
 }

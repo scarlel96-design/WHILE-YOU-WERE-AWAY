@@ -121,6 +121,7 @@ public final class WhileAway {
         });
         NeoForge.EVENT_BUS.register(new StoryEvents());
         NeoForge.EVENT_BUS.register(new PassageApproachEvents());
+        NeoForge.EVENT_BUS.register(new DispatchEchoEvents());
         NeoForge.EVENT_BUS.register(new HallEchoEvents());
         NeoForge.EVENT_BUS.register(new HorizonEvents());
         NeoForge.EVENT_BUS.register(new DeepEchoEvents());

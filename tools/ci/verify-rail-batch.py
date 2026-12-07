@@ -25,7 +25,7 @@ DIAGNOSTIC = re.compile(
 
 def expected_samples():
     return {(kind, region) for kind in TYPES
-            for region in (ANNEX_REGIONS if kind in {'observation_annex','rail_signal_office','abandoned_excavation'} else REGIONS)}
+            for region in (ANNEX_REGIONS if kind in {'observation_annex','rail_signal_office','abandoned_excavation','dispatch_archive'} else REGIONS)}
 
 
 def parse(log, seed):
@@ -114,7 +114,7 @@ def self_test():
             lines.append(f"RAIL_BATCH_EXCAVATION_APPROACH seed=203 region={x},{z} status=NO_START")
     marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
-    assert len(expected_samples()) == 66
+    assert len(expected_samples()) == 72
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
     positive = full.replace("start=0 physical=0", "start=1 physical=1", 1).replace("status=NO_START", "status=OPEN", 1)

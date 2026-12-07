@@ -207,5 +207,10 @@
   "story.whileaway.dispatch.repeat": "The records at this site have already been compared.",
   "story.whileaway.dispatch.summary": "Dispatch comparison: %s",
   "story.whileaway.dispatch.complete": "Complete",
-  "story.whileaway.dispatch.incomplete": "Incomplete"
+  "story.whileaway.dispatch.incomplete": "Incomplete",
+  "story.whileaway.dispatch.echo_warning": "A brief metallic sound comes from the departure desk.",
+  "story.whileaway.dispatch.echo_return": "A reply seems to come from the empty arrival desk.",
+  "story.whileaway.dispatch.echo_absent": "The arrival lamp is still dark.",
+  "story.whileaway.dispatch.echo_recovery": "The sounds cease. Neither signal has changed.",
+  "story.whileaway.dispatch.echo_record": "Notebook: zero arrivals recorded. A reply was heard; no arrival was confirmed."
 }
