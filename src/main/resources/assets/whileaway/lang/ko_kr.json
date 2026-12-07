@@ -321,5 +321,9 @@
   "story.whileaway.forest_echo.stop": "뒤쪽에서 발소리가 한 번 더 들린다.",
   "story.whileaway.forest_echo.follow": "발소리가 아직 멈추지 않았다.",
   "story.whileaway.forest_echo.appear": "나무 사이로 가느다란 형체가 지나간다.",
-  "story.whileaway.forest_echo.end": "숲은 다시 조용해졌다."
+  "story.whileaway.forest_echo.end": "숲은 다시 조용해졌다.",
+  "entity.whileaway.thicket": "덤불귀",
+  "story.whileaway.thicket.warning": "앞쪽에 무언가 웅크리고 있다. 멀어지거나 웅크려 조용히 움직이자.",
+  "story.whileaway.thicket.windup": "형체가 앞다리를 뒤로 당긴다! 시야를 끊거나 웅크리자.",
+  "story.whileaway.thicket.evaded": "형체가 숲속으로 물러난다."
 }

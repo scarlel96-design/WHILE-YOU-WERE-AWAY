@@ -99,7 +99,7 @@ public final class ForestEchoEvents {
                 }
                 case HIDE -> send(p,v,false);
                 case COMPLETE -> {
-                    cancel(p);p.displayClientMessage(Component.translatable("story.whileaway.forest_echo.end"),true);return;
+                    cancel(p);ThicketEvents.arm(p);p.displayClientMessage(Component.translatable("story.whileaway.forest_echo.end"),true);return;
                 }
                 case NONE -> {}
             }

@@ -321,5 +321,9 @@
   "story.whileaway.forest_echo.stop": "One more footstep sounds behind you.",
   "story.whileaway.forest_echo.follow": "The footsteps have not stopped.",
   "story.whileaway.forest_echo.appear": "A thin shape passes between the trees.",
-  "story.whileaway.forest_echo.end": "The woodland is quiet again."
+  "story.whileaway.forest_echo.end": "The woodland is quiet again.",
+  "entity.whileaway.thicket": "Thicket",
+  "story.whileaway.thicket.warning": "Something crouches ahead. Move away, or crouch and move quietly.",
+  "story.whileaway.thicket.windup": "The shape draws back its forelimbs! Break sight or crouch quietly.",
+  "story.whileaway.thicket.evaded": "The shape withdraws into the woods."
 }
