@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "whileaway:transfer_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 21,
+    "salt": 74192519,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}
