@@ -1,0 +1,42 @@
+name: Excavation Stage Isolation
+on:
+  pull_request:
+    branches: [work/v2-playable-core]
+    paths:
+      - 'src/main/java/io/github/whileaway/ExcavationStageProbe.java'
+      - 'tools/ci/verify-excavation-stages.py'
+      - '.github/workflows/excavation-stages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      WHILEAWAY_EXCAVATION_STAGE_PROBE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python3 tools/ci/verify-excavation-stages.py --self-test
+      - name: Fresh isolated stage experiment
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p evidence/excavation-stages
+          git rev-parse HEAD > evidence/excavation-stages/checkout.txt
+          chmod +x gradlew
+          timeout 25m ./gradlew runRailBatch -PrailBatchSeed=203 -PrailBatchAcceptEula=true --no-daemon --console=plain 2>&1 | tee evidence/excavation-stages/server.log
+      - name: Verify snapshots and original final profile
+        run: python3 tools/ci/verify-excavation-stages.py --log evidence/excavation-stages/server.log --output evidence/excavation-stages/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: excavation-stages-${{ github.run_id }}
+          path: |
+            evidence/excavation-stages/**
+            build/rail-batch/*/logs/latest.log
