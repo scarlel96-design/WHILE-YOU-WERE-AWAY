@@ -751,4 +751,6 @@ for z in (3,4,5):
     for y in (2,3):check(tcells[11,y,z][0]['Name']=='minecraft:air','transfer presentation volume')
 check(tcells[4,1,3][0]['Name']=='minecraft:cartography_table','transfer map desk')
 check(tcells[4,1,4][0]['Name']=='minecraft:lectern','transfer lectern')
+for suffix in ('begin','line','wrong','fade','end'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.fishing_echo.'+suffix,'')),'fishing echo text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

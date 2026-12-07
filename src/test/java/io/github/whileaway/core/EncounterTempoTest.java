@@ -55,5 +55,6 @@ class EncounterTempoTest {
         assertTrue(Kind.SUPPER.duration>SupperEchoLogic.TOTAL);
         assertTrue(Kind.MUSTER.duration>MusterEchoLogic.TOTAL);
         assertTrue(Kind.TRANSFER.duration>TransferEchoLogic.TOTAL);
+        assertTrue(Kind.FISHING.duration>FishingEchoLogic.TOTAL);
     }
 }

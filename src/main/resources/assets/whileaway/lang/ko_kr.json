@@ -420,5 +420,10 @@
   "story.whileaway.transfer_echo.rise": "공기가 고요한데 가운데 기록지가 일어선다. 표면에는 아무것도 쓰여 있지 않다.",
   "story.whileaway.transfer_echo.reply": "비어 있는 지도 제작대에서 응답음이 들린다.",
   "story.whileaway.transfer_echo.vanish": "기록지가 사라졌다. 목적지는 여전히 미기입 상태다.",
-  "story.whileaway.transfer_echo.record": "T-05에서 비물리적 빈 기록지 이상 현상을 관찰했다. 목적지, 인계 관계, 인물 또는 과거 사건 순서는 확인되지 않았다."
+  "story.whileaway.transfer_echo.record": "T-05에서 비물리적 빈 기록지 이상 현상을 관찰했다. 목적지, 인계 관계, 인물 또는 과거 사건 순서는 확인되지 않았다.",
+  "story.whileaway.fishing_echo.begin": "찌 너머 수면에서 희미하고 메마른 울림이 들린다.",
+  "story.whileaway.fishing_echo.line": "낚시찌에서 멀리 떨어진 수면에 검은 선이 번진다.",
+  "story.whileaway.fishing_echo.wrong": "고요한 수면 위로 흔적이 부자연스러운 직선을 그린다.",
+  "story.whileaway.fishing_echo.fade": "검은 선이 낚시찌에 닿지 않은 채 줄어들고 사라진다.",
+  "story.whileaway.fishing_echo.end": "평범한 수면만 남았다."
 }

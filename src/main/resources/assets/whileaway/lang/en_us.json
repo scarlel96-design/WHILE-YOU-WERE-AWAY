@@ -420,5 +420,10 @@
   "story.whileaway.transfer_echo.rise": "The middle slip lifts against the still air. Its surface is blank.",
   "story.whileaway.transfer_echo.reply": "A reply comes from the empty map desk.",
   "story.whileaway.transfer_echo.vanish": "The slips are gone. The destination is still unset.",
-  "story.whileaway.transfer_echo.record": "T-05: a nonphysical blank docket anomaly was observed. No destination, transfer, person or historical sequence was authenticated."
+  "story.whileaway.transfer_echo.record": "T-05: a nonphysical blank docket anomaly was observed. No destination, transfer, person or historical sequence was authenticated.",
+  "story.whileaway.fishing_echo.begin": "A faint, dry resonance comes from the water beyond the float.",
+  "story.whileaway.fishing_echo.line": "A dark line spreads across the water, well beyond the float.",
+  "story.whileaway.fishing_echo.wrong": "The trace moves in a straight line against the quiet surface.",
+  "story.whileaway.fishing_echo.fade": "The line contracts and fades without touching the float.",
+  "story.whileaway.fishing_echo.end": "Only the ordinary water remains."
 }
