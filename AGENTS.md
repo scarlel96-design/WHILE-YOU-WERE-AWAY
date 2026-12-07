@@ -8,7 +8,7 @@
 
 **Effective only for new work orders after the active V2-03 work.** Do not change the active V2-03 scope or silently reinterpret its acceptance criteria. Current and newly added docs do not change runtime/save data. Source-of-truth precedence and dated overrides are in PROJECT_CONTINUITY.md. Earlier priorities recorded below are historical where they conflict with later approved decisions.
 
-**Active execution policy:** GPT-6.1 SOL/Codex main implementation line only; no compulsory GPT support 40% split. Content first. The user performs the first large human survival/fear/audio playtest when approximately 50–60% of the defined total gameplay content has been implemented. This is not permission to skip build, targeted GameTests, storage/canonical-actor, world-preservation or package integrity checks. Do not run repetitive Computer Use survival mining/hunting/station discovery to close the old V2-01E gameplay gates. Preserve NOT TESTED honestly.
+**Active execution policy:** GPT and Codex may both implement work on a coordinated main development line. Use Codex when appropriate; no blanket ban or compulsory GPT support 40% split. If the user reports exhausted Codex usage, continue feasible GPT work rather than stop the project. Independently verify Codex output and record actual execution evidence. Never claim delegation without an available execution route. Content first. The user performs the first large human survival/fear/audio playtest when approximately 50–60% of the defined total gameplay content has been implemented. This is not permission to skip build, targeted GameTests, storage/canonical-actor, world-preservation or package integrity checks. Do not run repetitive Computer Use survival mining/hunting/station discovery to close the old V2-01E gameplay gates. Preserve NOT TESTED honestly.
 
 **Creative safeguard:** Strong survival horror, analog-horror grammar, meaningful jump scares, distinctive monsters and sound, expressive compact high-quality structures, world-scale setpieces and lasting safe aftermath; preserve long-form mysteries, present NPC agency, player-past amnesia, distinct Observer/Shadow mystery and five endings. Do not collapse all anomalies into one explanation. Dialogue remains text/chat; no required voice generation. Respect player-authored worlds, controls, privacy and existing safe recovery contracts.
 
@@ -94,3 +94,8 @@
 - 업로드 대상은 코드, 문서, 테스트 결과, 검증 보고서, 변경 내역, 패키지 산출물 및 관련 상태 기록이다.
 - 각 작업 보고서와 관련 문서에는 업로드 여부, 브랜치, 커밋 SHA, 업로드 대상 경로를 구체적으로 기록한다.
 - 로컬 작업만 완료된 상태는 원격 업로드 완료로 표시하지 않는다.
+
+## User quality direction — 2026-12-07
+- Apply [docs/ART_AUDIO_QUALITY_GATE.md](docs/ART_AUDIO_QUALITY_GATE.md) to every new structure, creature and sound. Existing assets need final review too. High-quality building-team craftsmanship, grotesque original monsters and frightening audio are mandatory targets. Machine tests do not certify human quality. Keep all existing silent-client and world safety gates.
+
+- User authorization 2026-12-07: optionally adopt suitable open-source autonomous NPC/monster logic. Verify exact release/license and notices, dependency integrity, measured benefit, world and canonical actor preservation before incorporation; document decision. Do not import by default. See docs/research/AI_REUSE_R41.md.

@@ -81,6 +81,9 @@
 | WWA-OPS-07 | GitHub를 공식 작업·증거/문서 소스로 쓰고 원격/로컬 차이·정확한 SHA를 표시한다. | CONFIRMED | T056,T060,T073 / AGENTS | 현재 저장소 확인 가능 | 모든 WO |
 | WWA-OPS-08 | GitHub Actions build/GameTest/Windows/Persistence 검증 상태를 PASS/CANCELLED/WAITING/NOT RUN 등으로 구별한다. | CONFIRMED | T067–075 / workflow,evidence | 현재 CI 결과 별도 확인 | 자동 검증 |
 
+### 2026-12-07 품질 요구 강화
+기존 WWA-WORLD-01/03, WWA-THREAT-02/03, WWA-AUDIO-01/02, WWA-ART-01을 [ART_AUDIO_QUALITY_GATE.md](ART_AUDIO_QUALITY_GATE.md)의 사용자 확정 품질 목표와 연결한다. 상세 검수 기준은 GPT 구현 방안이며 HUMAN VERIFIED 아님. GAP-006 유지.
+
 ## 미해결·미감사 항목
 
 | GAP-ID | 문제 | 처리 방법 |
