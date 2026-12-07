@@ -34,12 +34,14 @@ public final class AnnexNotebook {
     }
     public static void store(ItemStack stack,AnnexObservation.Site site,int flags){
         boolean offered=echoOffered(stack,site);
+        boolean trace=ShadowTraceNotebook.recorded(stack,site);
         CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
             var entry=new net.minecraft.nbt.CompoundTag();
             entry.putLong("Origin",site.origin().asLong());
             entry.putInt("Rotation",site.turns());
             entry.putInt("Flags",flags&AnnexLogic.MASK);
             if(offered&&AnnexLogic.completed(flags))entry.putBoolean("EchoOffered",true);
+            if(trace&&AnnexLogic.completed(flags))entry.putBoolean("WallTrace",true);
             tag.put(KEY,entry);
         });
     }
@@ -72,6 +74,7 @@ public final class AnnexNotebook {
             return false;
         var site=AnnexObservation.locate(player.serverLevel(),clicked);
         if(site==null)return false;
+        if(io.github.whileaway.ShadowTraceEvents.read(player,notebook,site,clicked))return true;
         int before=flags(notebook,site), sign=AnnexObservation.signAt(site,clicked);
         if(sign!=0){
             int next=AnnexLogic.read(before,sign);

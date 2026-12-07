@@ -351,5 +351,6 @@
   "story.whileaway.memory_fragment.begin": "The signal sounds familiar. A fragment of the opening route returns.",
   "story.whileaway.memory_fragment.recover": "The archive is unchanged. The recollection does not explain the missing arrival.",
   "story.whileaway.memory_fragment.record": "Recollection: rails, a sealed passage, missing steps and a warning to continue. No identity, date or connection to this archive was established.",
-  "story.whileaway.memory_fragment.home_compare": "Comparison: the displaced home doorway and the remembered sealed passage both concern uncertain transitions. They are separate observations, not proof of one place or one cause."
+  "story.whileaway.memory_fragment.home_compare": "Comparison: the displaced home doorway and the remembered sealed passage both concern uncertain transitions. They are separate observations, not proof of one place or one cause.",
+  "story.whileaway.wall_trace.record": "03, 06:10. A shadow-like mark was observed on the empty booth wall. No source at that position was established."
 }

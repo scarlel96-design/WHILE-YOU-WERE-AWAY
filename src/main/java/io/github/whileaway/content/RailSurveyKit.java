@@ -190,6 +190,7 @@ public final class RailSurveyKit extends Item {
             io.github.whileaway.HomeEchoEvents.collect(server,stack);
             HomeEchoNotebook.summary(server,stack);
             MemoryFragmentNotebook.summary(server,stack);
+            ShadowTraceNotebook.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);
