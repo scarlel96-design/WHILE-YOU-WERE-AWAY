@@ -1,6 +1,8 @@
 package io.github.whileaway;
 
 import io.github.whileaway.entity.StoryNpc;
+import io.github.whileaway.core.YeoulRoutine;
+import io.github.whileaway.core.ResidentDecision;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -42,6 +44,19 @@ public final class NpcEvents {
         return level.hasChunkAt(p)&&level.getBlockState(p).isAir()&&level.getBlockState(p.above()).isAir()
             &&level.getFluidState(p).isEmpty()&&level.getBlockState(p.below()).isCollisionShapeFullBlock(level,p.below());
     }
+    /** Read a local standing cell without requesting a chunk. Unknown is not a physical obstruction. */
+    static ResidentDecision.Cell standing(ServerLevel level,BlockPos p) {
+        if(level.isOutsideBuildHeight(p.below())||level.isOutsideBuildHeight(p.above()))
+            return ResidentDecision.Cell.BLOCKED;
+        if(level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)==null)
+            return ResidentDecision.Cell.UNLOADED;
+        return level.getBlockState(p).getCollisionShape(level,p).isEmpty()
+            &&level.getBlockState(p.above()).getCollisionShape(level,p.above()).isEmpty()
+            &&level.getFluidState(p).isEmpty()&&level.getFluidState(p.above()).isEmpty()
+            &&level.getFluidState(p.below()).isEmpty()
+            &&level.getBlockState(p.below()).isCollisionShapeFullBlock(level,p.below())
+            ?ResidentDecision.Cell.CLEAR:ResidentDecision.Cell.BLOCKED;
+    }
     /** The settled resident checks the light during the day and returns home at night. */
     static BlockPos residenceDestination(BlockPos home,long dayTime) {
         long hour=Math.floorMod(dayTime,24000);
@@ -55,10 +70,8 @@ public final class NpcEvents {
     }
     static BlockPos residenceDestination(BlockPos home,long dayTime,boolean living) {
         if(!living)return residenceDestination(home,dayTime);
-        long hour=Math.floorMod(dayTime,24000);
-        if(hour>=10000&&hour<11500)return home.offset(22,0,-24);
-        if(hour>=11500&&hour<13000)return home.offset(-1,0,1);
-        return residenceDestination(home,dayTime);
+        var task=YeoulRoutine.at(dayTime);
+        return home.offset(task.dx,0,task.dz);
     }
     private static boolean living(ServerLevel level) {
         return level.dimension().equals(CityDistrict.KEY)&&CityDistrict.get(level).ready()&&CityDistrict.get(level).livingContent();
@@ -79,9 +92,31 @@ public final class NpcEvents {
                     if(p.serverLevel().hasChunkAt(light)&&!NpcEnvironment.isReturnLight(p.serverLevel().getBlockState(light)))
                         key="story.whileaway.life.yeoul_light_changed";
                     else if(living(p.serverLevel())) {
-                        long hour=Math.floorMod(p.serverLevel().getDayTime(),24000);
-                        if(hour>=10000&&hour<11500)key="story.whileaway.life.yeoul_tools";
-                        else if(hour>=11500&&hour<13000)key="story.whileaway.life.yeoul_rest";
+                        var task=YeoulRoutine.at(p.serverLevel().getDayTime());
+                        var home=NpcState.home(r);
+                        var goal=home.offset(task.dx,0,task.dz);
+                        var cell=standing(p.serverLevel(),goal);
+                        var route=npc.storyNavigation().state();
+                        if(cell==ResidentDecision.Cell.UNLOADED||route==NpcEnvironment.Path.CHUNK_UNAVAILABLE)
+                            key="story.whileaway.life.yeoul_route_unknown";
+                        else if(cell==ResidentDecision.Cell.BLOCKED||route==NpcEnvironment.Path.UNREACHABLE
+                                ||route==NpcEnvironment.Path.OUT_OF_RANGE)
+                            key="story.whileaway.life.yeoul_route_blocked";
+                        else if(task==YeoulRoutine.Task.WORKSHOP&&p.serverLevel().hasChunkAt(home.offset(task.lookX,0,task.lookZ))
+                                &&!p.serverLevel().getBlockState(home.offset(task.lookX,0,task.lookZ))
+                                .is(CityDistrict.state(io.github.whileaway.core.CityLayout.Kind.TOOL_BENCH).getBlock()))
+                            key="story.whileaway.life.yeoul_bench_changed";
+                        else if(npc.distanceToSqr(goal.getX()+.5,goal.getY(),goal.getZ()+.5)>1.4)
+                            key="story.whileaway.life.yeoul_walking";
+                        else key=switch(task){
+                            case MORNING_WALK -> "story.whileaway.life.yeoul_morning";
+                            case APPROACH -> "story.whileaway.life.yeoul_approach";
+                            case LIGHT -> "story.whileaway.yeoul.ordinary_work";
+                            case WORKSHOP -> "story.whileaway.life.yeoul_tools";
+                            case REST -> "story.whileaway.life.yeoul_rest";
+                            case EVENING_WALK -> "story.whileaway.life.yeoul_evening";
+                            case HOME -> "story.whileaway.yeoul.ordinary_rest";
+                        };
                     }
                 }
                 p.displayClientMessage(Component.translatable(key),false);
@@ -105,6 +140,7 @@ public final class NpcEvents {
         var home=NpcState.home(r);
         boolean living=r.checkpoint.checkpoint==4&&living(level);
         var destination=r.checkpoint.checkpoint==4?residenceDestination(home,level.getDayTime(),living):home;
+        var task=living?YeoulRoutine.at(level.getDayTime()):null;
         var nearby=witness(level,npc.blockPosition());
         // No off-screen auto-failure. NPC's life may continue when loaded; event movement needs a living witness.
         if(r.checkpoint.checkpoint<4&&(nearby==null||!nearby.isAlive())){npc.storyNavigation().externalPause(npc);StoryActors.suspend(npc,r,"npc_no_witness");return;}
@@ -118,6 +154,13 @@ public final class NpcEvents {
                 // Completion/relationships are never revoked by later environmental damage.
                 if(r.checkpoint.checkpoint<4)StoryActors.suspend(npc,r,environment.diagnostic());
                 return;
+            }
+            // Ordinary life may use a safe home fallback. Do not alter a player obstruction.
+            if(living){
+                var decision=ResidentDecision.choose(standing(level,destination),standing(level,home),
+                        npc.blockPosition().distSqr(destination),npc.blockPosition().distSqr(home));
+                if(decision==ResidentDecision.Action.PAUSE){npc.storyNavigation().externalPause(npc);return;}
+                if(decision==ResidentDecision.Action.HOME){destination=home;task=YeoulRoutine.Task.HOME;}
             }
             var path=npc.storyNavigation().step(npc,destination);
             npc.storyNavigation().diagnostic(npc,r,environment.withPath(path));
@@ -137,19 +180,16 @@ public final class NpcEvents {
         if(!arrived)return;
         npc.getNavigation().stop();
         if(living) {
-            long hour=Math.floorMod(level.getDayTime(),24000);
-            if(hour>=10000&&hour<11500) {
-                var bench=home.offset(26,0,-34);
-                npc.getLookControl().setLookAt(bench.getX()+.5,bench.getY()+.5,bench.getZ()+.5);
-                if(npc.tickCount%100==0)npc.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-                return;
-            }
-            if(hour>=11500&&hour<13000) {
-                npc.getLookControl().setLookAt(home.getX()+3.5,home.getY()+1,home.getZ()+4.5);
-                return;
-            }
-            if(hour>=7500&&hour<10000&&npc.tickCount%100==0)
+            // Use the actual arrived task, not a claim that a blocked destination was reached.
+            var focus=home.offset(task.lookX,0,task.lookZ);
+            if(level.hasChunkAt(focus))
+                npc.getLookControl().setLookAt(focus.getX()+.5,focus.getY()+.5,focus.getZ()+.5);
+            if(task==YeoulRoutine.Task.WORKSHOP&&level.hasChunkAt(focus)
+                    &&level.getBlockState(focus).is(CityDistrict.state(io.github.whileaway.core.CityLayout.Kind.TOOL_BENCH).getBlock())
+                    &&npc.tickCount%100==0)npc.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            if(task==YeoulRoutine.Task.LIGHT&&npc.tickCount%100==0)
                 npc.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            return;
         }
         // Look at the light instead of delivering explanatory monologues. The object must actually exist.
         var light=home.offset(2,0,0);

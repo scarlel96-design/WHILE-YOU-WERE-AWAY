@@ -41,6 +41,33 @@ public final class StoryGameTests {
         h.assertTrue(rejected,"future data must not be overwritten");h.succeed();
     }
     @GameTest(template="empty")
+    public static void revisedStationPreservesStoryAndProtectedBlocks(GameTestHelper h){
+        var l=h.getLevel();var origin=h.absolutePos(new BlockPos(20,1,2));
+        var template=l.getStructureManager().get(WhileAway.id("abandoned_station_v2")).orElseThrow();
+        var wall=origin.offset(-3,1,5);
+        var chest=origin.offset(-10,1,8);
+        l.setBlock(wall,net.minecraft.world.level.block.Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        l.setBlock(chest,net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(),Block.UPDATE_ALL);
+        var item=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,3);
+        ((net.minecraft.world.level.block.entity.ChestBlockEntity)l.getBlockEntity(chest)).setItem(0,item);
+        var settings=new StructurePlaceSettings().setRotation(net.minecraft.world.level.block.Rotation.CLOCKWISE_90)
+                .addProcessor(new net.minecraft.world.level.levelgen.structure.templatesystem.ProtectedBlockProcessor(
+                net.minecraft.tags.TagKey.create(Registries.BLOCK,WhileAway.id("rail_site_protected"))));
+        h.assertTrue(template.placeInWorld(l,origin,origin,settings,l.getRandom(),Block.UPDATE_ALL),"revised station placed");
+        h.assertTrue(l.getBlockEntity(origin.offset(-9,1,6)) instanceof io.github.whileaway.content.StationEntity,"station anchor");
+        h.assertTrue(l.getBlockState(origin.offset(-6,1,8)).is(WhileAway.RELAY.get()),"relay");
+        for(int[] p:new int[][]{{3,6},{3,11},{8,13}}){
+            var state=l.getBlockState(origin.offset(-p[1],1,p[0]));
+            h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().endsWith("_note"),"original record");
+        }
+        h.assertTrue(l.getBlockState(wall).is(net.minecraft.world.level.block.Blocks.BRICKS),"existing wall preserved");
+        h.assertTrue(l.getBlockEntity(chest) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity be&&be.getItem(0).is(net.minecraft.world.item.Items.DIAMOND)&&be.getItem(0).getCount()==3,"existing inventory preserved");
+        h.assertTrue(l.getBlockState(origin.offset(-3,1,6)).isAir(),"remaining entry open");
+        h.assertTrue(l.getBlockState(origin.offset(-8,9,6)).is(net.minecraft.world.level.block.Blocks.DEEPSLATE_TILE_SLAB),"new ridge");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void stationTemplatePlaces(GameTestHelper h) {
         var optional=h.getLevel().getStructureManager().get(WhileAway.id("abandoned_station"));
         h.assertTrue(optional.isPresent(),"station NBT resolves");var template=optional.orElseThrow();
@@ -93,7 +120,14 @@ public final class StoryGameTests {
     public static void bookComponentsResolve(GameTestHelper h) {
         var book=WhileAway.WARNING_BOOK.get().getDefaultInstance();
         var pages=book.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
-        h.assertTrue(pages!=null&&pages.pages().size()==2,"localized book pages");h.succeed();
+        h.assertTrue(pages!=null&&pages.pages().size()==3,
+            "new warning books retain two original pages and add optional rail clue");
+        for(var item:java.util.List.of(WhileAway.EVACUATION_BOOK.get(),WhileAway.PERSONAL_BOOK.get())) {
+            var other=item.getDefaultInstance().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+            h.assertTrue(other!=null&&other.pages().size()==2,
+                "unrelated books retain their original two-page contract");
+        }
+        h.succeed();
     }
     @GameTest(template="empty")
     public static void schemaOneMigrates(GameTestHelper h) {
