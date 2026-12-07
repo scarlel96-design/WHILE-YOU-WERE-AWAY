@@ -54,8 +54,12 @@ public final class RailSiteStructure extends Structure {
         // These two sites use one bounded template, not an expanding rail network.
         if(pieces.size()!=1)return new Evaluation(Optional.empty(),"PIECE_COUNT");
         var box=pieces.getFirst().getBoundingBox();
-        IntBinaryOperator surface=(x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState());
-        IntBinaryOperator floor=(x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState());
+        var surfaceCache=new java.util.HashMap<Long,Integer>();
+        var floorCache=new java.util.HashMap<Long,Integer>();
+        IntBinaryOperator surface=(x,z)->surfaceCache.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(x,z),
+                key->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState()));
+        IntBinaryOperator floor=(x,z)->floorCache.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(x,z),
+                key->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState()));
         var anchor=candidate.orElseThrow().position();
         var assessment=terrainAssessment(box,surface,floor);
         if(!searchNearby){
@@ -65,8 +69,7 @@ public final class RailSiteStructure extends Structure {
         // Keep all original protection checks. Do not move a valid original.
         int cx=box.getCenter().getX(),cz=box.getCenter().getZ();
         int originalHeight=surface.applyAsInt(cx,cz);
-        var choice=RailTerrainPolicy.search(box.minX(),box.minZ(),box.getXSpan(),box.getZSpan(),
-                surface,floor,(dx,dz)->{
+        RailTerrainPolicy.OffsetGate gate=(dx,dz)->{
                     int dy=surface.applyAsInt(cx+dx,cz+dz)-originalHeight;
                     if(Math.abs(dy)>8||box.minY()+dy<context.heightAccessor().getMinBuildHeight()
                             ||box.maxY()+dy>=context.heightAccessor().getMaxBuildHeight())return false;
@@ -75,7 +78,11 @@ public final class RailSiteStructure extends Structure {
                     var biome=context.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(p.getX()),
                             QuartPos.fromBlock(p.getY()),QuartPos.fromBlock(p.getZ()),context.randomState().sampler());
                     return context.validBiome().test(biome);
-                });
+                };
+        var choice=RailTerrainPolicy.search(box.minX(),box.minZ(),box.getXSpan(),box.getZSpan(),surface,floor,gate);
+        if(choice==null)choice=RailTerrainPolicy.searchDense(box.minX(),box.minZ(),box.getXSpan(),box.getZSpan(),surface,floor,
+                (dx,dz)->RailTerrainPolicy.withinOriginalChunks(box.minX(),box.minZ(),box.getXSpan(),box.getZSpan(),dx,dz)
+                        &&gate.allows(dx,dz));
         if(choice==null)return new Evaluation(Optional.empty(),assessment.accepted()?"BIOME_REJECTED":assessment.outcome().name());
         int dx=choice.dx(),dz=choice.dz(),dy=surface.applyAsInt(cx+dx,cz+dz)-originalHeight;
         if(dx!=0||dy!=0||dz!=0)pieces.getFirst().move(dx,dy,dz);

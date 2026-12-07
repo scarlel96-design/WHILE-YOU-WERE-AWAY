@@ -45,7 +45,7 @@ public final class RailWorldgenBatch {
         Files.delete(expected.resolve(".rail-batch"));
         try {
             survey(server.overworld());
-            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + ((TYPES.length-1)*REGIONS.length+ANNEX_REGIONS.length));
+            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (3*REGIONS.length+3*ANNEX_REGIONS.length));
         } finally {
             // Request normal shutdown and saving. Never halt the JVM.
             server.halt(false);
@@ -68,7 +68,7 @@ public final class RailWorldgenBatch {
             }
             if (placement == null) throw new IllegalStateException("Missing structure set: " + type);
             var visited = new HashSet<Long>();
-            for (int[] region : type.equals("observation_annex") ? ANNEX_REGIONS : REGIONS) {
+            for (int[] region : (type.equals("observation_annex")||type.equals("rail_signal_office")||type.equals("abandoned_excavation")) ? ANNEX_REGIONS : REGIONS) {
                 var candidate = placement.getPotentialStructureChunk(level.getSeed(),
                         region[0] * placement.spacing(), region[1] * placement.spacing());
                 if (!visited.add(candidate.toLong())) throw new IllegalStateException("Duplicate candidate");

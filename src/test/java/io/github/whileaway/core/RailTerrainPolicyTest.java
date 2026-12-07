@@ -74,6 +74,21 @@ class RailTerrainPolicyTest {
     }
 
     @Test
+    void denseSearchFindsOffsetBetweenLegacyGridPointsAndNeverExpandsFootprintChunks(){
+        var choice=RailTerrainPolicy.searchDense(0,0,9,9,(x,z)->70,
+                (x,z)->z==1||z==3||z==5||z==7||z==9?70:69,
+                (dx,dz)->dx==0&&RailTerrainPolicy.withinOriginalChunks(0,0,9,9,dx,dz));
+        assertEquals(new RailTerrainPolicy.Offset(0,1),choice);
+        assertFalse(RailTerrainPolicy.withinOriginalChunks(0,0,9,9,-1,0));
+        assertFalse(RailTerrainPolicy.withinOriginalChunks(-16,-16,9,9,-1,0));
+        assertTrue(RailTerrainPolicy.withinOriginalChunks(-16,-16,9,9,1,1));
+        int[] calls={0};
+        assertNull(RailTerrainPolicy.searchDense(0,0,9,9,(x,z)->70,(x,z)->70,
+                (dx,dz)->{calls[0]++;return false;}));
+        assertEquals(RailTerrainPolicy.MAX_DENSE_OFFSETS,calls[0]);
+    }
+
+    @Test
     void preservesSurfaceThenFloorQueryOrderAndShortCircuit() {
         StringBuilder order = new StringBuilder();
         var result = RailTerrainPolicy.assess(0, 0, 19, 17,

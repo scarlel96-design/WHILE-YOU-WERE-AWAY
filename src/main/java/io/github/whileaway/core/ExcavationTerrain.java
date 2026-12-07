@@ -8,7 +8,9 @@ public final class ExcavationTerrain {
     public record Origin(int x,int y,int z){}
     public record Selection(Origin origin,Outcome outcome,int attempts){}
     @FunctionalInterface public interface BiomeGate { boolean allows(Origin origin); }
-    public static final int MAX_ATTEMPTS=91;
+    public static final int LEGACY_MAX_ATTEMPTS=91;
+    // 8 * 6 horizontal origins, 36 vertical levels, plus the original candidate.
+    public static final int MAX_ATTEMPTS=1729;
     private static final int[] LEVELS={-24,-20,-28,-16,-32,-13,-36,-40,-44,-48};
     private ExcavationTerrain(){}
 
@@ -35,8 +37,40 @@ public final class ExcavationTerrain {
             }
             if(result.ordinal()>reason.ordinal())reason=result;
         }
+        // Preserve all legacy selections. Search remaining single-chunk origins only.
+        // Reject closed mouths before the expensive full-volume check.
+        for(int y=-24;y>=-48;y--){
+            var found=searchLevel(y,width,height,depth,chunkX,chunkZ,sample,biome,candidates,attempts,reason);
+            if(found.origin()!=null)return found;
+            attempts=found.attempts();reason=found.outcome();
+        }
+        for(int y=-23;y<=-13;y++){
+            var found=searchLevel(y,width,height,depth,chunkX,chunkZ,sample,biome,candidates,attempts,reason);
+            if(found.origin()!=null)return found;
+            attempts=found.attempts();reason=found.outcome();
+        }
         return new Selection(null,reason,attempts);
     }
+
+    private static Selection searchLevel(int y,int width,int height,int depth,
+            int chunkX,int chunkZ,Sample sample,BiomeGate biome,java.util.Set<Origin> checked,
+            int attempts,Outcome reason){
+        int x=chunkX*16,z=chunkZ*16;
+        for(int dx=0;dx<=16-width;dx++)for(int dz=0;dz<=16-depth;dz++){
+            var p=new Origin(x+dx,y,z+dz);
+            if(!checked.add(p))continue;
+            attempts++;
+            if(!mouthOpen(p.x(),p.y(),p.z(),width,depth,sample))continue;
+            var outcome=assess(p.x(),p.y(),p.z(),width,height,depth,chunkX,chunkZ,sample);
+            if(outcome==Outcome.ACCEPTED){
+                if(biome.allows(p))return new Selection(p,outcome,attempts);
+                outcome=Outcome.BIOME_REJECTED;
+            }
+            if(outcome.ordinal()>reason.ordinal())reason=outcome;
+        }
+        return new Selection(null,reason,attempts);
+    }
+
     public static Outcome assess(int x,int y,int z,int width,int height,int depth,
             int chunkX,int chunkZ,Sample sample){
         if(height!=6||!((width==9&&depth==11)||(width==11&&depth==9))
@@ -62,8 +96,8 @@ public final class ExcavationTerrain {
             for(int side=-1;side<=1;side++)for(int f=1;f<=2;f++){
                 int px=width==9?x+4+side:x+(end<0?-f:width-1+f);
                 int pz=depth==9?z+4+side:z+(end<0?-f:depth-1+f);
-                if(sample.at(px,y,pz)!=Cell.ROCK||sample.at(px,y+1,pz)!=Cell.AIR
-                        ||sample.at(px,y+2,pz)!=Cell.AIR)open=false;
+                if(open&&(sample.at(px,y,pz)!=Cell.ROCK||sample.at(px,y+1,pz)!=Cell.AIR
+                        ||sample.at(px,y+2,pz)!=Cell.AIR))open=false;
             }
             if(open)return true;
         }

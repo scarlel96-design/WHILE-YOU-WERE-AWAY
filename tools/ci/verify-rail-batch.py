@@ -25,7 +25,7 @@ DIAGNOSTIC = re.compile(
 
 def expected_samples():
     return {(kind, region) for kind in TYPES
-            for region in (ANNEX_REGIONS if kind == 'observation_annex' else REGIONS)}
+            for region in (ANNEX_REGIONS if kind in {'observation_annex','rail_signal_office','abandoned_excavation'} else REGIONS)}
 
 
 def parse(log, seed):
@@ -59,7 +59,7 @@ def parse(log, seed):
                 raise ValueError("malformed excavation approach marker")
             s, rx, rz, status = m.groups()
             key = (int(rx), int(rz))
-            if int(s) != seed or key not in REGIONS or key in approaches:
+            if int(s) != seed or key not in ANNEX_REGIONS or key in approaches:
                 raise ValueError("wrong seed, duplicate or unexpected approach")
             approaches[key] = status
         elif "RAIL_BATCH_DIAGNOSTIC" in line:
@@ -80,7 +80,7 @@ def parse(log, seed):
         raise ValueError("incomplete survey or missing/duplicate completion marker")
     if diagnostics.keys() != expected:
         raise ValueError("incomplete diagnostic set")
-    if approaches.keys() != REGIONS:
+    if approaches.keys() != ANNEX_REGIONS:
         raise ValueError("incomplete excavation approach set")
     for row in rows:
         if row["type"] == "abandoned_excavation":
@@ -114,7 +114,7 @@ def self_test():
             lines.append(f"RAIL_BATCH_EXCAVATION_APPROACH seed=203 region={x},{z} status=NO_START")
     marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
-    assert len(expected_samples()) == 42
+    assert len(expected_samples()) == 54
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
     positive = full.replace("start=0 physical=0", "start=1 physical=1", 1).replace("status=NO_START", "status=OPEN", 1)

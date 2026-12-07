@@ -36,6 +36,26 @@ public final class RailTerrainPolicy {
         return null;
     }
 
+    /** Additional one-block offsets only. Keep the caller's existing safety gate. */
+    public static final int MAX_DENSE_OFFSETS=264;
+    public static Offset searchDense(int x,int z,int width,int depth,IntBinaryOperator surface,
+            IntBinaryOperator floor,OffsetGate gate){
+        if(width<1||depth<1||width>MAX_SPAN||depth>MAX_SPAN)return null;
+        for(int ring=1;ring<=8;ring++)for(int dx=-ring;dx<=ring;dx++)for(int dz=-ring;dz<=ring;dz++){
+            if(Math.max(Math.abs(dx),Math.abs(dz))!=ring||(dx%4==0&&dz%4==0))continue;
+            if(gate.allows(dx,dz)&&assess(x+dx,z+dz,width,depth,surface,floor).accepted())
+                return new Offset(dx,dz);
+        }
+        return null;
+    }
+
+    /** Do not add new footprint chunks during the dense fallback. */
+    public static boolean withinOriginalChunks(int x,int z,int width,int depth,int dx,int dz){
+        return (x+dx>>4)>=(x>>4)&&(z+dz>>4)>=(z>>4)
+                &&(x+dx+width-1>>4)<=(x+width-1>>4)
+                &&(z+dz+depth-1>>4)<=(z+depth-1>>4);
+    }
+
     /** A sample is one paired surface and ocean-floor height query. */
     public record Assessment(Outcome outcome, int samplesChecked) {
         public boolean accepted() {

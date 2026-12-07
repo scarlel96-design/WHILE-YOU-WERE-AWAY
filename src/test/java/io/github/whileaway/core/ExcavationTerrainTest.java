@@ -59,6 +59,30 @@ class ExcavationTerrainTest {
         assertEquals(Outcome.ENTRANCE_REJECTED,closed.outcome());
         assertTrue(closed.attempts()<=MAX_ATTEMPTS);
     }
+    @Test void denseFallbackFindsNarrowDryMouthBetweenLegacyOriginsAndLevels(){
+        Sample narrow=(x,y,z)->x>=4&&x<=6&&z>=13&&z<=14&&y>=-24&&y<=-23
+                ?Cell.AIR:Cell.ROCK;
+        var selected=select(new Origin(0,-24,0),9,6,11,0,0,narrow,p->true);
+        assertEquals(new Origin(1,-25,2),selected.origin());
+        assertTrue(selected.attempts()>LEGACY_MAX_ATTEMPTS);
+        assertTrue(selected.attempts()<=MAX_ATTEMPTS);
+        assertEquals(Outcome.ACCEPTED,assess(1,-25,2,9,6,11,0,0,narrow));
+        var wet=select(new Origin(0,-24,0),9,6,11,0,0,
+                (x,y,z)->x==5&&z==13&&y==-24?Cell.OTHER:narrow.at(x,y,z),p->true);
+        assertNull(wet.origin());
+        var denied=select(new Origin(0,-24,0),9,6,11,0,0,narrow,p->false);
+        assertNull(denied.origin());
+        assertEquals(Outcome.BIOME_REJECTED,denied.outcome());
+    }
+    @Test void denseFallbackCannotExceedSingleChunkSearchAndIsDeterministic(){
+        Sample rock=(x,y,z)->Cell.ROCK;
+        for(int[] span:new int[][]{{9,11},{11,9}}){
+            var first=select(new Origin(-32,-24,-16),span[0],6,span[1],-2,-1,rock,p->true);
+            assertEquals(1728,first.attempts());
+            assertEquals(Outcome.ENTRANCE_REJECTED,first.outcome());
+            assertEquals(first,select(new Origin(-32,-24,-16),span[0],6,span[1],-2,-1,rock,p->true));
+        }
+    }
     @Test void cartSoundStartsOnceAtMovementOnset(){
         int starts=0;
         for(int t=-1;t<=ExcavationCartLogic.LIMIT;t++)if(ExcavationCartLogic.soundStarts(t))starts++;
