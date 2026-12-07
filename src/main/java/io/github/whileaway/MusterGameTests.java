@@ -33,6 +33,12 @@ public final class MusterGameTests {
         l.setBlock(marker,Blocks.YELLOW_TERRACOTTA.defaultBlockState(),Block.UPDATE_ALL);
         h.assertTrue(MusterNotebook.recheck(l,b,s,1)&&MusterNotebook.completed(b.copy()).equals(s),"source-bound result");
         h.assertTrue(!MusterNotebook.recheck(l,b,s,1)&&!MusterNotebook.hasIndependentKitchen(b),"no duplicate or meal bypass");
+        h.assertTrue(MusterNotebook.mayEcho(b,s)&&!MusterNotebook.echoed(b,s),"optional route echo");
+        h.assertTrue(MusterEchoEvents.inRoom(s,s.at(6,1,7))&&!MusterEchoEvents.inRoom(s,s.at(6,1,15)),"rotated room bounds");
+        l.setBlock(marker,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!MusterNotebook.recordEcho(l,b,s)&&l.getBlockState(marker).is(Blocks.BRICKS),"changed route prevents receipt");
+        l.setBlock(marker,Blocks.YELLOW_TERRACOTTA.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(MusterNotebook.recordEcho(l,b,s)&&MusterNotebook.echoed(b.copy(),s)&&!MusterNotebook.recordEcho(l,b,s),"single source-bound echo receipt");
         // Synthetic remote meal receipt for this isolated structure fixture.
         var k=new KitchenObservation.Site(o.offset(128,0,0),0);
         KitchenNotebook.record(b,k,1);KitchenNotebook.record(b,k,2);KitchenNotebook.record(b,k,4);
@@ -41,7 +47,7 @@ public final class MusterGameTests {
         });
         h.assertTrue(MusterNotebook.hasIndependentKitchen(b),"independent records permit comparison");
         MusterNotebook.record(b,new MusterObservation.Site(o.offset(256,0,0),0),1);
-        h.assertTrue(MusterNotebook.completed(b)==null&&!MusterNotebook.hasIndependentKitchen(b)&&KitchenNotebook.compared(b,k),"source replacement retains meal");
+        h.assertTrue(MusterNotebook.completed(b)==null&&!MusterNotebook.echoed(b,s)&&!MusterNotebook.hasIndependentKitchen(b)&&KitchenNotebook.compared(b,k),"source replacement retains meal");
         CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
             var t=tag.getCompound("whileawayMusterPoint");t.putString("Flags","7");tag.put("whileawayMusterPoint",t);
         });

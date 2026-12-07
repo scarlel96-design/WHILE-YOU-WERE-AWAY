@@ -723,4 +723,6 @@ check(mpool['elements'][0]['element']['processors']=='whileaway:rail_sites','mus
 for suffix in ('fact0','fact1','fact2','more','hint','limit','kitchen_compare'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.muster.'+suffix,'')),'muster text')
 for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.muster_point','')),'muster discovery')
+for suffix in ('hint','unavailable','begin','approach','reply','silence','record'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.muster_echo.'+suffix,'')),'muster echo text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

@@ -53,5 +53,6 @@ class EncounterTempoTest {
         assertTrue(Kind.MEMORY_FRAGMENT.duration>MemoryFragmentLogic.TOTAL);
         assertTrue(Kind.WALL_TRACE.duration>ShadowTraceLogic.TOTAL);
         assertTrue(Kind.SUPPER.duration>SupperEchoLogic.TOTAL);
+        assertTrue(Kind.MUSTER.duration>MusterEchoLogic.TOTAL);
     }
 }

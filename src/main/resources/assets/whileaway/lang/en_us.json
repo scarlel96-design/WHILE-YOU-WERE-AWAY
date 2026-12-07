@@ -390,5 +390,12 @@
   "story.whileaway.muster.hint": "Inspect the two yellow threshold markers on the side of the departure-record wall with the survey kit.",
   "story.whileaway.muster.limit": "The current route has both marked thresholds. E2 lists nine admissions and six departures: three entries are not matched by the departure count. No individual identity, date or destination is established.",
   "story.whileaway.muster.kitchen_compare": "K-04 closed service at 18:40; E-02 opened assembly at 18:35. D4 and E2 are different record identifiers. The dates and identities are unknown, so neither the five-minute difference nor the counts prove a shared evacuation or the fate of residents.",
-  "story.whileaway.rail_survey.site.muster_point": "Muster point"
+  "story.whileaway.rail_survey.site.muster_point": "Muster point",
+  "story.whileaway.muster_echo.hint": "At the E-02 assembly threshold near the opening record, crouch and use the survey kit to listen again.",
+  "story.whileaway.muster_echo.unavailable": "The route is not ready for a safe observation.",
+  "story.whileaway.muster_echo.begin": "A quiet knock comes from the assembly threshold.",
+  "story.whileaway.muster_echo.approach": "A dry scuff travels down the empty aisle.",
+  "story.whileaway.muster_echo.reply": "The far threshold answers. The sound comes back against the marked route.",
+  "story.whileaway.muster_echo.silence": "The aisle falls quiet, but no one has crossed it.",
+  "story.whileaway.muster_echo.record": "E-02: a private route anomaly was observed. Its sounds and traces do not identify people, establish a head count or prove the sequence of the evacuation."
 }

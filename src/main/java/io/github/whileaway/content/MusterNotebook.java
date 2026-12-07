@@ -51,6 +51,19 @@ public final class MusterNotebook {
         var m=completed(b);var k=KitchenNotebook.completedSite(b);
         return m!=null&&k!=null&&!m.origin().equals(k.origin());
     }
+    public static boolean mayEcho(ItemStack b,MusterObservation.Site s){
+        return checks(b,s)==3&&!entry(b).contains("RouteEcho");
+    }
+    public static boolean echoed(ItemStack b,MusterObservation.Site s){
+        var t=entry(b);
+        return checks(b,s)==3&&t.contains("RouteEcho",Tag.TAG_BYTE)&&t.getByte("RouteEcho")==1;
+    }
+    public static boolean recordEcho(ServerLevel l,ItemStack b,MusterObservation.Site s){
+        if(!mayEcho(b,s)||!MusterObservation.intact(l,s)||!MusterObservation.markers(l,s))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("RouteEcho",true);tag.put(KEY,t);
+        });return true;
+    }
     public static void summary(ServerPlayer p,ItemStack b){
         var t=entry(b);if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return;
         var s=new MusterObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));int n=flags(b,s);if(n==0)return;
@@ -60,13 +73,19 @@ public final class MusterNotebook {
         int checks=checks(b,s);
         p.displayClientMessage(Component.translatable(n!=7?"story.whileaway.muster.more":checks==3?"story.whileaway.muster.limit":"story.whileaway.muster.hint"),false);
         if(hasIndependentKitchen(b))p.displayClientMessage(Component.translatable("story.whileaway.muster.kitchen_compare"),false);
+        if(echoed(b,s))p.displayClientMessage(Component.translatable("story.whileaway.muster_echo.record"),false);
+        else if(mayEcho(b,s))p.displayClientMessage(Component.translatable("story.whileaway.muster_echo.hint"),false);
     }
     public static boolean read(ServerPlayer p,ItemStack b,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
         var l=p.serverLevel();var s=MusterObservation.locate(l,pos);if(s==null)return false;
         int fact=MusterObservation.fact(s,pos);
         if(fact!=0)record(b,s,fact);
-        else recheck(l,b,s,pos.equals(s.entry())?1:2);
+        else if(pos.equals(s.entry())&&p.isShiftKeyDown()&&mayEcho(b,s)){
+            if(!io.github.whileaway.MusterEchoEvents.offer(p,b,s))
+                p.displayClientMessage(Component.translatable("story.whileaway.muster_echo.unavailable"),false);
+            return true;
+        }else recheck(l,b,s,pos.equals(s.entry())?1:2);
         summary(p,b);return true;
     }
 }
