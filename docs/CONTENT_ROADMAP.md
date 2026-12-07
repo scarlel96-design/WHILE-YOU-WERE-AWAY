@@ -216,3 +216,6 @@ R58 Linux/Windows 199/199, 70,671 assets and 28 silent decodes; survey 324 candi
 
 ## 60. 2026-12-07 V2-04 Backflow waterworks anomaly
 R59 Linux 201/201, 72,780 assets, 28 silent decodes and stage PASS; Windows/survey in progress at inspection. R60 adds a private stationary observation, three staggered reverse-flow particle arcs, live 3/1 water-level gate, loaded clear volume, typed notebook result and cancellation. No fluid or terrain writes. R60 CI and human quality pending; existing natural-generation defects not waived. [R60](work/V2-04-R60.md).
+
+## 61. 2026-12-07 V2-04 woodland following footsteps
+R59 Windows 201/201, survey 360 candidates/45 starts/41 signatures, waterworks 3/3, new postal birch-log obstruction plus old depot/excavation failures. R60 Linux/Windows 201/201, 72,802 assets and 28 silent decodes, stage PASS; survey incomplete at inspection. R61 adds notebook-independent dusk woodland movement/stop trigger, loaded tree-gap gate, private footstep sequence and finite moving silhouette, tests and opt-out. No world writes or new generation rules. CI and actual encounter frequency/client/human quality pending. [R61](work/V2-04-R61.md).
