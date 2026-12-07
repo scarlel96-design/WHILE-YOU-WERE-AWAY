@@ -39,15 +39,46 @@ public final class WeatherNotebook {
         });
         return true;
     }
+    public record Reading(int initial,int last){}
+    public static boolean mayObserve(ItemStack stack,WeatherObservation.Site s){
+        var t=entry(stack);
+        return flags(stack,s)==3&&!t.contains("AnomalyInitial")&&!t.contains("AnomalyFinal");
+    }
+    public static Reading reading(ItemStack stack,WeatherObservation.Site s){
+        var t=entry(stack);
+        if(flags(stack,s)!=3||!t.contains("AnomalyInitial",Tag.TAG_INT)||!t.contains("AnomalyFinal",Tag.TAG_INT))return null;
+        int a=t.getInt("AnomalyInitial"),b=t.getInt("AnomalyFinal");
+        return a>=0&&a<=15&&b>=0&&b<=15?new Reading(a,b):null;
+    }
+    public static boolean recordAnomaly(ItemStack stack,WeatherObservation.Site s,int first,int last){
+        if(!mayObserve(stack,s)||first<0||first>15||last<0||last>15)return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var t=tag.getCompound(KEY);t.putInt("AnomalyInitial",first);t.putInt("AnomalyFinal",last);tag.put(KEY,t);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);if(!valid(t))return;
         p.displayClientMessage(Component.translatable(t.getInt("Flags")==3?
                 "story.whileaway.weather.compare":"story.whileaway.weather.incomplete"),false);
+        if(t.getInt("Flags")==3){
+            var s=new WeatherObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+            var result=reading(stack,s);
+            if(result!=null)p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_record",result.initial(),result.last()),false);
+            else if(mayObserve(stack,s))p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_hint"),false);
+        }
     }
     public static boolean read(ServerPlayer p,ItemStack stack,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
         var s=WeatherObservation.locate(p.serverLevel(),pos);
         if(s==null)return false;
+        if(s.detector().equals(pos)){
+            if(flags(stack,s)!=3)p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_hint"),false);
+            else if(reading(stack,s)!=null)summary(p,stack);
+            else if(!io.github.whileaway.WeatherAnomalyEvents.offer(p,stack,s))
+                p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_unavailable"),false);
+            return true;
+        }
         int fact=WeatherObservation.fact(s,pos);
         if(fact==0)return false;
         int before=flags(stack,s);
@@ -56,6 +87,7 @@ public final class WeatherNotebook {
                 fact==1?"story.whileaway.weather.clear":"story.whileaway.weather.absent"),false);
         if(changed&&before!=3&&flags(stack,s)==3){
             p.displayClientMessage(Component.translatable("story.whileaway.weather.compare"),false);
+            p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_hint"),false);
             StoryEvents.sound(p,WhileAway.DISPATCH_ABSENT.get(),SoundSource.AMBIENT,pos,.32f);
         }
         return true;

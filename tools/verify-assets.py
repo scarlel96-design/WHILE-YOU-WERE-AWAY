@@ -559,4 +559,13 @@ wp=json.loads((R/'data/whileaway/worldgen/template_pool/weather_station.json').r
 check(wp['elements'][0]['element']['processors']=='whileaway:rail_sites','weather protected processor')
 for suffix in ('clear','absent','repeat','compare','incomplete'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.weather.'+suffix,'')), 'weather localization')
+check(wc[10,2,9][0]['Name']=='minecraft:daylight_detector','weather real detector')
+check(wc[10,2,9][0]['Properties']['inverted']=='false','weather ordinary detector')
+check(wc[10,1,9][0]['Name']=='minecraft:spruce_planks','weather detector support')
+for x in (5,6,7):
+    for z in (5,6,7):
+        for y in (1,2,3):
+            check(wc[x,y,z][0]['Name']=='minecraft:air','weather anomaly volume')
+for suffix in ('anomaly_hint','anomaly_unavailable','anomaly_warning','anomaly_rise','anomaly_hush','anomaly_recovery','anomaly_record'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.weather.'+suffix,'')), 'weather anomaly localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

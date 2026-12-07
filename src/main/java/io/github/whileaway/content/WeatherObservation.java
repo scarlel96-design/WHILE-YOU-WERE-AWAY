@@ -16,6 +16,7 @@ public final class WeatherObservation {
         public BlockPos at(int x,int y,int z){return HorizonGeometry.at(origin,turns,x,y,z);}
         public BlockPos first(){return at(1,2,5);}
         public BlockPos second(){return at(11,2,8);}
+        public BlockPos detector(){return at(10,2,9);}
     }
     private WeatherObservation(){}
     private static boolean loaded(ServerLevel l,BlockPos p){
@@ -50,11 +51,28 @@ public final class WeatherObservation {
         }
         return found;
     }
+    /** Real detector output. -1 denotes changed or unavailable equipment, not zero light. */
+    public static int detectorPower(ServerLevel l,Site s){
+        if(s==null||s.turns()<0||s.turns()>3)return -1;
+        var p=s.detector();
+        if(!loaded(l,p)||!l.getBlockState(p.below()).is(Blocks.SPRUCE_PLANKS))return -1;
+        var state=l.getBlockState(p);
+        if(!state.is(Blocks.DAYLIGHT_DETECTOR)||state.getValue(BlockStateProperties.INVERTED))return -1;
+        return state.getValue(BlockStateProperties.POWER);
+    }
+    public static boolean roomClear(ServerLevel l,Site s){
+        // Dedicated empty vertical volume over the middle corridor. Do not read unloaded chunks.
+        for(int x=5;x<=7;x++)for(int z=5;z<=7;z++)for(int y=1;y<=3;y++){
+            var p=s.at(x,y,z);
+            if(!loaded(l,p)||!l.getBlockState(p).isAir()||!l.getFluidState(p).isEmpty())return false;
+        }
+        return true;
+    }
     public static int fact(Site s,BlockPos p){return s.first().equals(p)?1:s.second().equals(p)?2:0;}
-    public static boolean target(Site s,BlockPos p){return fact(s,p)!=0;}
+    public static boolean target(Site s,BlockPos p){return fact(s,p)!=0||s.detector().equals(p);}
     public static Site locate(ServerLevel l,BlockPos p){
         if(!l.dimension().equals(Level.OVERWORLD)||!loaded(l,p))return null;
-        if(!(l.getBlockEntity(p) instanceof SignBlockEntity))return null;
+        if(!(l.getBlockEntity(p) instanceof SignBlockEntity)&&!l.getBlockState(p).is(Blocks.DAYLIGHT_DETECTOR))return null;
         var type=l.registryAccess().registryOrThrow(Registries.STRUCTURE).get(WhileAway.id("weather_station"));
         if(type==null)return null;
         Site found=null;

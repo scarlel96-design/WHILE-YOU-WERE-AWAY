@@ -254,5 +254,12 @@
   "story.whileaway.weather.absent": "별도 일지: 18시 10분, 관측 없음.",
   "story.whileaway.weather.repeat": "이미 기록한 관측 자료다.",
   "story.whileaway.weather.compare": "같은 시각의 두 기록 중 하나는 날씨를 기록했고 다른 하나는 관측값이 없다. 이유는 확인되지 않았다.",
-  "story.whileaway.weather.incomplete": "기상 관측소 기록 하나가 남아 있다. 다른 일지를 찾아보자."
+  "story.whileaway.weather.incomplete": "기상 관측소 기록 하나가 남아 있다. 다른 일지를 찾아보자.",
+  "story.whileaway.weather.anomaly_hint": "두 일지를 기록한 뒤 수첩으로 관측 장비(일광 감지기)를 조사해 보자.",
+  "story.whileaway.weather.anomaly_unavailable": "지금은 관측을 시작할 수 없다. 장비, 주변 공간과 안전 상태를 확인하자.",
+  "story.whileaway.weather.anomaly_warning": "관측 장비의 출력: %s. 기계 안에서 낮은 울림이 들린다.",
+  "story.whileaway.weather.anomaly_rise": "바닥 가까이 있던 입자가 천장 방향으로 올라간다.",
+  "story.whileaway.weather.anomaly_hush": "입자의 움직임이 멈춘다. 관측 장비는 그대로다.",
+  "story.whileaway.weather.anomaly_recovery": "관측실이 다시 조용해졌다.",
+  "story.whileaway.weather.anomaly_record": "수첩: 관측 장비 출력 시작 %s, 종료 %s (0~15). 이상 현상의 원인은 확인되지 않았다."
 }

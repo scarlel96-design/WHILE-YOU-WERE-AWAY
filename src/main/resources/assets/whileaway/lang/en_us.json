@@ -254,5 +254,12 @@
   "story.whileaway.weather.absent": "Separate log: 18:10, no reading.",
   "story.whileaway.weather.repeat": "This observation is already recorded.",
   "story.whileaway.weather.compare": "At the same time, one log records clear weather and the other has no reading. The reason is unknown.",
-  "story.whileaway.weather.incomplete": "One weather station entry is recorded. Find the other log."
+  "story.whileaway.weather.incomplete": "One weather station entry is recorded. Find the other log.",
+  "story.whileaway.weather.anomaly_hint": "Record both logs, then inspect the daylight detector with the notebook.",
+  "story.whileaway.weather.anomaly_unavailable": "Observation cannot begin now. Check the instrument, room and safety conditions.",
+  "story.whileaway.weather.anomaly_warning": "Instrument output: %s. A low resonance comes from the equipment.",
+  "story.whileaway.weather.anomaly_rise": "Particles near the floor rise toward the ceiling.",
+  "story.whileaway.weather.anomaly_hush": "The particles stop moving. The instrument remains unchanged.",
+  "story.whileaway.weather.anomaly_recovery": "The observation room is quiet again.",
+  "story.whileaway.weather.anomaly_record": "Notebook: instrument output initially %s, finally %s (0–15). The cause of the anomaly is unknown."
 }

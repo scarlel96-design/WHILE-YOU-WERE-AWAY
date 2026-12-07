@@ -36,4 +36,32 @@ public final class WeatherGameTests {
         h.assertTrue(RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,"rail evidence retained");
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void weatherDetectorAndAnomalyRecordAreIndependent(GameTestHelper h){
+        var l=h.getLevel();var o=h.absolutePos(new BlockPos(15,1,2));
+        var template=l.getStructureManager().get(WhileAway.id("weather_station")).orElseThrow();
+        h.assertTrue(template.placeInWorld(l,o,o,new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),l.getRandom(),Block.UPDATE_ALL),"station");
+        var s=new WeatherObservation.Site(o,1);var p=s.detector();
+        var power=net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER;
+        var inverted=net.minecraft.world.level.block.state.properties.BlockStateProperties.INVERTED;
+        l.setBlock(p,Blocks.DAYLIGHT_DETECTOR.defaultBlockState().setValue(power,7),3);
+        h.assertTrue(WeatherObservation.detectorPower(l,s)==7&&WeatherObservation.roomClear(l,s),"real device and clear volume");
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        h.assertTrue(!WeatherNotebook.recordAnomaly(book,s,7,0),"logs required");
+        WeatherNotebook.record(book,s,1);WeatherNotebook.record(book,s,2);
+        h.assertTrue(WeatherNotebook.mayObserve(book,s),"legacy paired logs eligible");
+        h.assertTrue(!WeatherNotebook.recordAnomaly(book,s,-1,0)&&!WeatherNotebook.recordAnomaly(book,s,7,16),"invalid samples");
+        h.assertTrue(WeatherNotebook.recordAnomaly(book,s,7,0),"record real readings");
+        h.assertTrue(!WeatherNotebook.recordAnomaly(book,s,4,4),"no repeat");
+        h.assertTrue(new WeatherNotebook.Reading(7,0).equals(WeatherNotebook.reading(book.copy(),s)),"copy");
+        l.setBlock(p,Blocks.DAYLIGHT_DETECTOR.defaultBlockState().setValue(inverted,true),3);
+        h.assertTrue(WeatherObservation.detectorPower(l,s)==-1,"inverted equipment refused");
+        h.assertTrue(l.getBlockState(p).getValue(inverted),"equipment preserved");
+        var obstruction=s.at(5,2,5);l.setBlock(obstruction,Blocks.BRICKS.defaultBlockState(),3);
+        h.assertTrue(!WeatherObservation.roomClear(l,s)&&l.getBlockState(obstruction).is(Blocks.BRICKS),"volume obstruction retained");
+        var other=new WeatherObservation.Site(o.offset(100,0,0),0);
+        WeatherNotebook.record(book,other,1);
+        h.assertTrue(WeatherNotebook.reading(book,s)==null&&!WeatherNotebook.mayObserve(book,other),"other site clears reading");
+        h.succeed();
+    }
 }
