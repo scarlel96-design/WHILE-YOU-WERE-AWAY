@@ -244,5 +244,10 @@
   "story.whileaway.afterimage.evaded": "형상이 움직임을 멈추고 사라졌다.",
   "subtitles.whileaway.afterimage_warning": "낮게 뒤틀린 금속 공명",
   "subtitles.whileaway.afterimage_windup": "빠르게 꺾이는 관절 소리",
-  "subtitles.whileaway.afterimage_withdraw": "잦아드는 텅 빈 금속 울림"
+  "subtitles.whileaway.afterimage_withdraw": "잦아드는 텅 빈 금속 울림",
+  "story.whileaway.empty_train.hint": "해 질 무렵, 이전 붕괴 관측 장소로 돌아가 수첩을 사용해 보자.",
+  "story.whileaway.empty_train.warning": "선로가 없는 하늘에서 차륜 마찰음이 들린다.",
+  "story.whileaway.empty_train.appear": "창문이 비어 있는 세 칸의 열차가 지나간다.",
+  "story.whileaway.empty_train.silence": "마지막 차량이 사라졌다. 아무도 내리지 않았다.",
+  "story.whileaway.empty_train.record": "수첩: 붕괴 지점에서 열차의 잔상이 통과했다. 실제 열차나 승객의 존재는 확인되지 않았다."
 }

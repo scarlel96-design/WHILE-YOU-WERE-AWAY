@@ -4,7 +4,7 @@ package io.github.whileaway.core;
 public final class EncounterTempo {
     public static final int REST=200;
     public enum Kind {
-        HALL(1400), ANNEX(160), HORIZON(300), TRACE(60), LISTENER(240), DEEP_ECHO(180), EXCAVATION(80), UMBRA(260), DISPATCH(DispatchEchoLogic.TOTAL+1), COLLAPSE(CollapseLogic.TOTAL+1), COLLAPSE_RETURN(CollapseReturnLogic.TOTAL+1), AFTERIMAGE(AfterimageLogic.LIFE);
+        HALL(1400), ANNEX(160), HORIZON(300), TRACE(60), LISTENER(240), DEEP_ECHO(180), EXCAVATION(80), UMBRA(260), DISPATCH(DispatchEchoLogic.TOTAL+1), COLLAPSE(CollapseLogic.TOTAL+1), COLLAPSE_RETURN(CollapseReturnLogic.TOTAL+1), AFTERIMAGE(AfterimageLogic.LIFE), EMPTY_TRAIN(EmptyTrainLogic.TOTAL+1);
         public final int duration;
         Kind(int duration){this.duration=duration;}
     }

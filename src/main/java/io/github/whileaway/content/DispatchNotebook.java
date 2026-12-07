@@ -102,6 +102,24 @@ public final class DispatchNotebook {
         });
         return true;
     }
+    public static boolean emptyTrainRecorded(ItemStack stack){
+        var trace=collapseTrace(stack);
+        var t=entry(stack);
+        return trace!=null&&trace.examined()&&t.contains("EmptyTrainObserved",Tag.TAG_BYTE)&&t.getBoolean("EmptyTrainObserved");
+    }
+    public static boolean recordEmptyTrain(ItemStack stack,DispatchObservation.Site site,CollapseTrace expected){
+        var t=entry(stack);
+        if(site==null||!site.equals(completedSite(stack))||expected==null||!expected.examined()
+                ||!expected.equals(collapseTrace(stack))||t.contains("EmptyTrainObserved"))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var e=tag.getCompound(KEY);e.putBoolean("EmptyTrainObserved",true);tag.put(KEY,e);
+        });
+        return true;
+    }
+    public static boolean mayRecordEmptyTrain(ItemStack stack){
+        var trace=collapseTrace(stack);
+        return trace!=null&&trace.examined()&&!entry(stack).contains("EmptyTrainObserved");
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);
         if(valid(t))p.displayClientMessage(Component.translatable("story.whileaway.dispatch.summary",
@@ -116,6 +134,12 @@ public final class DispatchNotebook {
                     String key=trace.examined()?"story.whileaway.collapse.return_examined":
                             trace.departed()?"story.whileaway.collapse.return_hint":"story.whileaway.collapse.return_depart_hint";
                     p.displayClientMessage(Component.translatable(key),false);
+                    if(trace.examined()){
+                        if(emptyTrainRecorded(stack))
+                            p.displayClientMessage(Component.translatable("story.whileaway.empty_train.record"),false);
+                        else if(mayRecordEmptyTrain(stack))
+                            p.displayClientMessage(Component.translatable("story.whileaway.empty_train.hint"),false);
+                    }
                 }
             }else p.displayClientMessage(Component.translatable("story.whileaway.collapse.hint"),false);
         }

@@ -541,4 +541,6 @@ check(raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(128,12
 check(json.loads((R/'data/whileaway/loot_table/entities/afterimage.json').read_text())['pools']==[],'afterimage no loot')
 for k in ["entity.whileaway.afterimage","story.whileaway.afterimage.warning","story.whileaway.afterimage.windup","story.whileaway.afterimage.evaded"]:
     for data in (ko,en):check(bool(data.get(k,'')), 'afterimage language '+k)
+for suffix in ('hint','warning','appear','silence','record'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.empty_train.'+suffix,'').strip()),'empty train text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
