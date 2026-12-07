@@ -284,7 +284,7 @@
       "first_exposure": "K-04 communal kitchen: 07:00 breakfast places, D4 supper preparation and distribution closure",
       "likely_initial_interpretation": "An ordinary twelve-place meal service was interrupted or closed after seven portions were issued",
       "actual_meaning": "The D4 preparation and issue counts differ by five portions. The present twelve seats are observable. The closure cause, date, disposition of remaining portions and resident identities remain unknown.",
-      "reinforcement": "Physical seating, table and serving-counter comparison; later independent evacuation/service records planned R71 optional service echo: twelve nonphysical ceramic place-setting proxies, interrupted sound sequence and disappearance; not an authenticated historical reconstruction.",
+      "reinforcement": "Physical seating, table and serving-counter comparison; later independent evacuation/service records planned R71 optional service echo: twelve nonphysical ceramic place-setting proxies, interrupted sound sequence and disappearance; not an authenticated historical reconstruction. R72 independent E-02 assembly record comparison; no shared date, identity or batch inferred.",
       "related_npcs": [],
       "related_places": [
         "communal_kitchen"
@@ -323,7 +323,57 @@
       ],
       "evidence": [
         "docs/work/V2-04-R70.md",
-        "docs/work/V2-04-R71.md"
+        "docs/work/V2-04-R71.md",
+        "docs/work/V2-04-R72.md"
+      ]
+    },
+    {
+      "id": "B_E02_UNMATCHED_DEPARTURES",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "E-02 muster point: OPEN 18:35 ROUTE B; E2 ENTRY 9 and EXIT 6",
+      "likely_initial_interpretation": "An assembly procedure was opened and departure records do not account for every admission",
+      "actual_meaning": "Three admissions are not matched by the recorded departure count. Present marked route is verifiable; historical date, persons, destination and reason remain open.",
+      "reinforcement": "Inspect both physical route markers, optional K-04 comparison of independent records with a five-minute clock difference but unknown dates.",
+      "related_npcs": [],
+      "related_places": [
+        "muster_point",
+        "communal_kitchen"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "muster_route_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Planned World Mystery investigation",
+      "payoff_method": "Compare independently authenticated destination or transfer evidence; never infer residents or casualties from counts alone.",
+      "post_payoff_change": "planned",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R72.md"
       ]
     }
   ]

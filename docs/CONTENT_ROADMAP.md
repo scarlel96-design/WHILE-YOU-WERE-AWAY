@@ -249,3 +249,6 @@ R69 initial compile FAIL corrected by F01; Linux 212/212, 76,099 assets/31 silen
 
 ## 71. 2026-12-07 V2-04 Interrupted supper
 R69-F01 Windows 212/212, survey 360/45/42. R70 Linux/Windows build PASS but one stale discovery count regression FAIL; corrected on PR75 F01 and carried into R71, no skip. R70 80,390 assets/31 silent decodes and stage PASS, survey in progress. R71 adds private twelve-place tabletop presentation, spatial cue interruption, bounded cleanup and typed same-site receipt after K-04 comparison. No physical changes or historical cause. Existing foreshadow reinforced, PARTIAL. CI, actual client/human quality pending. [R71](work/V2-04-R71.md).
+
+## 72. 2026-12-07 V2-04 E-02 muster point
+R70-F01/R71 Linux/Windows 213/213 each; R71 80,411 assets/31 decodes, stage PASS. R70/R71 surveys fail stale completion count (raw R71 396/53/50, kitchen8/8), corrected on original branches and carried into R72 without relaxing parser. Prior depot/excavation defects remain. R72 new rectangular 13x8x15 muster facility, three E2 records, two physical threshold rechecks and optional distinct K-04 comparison. Three unmatched admissions, not missing persons; no shared date. Survey 432 candidates. B_E02_UNMATCHED_DEPARTURES PARTIAL. CI and actual client/human quality pending. [R72](work/V2-04-R72.md).

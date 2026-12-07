@@ -387,7 +387,7 @@
   "story.whileaway.muster.fact1": "E2 접수 기록: 접수 9건.",
   "story.whileaway.muster.fact2": "E2 출발 기록: 출발 6건.",
   "story.whileaway.muster.more": "남은 집결 기록을 확인하자.",
-  "story.whileaway.muster.hint": "조사 수첩으로 중앙 통로 양쪽 끝의 왼쪽 노란색 경계 표지를 확인하자.",
+  "story.whileaway.muster.hint": "출발 기록판이 있는 벽 쪽에서 중앙 통로 양쪽 끝의 노란색 경계 표지를 조사 수첩으로 확인하자.",
   "story.whileaway.muster.limit": "현재 통로에는 두 경계 표지가 남아 있다. E2의 접수 9건 중 출발 기록으로 설명되지 않는 것은 3건이다. 개인의 정체, 날짜, 목적지는 확인되지 않았다.",
   "story.whileaway.muster.kitchen_compare": "K-04는 18:40 배급 종료, E-02는 18:35 집결 개시를 기록한다. D4와 E2는 별개 기록 식별자다. 날짜와 정체를 알 수 없어 시각 차이 5분이나 수량만으로 같은 대피 사건 또는 주민 행방을 확정할 수 없다.",
   "story.whileaway.rail_survey.site.muster_point": "대피 집결소"

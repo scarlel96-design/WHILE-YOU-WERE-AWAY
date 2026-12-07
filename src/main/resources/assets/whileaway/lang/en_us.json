@@ -387,7 +387,7 @@
   "story.whileaway.muster.fact1": "E2 entry record: 9 admissions.",
   "story.whileaway.muster.fact2": "E2 exit record: 6 departures.",
   "story.whileaway.muster.more": "Read the remaining assembly records.",
-  "story.whileaway.muster.hint": "Inspect the yellow threshold markers on the left at both ends of the central route with the survey kit.",
+  "story.whileaway.muster.hint": "Inspect the two yellow threshold markers on the side of the departure-record wall with the survey kit.",
   "story.whileaway.muster.limit": "The current route has both marked thresholds. E2 lists nine admissions and six departures: three entries are not matched by the departure count. No individual identity, date or destination is established.",
   "story.whileaway.muster.kitchen_compare": "K-04 closed service at 18:40; E-02 opened assembly at 18:35. D4 and E2 are different record identifiers. The dates and identities are unknown, so neither the five-minute difference nor the counts prove a shared evacuation or the fate of residents.",
   "story.whileaway.rail_survey.site.muster_point": "Muster point"
