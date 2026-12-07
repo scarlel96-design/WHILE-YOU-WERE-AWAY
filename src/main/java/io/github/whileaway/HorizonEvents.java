@@ -28,7 +28,7 @@ public final class HorizonEvents {
     private static final Map<ServerPlayer,Long> LAST=new WeakHashMap<>();
     private static final Map<ServerPlayer,Long> LAST_TRACE=new WeakHashMap<>();
     private static final String[] FACILITIES={"rail_signal_office","rail_maintenance_passage",
-            "repeated_waiting_hall","observation_annex","return_shelter","abandoned_station","abandoned_excavation","dispatch_archive","weather_station","post_sorting_office","lost_property_depot","waterworks"};
+            "repeated_waiting_hall","observation_annex","return_shelter","abandoned_station","abandoned_excavation","dispatch_archive","weather_station","post_sorting_office","lost_property_depot","waterworks","communal_kitchen"};
 
     public static boolean activeFor(ServerPlayer p){return ACTIVE.containsKey(p);}
     private static boolean eligible(ServerPlayer p){

@@ -682,4 +682,26 @@ for suffix in ('source','eye','target','hint','plates','changed','record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.viewpoint.'+suffix,'')),'viewpoint text')
 for suffix in ('annex_hint','weather_hint','changed','repeat','annex_check','weather_check','limit','question'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.shadow_comparison.'+suffix,'')),'shadow comparison text')
+kitchen=readnbt(R/'data/whileaway/structure/communal_kitchen.nbt')
+kc=station_cells(kitchen)
+check(kitchen['size']==[15,9,15] and len(kc)==2025 and not kitchen['entities'],'kitchen extent')
+for x in (6,7,8):
+    for z in range(15):
+        check(kc[x,0,z][0]['Name']=='minecraft:polished_andesite','kitchen aisle floor')
+        for y in (1,2,3):check(kc[x,y,z][0]['Name']=='minecraft:air','kitchen aisle clear')
+for p,lines in (((3,2,1),['K-04','공동 식당','COMMUNAL','KITCHEN']),((1,2,4),['K-04','07:00','12 PLACES','아침 식사']),((13,2,5),['K-04','D4 PREP 12','SUPPER','저녁 준비']),((1,2,12),['K-04','D4 ISSUE 7','CLOSE 18:40','배급 종료'])):
+    check(kc[p][0]['Name']=='minecraft:oak_wall_sign','kitchen sign')
+    check([json.loads(t)['text'] for t in kc[p][1]['front_text']['messages']]==lines,'kitchen exact record')
+for x in (2,4,10,12):
+    for z in (8,9,10):check(kc[x,1,z][0]['Name']=='minecraft:spruce_stairs','kitchen seating')
+for x in (3,11):
+    for z in (8,9,10):
+        check(kc[x,1,z][0]['Name']=='minecraft:stripped_spruce_log' and kc[x,2,z][0]['Name']=='minecraft:dark_oak_slab','kitchen table')
+check(kc[11,1,4][0]['Name']=='minecraft:smooth_stone','kitchen counter')
+check(all(kc[12,1,z][0]['Name']=='minecraft:furnace' for z in (2,3)),'kitchen ovens')
+kpool=json.loads((R/'data/whileaway/worldgen/template_pool/communal_kitchen.json').read_text())
+check(kpool['elements'][0]['element']['processors']=='whileaway:rail_sites','kitchen protection')
+for suffix in ('breakfast','prepared','issued','more','hint','limit','changed'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.kitchen.'+suffix,'')),'kitchen text')
+for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.communal_kitchen','')),'kitchen discovery')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

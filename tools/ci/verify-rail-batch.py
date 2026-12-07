@@ -6,7 +6,7 @@ from pathlib import Path
 
 REGIONS = {(0, 0), (1, 0), (0, 1), (-1, -1), (2, -1), (-1, 2)}
 ANNEX_REGIONS = REGIONS | {(2, 0), (0, 2), (1, 1), (-1, 0), (0, -1), (2, 2)}
-TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive", "weather_station", "post_sorting_office", "lost_property_depot", "waterworks"}
+TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive", "weather_station", "post_sorting_office", "lost_property_depot", "waterworks", "communal_kitchen"}
 SEEDS = {203, 1482, 81057}
 SAMPLE = re.compile(
     r"RAIL_BATCH_SAMPLE seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
@@ -76,7 +76,7 @@ DIAGNOSTIC = re.compile(
 
 def expected_samples():
     return {(kind, region) for kind in TYPES
-            for region in (ANNEX_REGIONS if kind in {'observation_annex','rail_signal_office','abandoned_excavation','dispatch_archive','weather_station','post_sorting_office','lost_property_depot','waterworks'} else REGIONS)}
+            for region in (ANNEX_REGIONS if kind in {'observation_annex','rail_signal_office','abandoned_excavation','dispatch_archive','weather_station','post_sorting_office','lost_property_depot','waterworks','communal_kitchen'} else REGIONS)}
 
 
 def parse(log, seed):
@@ -186,7 +186,7 @@ def self_test():
             lines.append(f"RAIL_BATCH_EXCAVATION_APPROACH seed=203 region={x},{z} status=NO_START")
     marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
-    assert len(expected_samples()) == 120
+    assert len(expected_samples()) == 132
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
     region=sorted(ANNEX_REGIONS)[0]
