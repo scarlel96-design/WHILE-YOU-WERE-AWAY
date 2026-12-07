@@ -425,5 +425,10 @@
   "story.whileaway.fishing_echo.line": "A dark line spreads across the water, well beyond the float.",
   "story.whileaway.fishing_echo.wrong": "The trace moves in a straight line against the quiet surface.",
   "story.whileaway.fishing_echo.fade": "The line contracts and fades without touching the float.",
-  "story.whileaway.fishing_echo.end": "Only the ordinary water remains."
+  "story.whileaway.fishing_echo.end": "Only the ordinary water remains.",
+  "entity.whileaway.siltjaw": "Siltjaw",
+  "story.whileaway.siltjaw.warning": "Something moves beneath the surface. Break sight or surface to escape.",
+  "story.whileaway.siltjaw.windup": "Its jaws are opening. Move away now, or rise above the water.",
+  "story.whileaway.siltjaw.evaded": "The shape retreats into the silt.",
+  "story.whileaway.siltjaw.withdraw": "The jaws snap shut. The shape withdraws."
 }

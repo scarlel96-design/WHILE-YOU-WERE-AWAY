@@ -425,5 +425,10 @@
   "story.whileaway.fishing_echo.line": "낚시찌에서 멀리 떨어진 수면에 검은 선이 번진다.",
   "story.whileaway.fishing_echo.wrong": "고요한 수면 위로 흔적이 부자연스러운 직선을 그린다.",
   "story.whileaway.fishing_echo.fade": "검은 선이 낚시찌에 닿지 않은 채 줄어들고 사라진다.",
-  "story.whileaway.fishing_echo.end": "평범한 수면만 남았다."
+  "story.whileaway.fishing_echo.end": "평범한 수면만 남았다.",
+  "entity.whileaway.siltjaw": "침니아",
+  "story.whileaway.siltjaw.warning": "수면 아래에서 무언가 움직인다. 시야를 차단하거나 수면 위로 올라가면 피할 수 있다.",
+  "story.whileaway.siltjaw.windup": "턱이 벌어진다. 지금 물러나거나 수면 위로 올라가라.",
+  "story.whileaway.siltjaw.evaded": "형체가 침전물 속으로 물러난다.",
+  "story.whileaway.siltjaw.withdraw": "턱이 닫힌다. 형체가 물러난다."
 }

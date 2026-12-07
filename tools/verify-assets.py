@@ -753,4 +753,28 @@ check(tcells[4,1,3][0]['Name']=='minecraft:cartography_table','transfer map desk
 check(tcells[4,1,4][0]['Name']=='minecraft:lectern','transfer lectern')
 for suffix in ('begin','line','wrong','fade','end'):
     for data in (ko,en):check(bool(data.get('story.whileaway.fishing_echo.'+suffix,'')),'fishing echo text')
+siltjaw=json.loads((R/'assets/whileaway/geo/siltjaw.geo.json').read_text())['minecraft:geometry'][0]
+names={b['name'] for b in siltjaw['bones']}
+check(len(names)==len(siltjaw['bones'])==12,'siltjaw unique bones')
+uv_cells=set()
+cubes=0
+for bone in siltjaw['bones']:
+    check(not bone.get('parent') or bone['parent'] in names,'siltjaw parent')
+    for cube in bone.get('cubes',[]):
+        cubes+=1
+        x,y,z=cube['size']
+        u,v=cube['uv']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'siltjaw UV bounds')
+        cells={(i,j) for i in range(u,u+2*(x+z)) for j in range(v,v+y+z)}
+        check(not cells & uv_cells,'siltjaw unique UV rectangle')
+        uv_cells|=cells
+check(cubes==22 and len(uv_cells)==4056,'siltjaw art contract')
+a=json.loads((R/'assets/whileaway/animations/siltjaw.animation.json').read_text())['animations']
+check(set(a)=={'animation.siltjaw.'+n for n in ('warning','glide','windup','withdraw')},'siltjaw animation set')
+for v in a.values():check(set(v['bones'])<=names,'siltjaw animation bones')
+raw=(R/'assets/whileaway/textures/entity/siltjaw.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(128,128),'siltjaw PNG')
+check(json.loads((R/'data/whileaway/loot_table/entities/siltjaw.json').read_text())['pools']==[],'siltjaw no loot')
+for k in ('entity.whileaway.siltjaw','story.whileaway.siltjaw.warning','story.whileaway.siltjaw.windup','story.whileaway.siltjaw.evaded','story.whileaway.siltjaw.withdraw'):
+    for data in (ko,en):check(bool(data.get(k,'')),'siltjaw localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
