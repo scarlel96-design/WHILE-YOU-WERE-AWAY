@@ -382,5 +382,13 @@
   "story.whileaway.supper.close": "All the place settings disappear. The tables remain unchanged.",
   "story.whileaway.supper.record": "K-04 echo: the image of a prepared meal stopped after a signal. This presentation does not establish the actual sequence, cause of closure or fate of residents.",
   "story.whileaway.supper.hint": "After the comparison, sneak and use the survey kit on the original serving counter.",
-  "story.whileaway.supper.unavailable": "The service echo is unavailable. Keep the original tables and the room clear."
+  "story.whileaway.supper.unavailable": "The service echo is unavailable. Keep the original tables and the room clear.",
+  "story.whileaway.muster.fact0": "E-02: assembly opened at 18:35, route B.",
+  "story.whileaway.muster.fact1": "E2 entry record: 9 admissions.",
+  "story.whileaway.muster.fact2": "E2 exit record: 6 departures.",
+  "story.whileaway.muster.more": "Read the remaining assembly records.",
+  "story.whileaway.muster.hint": "Inspect the yellow threshold markers on the left at both ends of the central route with the survey kit.",
+  "story.whileaway.muster.limit": "The current route has both marked thresholds. E2 lists nine admissions and six departures: three entries are not matched by the departure count. No individual identity, date or destination is established.",
+  "story.whileaway.muster.kitchen_compare": "K-04 closed service at 18:40; E-02 opened assembly at 18:35. D4 and E2 are different record identifiers. The dates and identities are unknown, so neither the five-minute difference nor the counts prove a shared evacuation or the fate of residents.",
+  "story.whileaway.rail_survey.site.muster_point": "Muster point"
 }

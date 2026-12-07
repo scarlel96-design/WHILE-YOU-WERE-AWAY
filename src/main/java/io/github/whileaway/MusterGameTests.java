@@ -1,0 +1,51 @@
+package io.github.whileaway;
+
+import io.github.whileaway.content.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.neoforged.neoforge.gametest.*;
+
+@GameTestHolder(WhileAway.ID)
+@PrefixGameTestTemplate(false)
+public final class MusterGameTests {
+    @GameTest(template="empty")
+    public static void rotatedMusterRouteChecksAndIndependentMealEvidence(GameTestHelper h){
+        var l=h.getLevel();var o=h.absolutePos(new BlockPos(18,1,2));
+        var template=l.getStructureManager().get(WhileAway.id("muster_point")).orElseThrow();
+        h.assertTrue(template.placeInWorld(l,o,o,new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),l.getRandom(),Block.UPDATE_ALL),"muster placed");
+        var box=new BoundingBox(o.getX()-14,o.getY(),o.getZ(),o.getX(),o.getY()+7,o.getZ()+12);
+        var s=MusterObservation.inspect(l,box);h.assertTrue(s!=null&&s.turns()==1,"rotated non-square route");
+        var b=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        h.assertTrue(!MusterNotebook.record(new ItemStack(Items.BOOK),s,1)&&!MusterNotebook.record(b,s,7),"bad input");
+        MusterNotebook.record(b,s,4);MusterNotebook.record(b,s,1);
+        h.assertTrue(!MusterNotebook.recheck(l,b,s,1),"all records required");
+        MusterNotebook.record(b,s,2);
+        h.assertTrue(MusterNotebook.recheck(l,b,s,2)&&MusterNotebook.checks(b,s)==2,"either order");
+        var marker=s.entry();l.setBlock(marker,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!MusterNotebook.recheck(l,b,s,1)&&l.getBlockState(marker).is(Blocks.BRICKS),"player marker change retained");
+        l.setBlock(marker,Blocks.YELLOW_TERRACOTTA.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(MusterNotebook.recheck(l,b,s,1)&&MusterNotebook.completed(b.copy()).equals(s),"source-bound result");
+        h.assertTrue(!MusterNotebook.recheck(l,b,s,1)&&!MusterNotebook.hasIndependentKitchen(b),"no duplicate or meal bypass");
+        // Synthetic remote meal receipt for this isolated structure fixture.
+        var k=new KitchenObservation.Site(o.offset(128,0,0),0);
+        KitchenNotebook.record(b,k,1);KitchenNotebook.record(b,k,2);KitchenNotebook.record(b,k,4);
+        CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
+            var t=tag.getCompound("whileawayCommunalKitchen");t.putBoolean("Compared",true);tag.put("whileawayCommunalKitchen",t);
+        });
+        h.assertTrue(MusterNotebook.hasIndependentKitchen(b),"independent records permit comparison");
+        MusterNotebook.record(b,new MusterObservation.Site(o.offset(256,0,0),0),1);
+        h.assertTrue(MusterNotebook.completed(b)==null&&!MusterNotebook.hasIndependentKitchen(b)&&KitchenNotebook.compared(b,k),"source replacement retains meal");
+        CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
+            var t=tag.getCompound("whileawayMusterPoint");t.putString("Flags","7");tag.put("whileawayMusterPoint",t);
+        });
+        h.assertTrue(MusterNotebook.completed(b)==null,"bad source");
+        h.succeed();
+    }
+}

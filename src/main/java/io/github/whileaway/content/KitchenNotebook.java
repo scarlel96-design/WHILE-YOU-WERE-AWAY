@@ -43,6 +43,11 @@ public final class KitchenNotebook {
             var t=tag.getCompound(KEY);t.putBoolean("Compared",true);tag.put(KEY,t);
         });return true;
     }
+    public static KitchenObservation.Site completedSite(ItemStack b){
+        var t=entry(b);if(!valid(t))return null;
+        var s=new KitchenObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+        return compared(b,s)?s:null;
+    }
     public static boolean mayEcho(ItemStack b,KitchenObservation.Site s){
         return compared(b,s)&&!entry(b).contains("SupperEcho");
     }

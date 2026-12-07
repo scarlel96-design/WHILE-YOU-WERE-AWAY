@@ -706,4 +706,21 @@ for suffix in ('breakfast','prepared','issued','more','hint','limit','changed'):
 for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.communal_kitchen','')),'kitchen discovery')
 for suffix in ('begin','setting','signal','close','record','hint','unavailable'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.supper.'+suffix,'')),'supper echo text')
+muster=readnbt(R/'data/whileaway/structure/muster_point.nbt')
+mcells=station_cells(muster)
+check(muster['size']==[13,8,15] and len(mcells)==1560 and not muster['entities'],'muster extent')
+for x in (5,6,7):
+    for z in range(15):
+        check(mcells[x,0,z][0]['Name']=='minecraft:polished_andesite','muster aisle floor')
+        for y in (1,2,3):check(mcells[x,y,z][0]['Name']=='minecraft:air','muster aisle clear')
+for p,lines in (((3,2,1),['E-02','대피 집결소','MUSTER','POINT']),((1,2,3),['E-02','OPEN 18:35','ROUTE B','집결 개시']),((11,2,5),['E-02','BATCH E2','ENTRY 9','접수 9']),((1,2,11),['E-02','BATCH E2','EXIT 6','출발 6'])):
+    check(mcells[p][0]['Name']=='minecraft:oak_wall_sign','muster sign')
+    check([json.loads(t)['text'] for t in mcells[p][1]['front_text']['messages']]==lines,'muster exact record')
+for x in (4,8):
+    for z in (2,12):check(mcells[x,1,z][0]['Name']=='minecraft:yellow_terracotta','muster threshold')
+mpool=json.loads((R/'data/whileaway/worldgen/template_pool/muster_point.json').read_text())
+check(mpool['elements'][0]['element']['processors']=='whileaway:rail_sites','muster protection')
+for suffix in ('fact0','fact1','fact2','more','hint','limit','kitchen_compare'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.muster.'+suffix,'')),'muster text')
+for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.muster_point','')),'muster discovery')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
