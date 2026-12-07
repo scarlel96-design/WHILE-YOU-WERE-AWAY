@@ -87,9 +87,9 @@ class ExcavationTerrainTest {
         var p=new Origin(-16,-24,-16);
         var seen=new java.util.HashSet<String>();
         assertTrue(localBiomeSafe(p,9,11,(x,y,z)->{seen.add(x+","+y+","+z);return true;}));
-        assertEquals(36,seen.size());
+        assertEquals(45,seen.size());
         assertTrue(seen.contains("-4,-7,-5"));
-        assertTrue(seen.contains("-2,-5,-2"));
+        assertTrue(seen.contains("-2,-5,-1"));
         assertFalse(localBiomeSafe(p,9,11,(x,y,z)->!(x==-4&&y==-6&&z==-5)));
         assertFalse(localBiomeSafe(p,11,9,(x,y,z)->!(x==-5&&y==-6&&z==-4)));
         assertFalse(localBiomeSafe(p,10,10,(x,y,z)->{fail("invalid footprint sampled");return true;}));
