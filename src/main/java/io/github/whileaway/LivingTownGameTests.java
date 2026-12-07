@@ -37,7 +37,7 @@ public final class LivingTownGameTests {
         var finalCells=new HashMap<BlockPos,CityLayout.Kind>();
         for(var c:CityLivingLayout.CELLS)finalCells.put(new BlockPos(c.x(),64+c.y(),c.z()),c.kind());
         var home=new BlockPos(38,65,72);
-        for(long time:new long[]{0,5000,7500,10500,12000,14000}) {
+        for(long time:new long[]{0,2000,4999,5000,7500,10500,12000,13000,14999,15000,23999}) {
             var target=NpcEvents.residenceDestination(home,time,true);
             h.assertTrue(finalCells.getOrDefault(target,CityLayout.Kind.AIR)==CityLayout.Kind.AIR
                 &&finalCells.getOrDefault(target.above(),CityLayout.Kind.AIR)==CityLayout.Kind.AIR,"routine target remains walkable at "+time);
@@ -45,6 +45,41 @@ public final class LivingTownGameTests {
         }
         h.assertTrue(NpcEvents.residenceDestination(home,10500,false).equals(home.east()),"legacy day route unchanged");
         h.assertTrue(NpcEvents.residenceDestination(home,10500,true).equals(home.offset(22,0,-24)),"new resident visits the real workshop");
+        h.assertTrue(NpcEvents.residenceDestination(home,2000,true).equals(home.offset(0,0,-6)),"morning walk");
+        h.assertTrue(NpcEvents.residenceDestination(home,13000,true).equals(home.offset(3,0,-4)),"evening walk");
+        h.assertTrue(NpcEvents.residenceDestination(home,15000,true).equals(home),"night home");
+        for(var from:YeoulRoutine.Task.values())for(var to:YeoulRoutine.Task.values()){
+            var a=home.offset(from.dx,0,from.dz);var b=home.offset(to.dx,0,to.dz);
+            h.assertTrue(a.distSqr(b)<=48*48,"all task pairs fit navigation range");
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void futureResidentRouteCandidatesFitAuthoredDistrict(GameTestHelper h) {
+        var finalCells=new HashMap<BlockPos,CityLayout.Kind>();
+        for(var c:CityLivingLayout.CELLS)finalCells.put(new BlockPos(c.x(),64+c.y(),c.z()),c.kind());
+        for(var person:ResidentPlans.Person.values()){
+            for(var task:ResidentPlans.tasks(person)){
+                var p=new BlockPos(task.x(),65,task.z());
+                h.assertTrue(finalCells.getOrDefault(p,CityLayout.Kind.AIR)==CityLayout.Kind.AIR
+                        &&finalCells.getOrDefault(p.above(),CityLayout.Kind.AIR)==CityLayout.Kind.AIR,
+                        "candidate clear "+person+" "+task);
+                h.assertTrue(finalCells.getOrDefault(p.below(),CityLayout.Kind.AIR)!=CityLayout.Kind.AIR,
+                        "candidate floor "+person+" "+task);
+            }
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void ordinaryStandingRefusesBlockedOrWetCellsWithoutRepair(GameTestHelper h){
+        var p=h.absolutePos(new BlockPos(2,2,2));var l=h.getLevel();
+        l.setBlock(p.below(),Blocks.STONE.defaultBlockState(),3);
+        l.setBlock(p,Blocks.AIR.defaultBlockState(),3);l.setBlock(p.above(),Blocks.AIR.defaultBlockState(),3);
+        h.assertTrue(NpcEvents.standing(l,p)==ResidentDecision.Cell.CLEAR,"safe standing");
+        l.setBlock(p.above(),Blocks.WATER.defaultBlockState(),3);
+        h.assertTrue(NpcEvents.standing(l,p)==ResidentDecision.Cell.BLOCKED,"wet headroom refused");
+        h.assertTrue(l.getBlockState(p.above()).is(Blocks.WATER),"no repair");
+        l.setBlock(p.above(),Blocks.BRICKS.defaultBlockState(),3);
+        h.assertTrue(NpcEvents.standing(l,p)==ResidentDecision.Cell.BLOCKED,"blocked headroom refused");
+        h.assertTrue(l.getBlockState(p.above()).is(Blocks.BRICKS),"player block retained");
         h.succeed();
     }
     @GameTest(template="empty") public static void workshopObservationRequiresActualEquipmentState(GameTestHelper h) {
