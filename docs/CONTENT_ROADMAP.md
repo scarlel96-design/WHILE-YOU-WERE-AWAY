@@ -150,3 +150,6 @@ R25 verified Linux/Windows 174/174, 24,848 asset assertions, 13 audio decodes an
 
 ## 27. 2026-12-07 V2-04 return shelter architecture revision
 R26 exact-head Linux 174/174, 24,860 assets, 16 decodes PASS. Windows and final survey pending at R27 start. R27 preserves original template, adds 9x8x11 pitched-roof revision at same footprint, new materials, beams, furniture, unchanged records/workstations and open route. New starts use revision; recognizer supports both heights. Adds offline checks, reproducible NBT and rotated GameTest. New CI and actual client capture pending. GAP-006/010 OPEN. [R27](work/V2-04-R27.md).
+
+## 28. 2026-12-07 V2-04 observation annex architecture revision
+R27 exact-head Linux/Windows 175/175 each, 26,670 assets, 16 audio decodes; 126 survey samples/four physical signatures including shelter. R28 adds immutable parallel 13x9x15 annex revision with raised technical roof, portals, structural ribs, vestibule/booth equipment and restrained lighting. Original sealed booth envelope, puzzle, record, route and apparition clearances preserved. Both heights recognized; old template retained. Source checks plus offline comparison and rotated GameTest; new CI pending. Real client/human quality and existing-world boundary NOT TESTED. GAP-006/010 OPEN. [R28](work/V2-04-R28.md).

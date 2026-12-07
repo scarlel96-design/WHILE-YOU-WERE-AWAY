@@ -115,7 +115,8 @@ public final class AnnexObservation {
         return true;
     }
     public static Site inspect(ServerLevel l,BoundingBox box){
-        if(box.getYSpan()!=6)return null;
+        // Recognize the original and the raised technical-roof revision.
+        if(box.getYSpan()!=6&&box.getYSpan()!=9)return null;
         Site found=null;
         for(int t=0;t<4;t++){
             if(box.getXSpan()!=(t%2==0?13:15)||box.getZSpan()!=(t%2==0?15:13))continue;

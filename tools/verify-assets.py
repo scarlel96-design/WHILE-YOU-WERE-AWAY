@@ -151,6 +151,45 @@ for x in (5,6,7):
     for z in (0,14):
         for y in (1,2,3):
             check(annex_blocks[x,y,z][0]['Name']=='minecraft:air','both annex exits open')
+annex_rev=readnbt(R/'data/whileaway/structure/observation_annex_v2.nbt')
+check(annex_rev['size']==[13,9,15] and not annex_rev['entities'],'annex revision extent')
+ar={}
+for b in annex_rev['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<annex_rev['size'][i] for i in range(3)),'annex revision bounds')
+    check(p not in ar and 0<=b['state']<len(annex_rev['palette']),'annex revision unique cell')
+    ar[p]=(annex_rev['palette'][b['state']],b.get('nbt'))
+check(len(ar)==1755,'annex revision volume')
+for p in ((5,2,4),(7,2,10),(3,2,1),(9,2,13),(4,1,7),(8,1,7),(5,1,7),(7,1,7),(2,1,2),(10,1,12)):
+    check(ar[p]==annex_blocks[p],'annex revision evidence and equipment')
+for z in range(15):
+    check(ar[6,0,z]==annex_blocks[6,0,z],'annex revision floor')
+    for y in (1,2,3):
+        check(ar[6,y,z][0]['Name']=='minecraft:air','annex revision clear central route')
+for x in (5,6,7):
+    for z in (0,14):
+        for y in (1,2,3):
+            check(ar[x,y,z][0]['Name']=='minecraft:air','annex revision clear exits')
+for lo,hi,outer,inner in ((1,3,0,4),(9,11,12,8)):
+    for z in range(3,12):
+        for y in range(1,5):
+            for x in (outer,inner):
+                check(ar[x,y,z]==annex_blocks[x,y,z],'annex revision sealed longitudinal wall')
+    for x in range(lo,hi+1):
+        for z in (3,11):
+            for y in range(1,5):
+                check(ar[x,y,z]==annex_blocks[x,y,z],'annex revision sealed end wall')
+        for z in range(4,11):
+            for y in (0,5):
+                check(ar[x,y,z]==annex_blocks[x,y,z],'annex revision sealed floor or ceiling')
+    for y in (1,2,3):
+        check(ar[(lo+hi)//2,y,8][0]['Name']=='minecraft:air','annex revision apparition clearance')
+for x in range(4,9):
+    for z in range(4,11):
+        check(ar[x,8,z][0]['Name']!='minecraft:air','annex revision roof crown')
+apool=json.loads((R/'data/whileaway/worldgen/template_pool/observation_annex.json').read_text())
+check(apool['elements'][0]['element']['location']=='whileaway:observation_annex_v2','annex revision new starts')
+check(apool['elements'][0]['element']['processors']=='whileaway:rail_sites','annex revision protection')
 for suffix in ('occupied','empty','instructions','first_records','recorded','mismatch','match'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.annex.'+suffix,'').strip()),'annex text '+lang+':'+suffix)

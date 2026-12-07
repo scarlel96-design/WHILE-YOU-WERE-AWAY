@@ -22,21 +22,44 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class AnnexGameTests {
     private static AnnexObservation.Site place(GameTestHelper h,boolean rotated){
+        return place(h,rotated,false);
+    }
+    private static AnnexObservation.Site place(GameTestHelper h,boolean rotated,boolean revision){
         var level=h.getLevel();
         var origin=h.absolutePos(new BlockPos(rotated?18:1,1,1));
-        var template=level.getStructureManager().get(WhileAway.id("observation_annex")).orElseThrow();
+        var template=level.getStructureManager().get(WhileAway.id(revision?"observation_annex_v2":"observation_annex")).orElseThrow();
         var settings=new StructurePlaceSettings();
         if(rotated)settings.setRotation(Rotation.CLOCKWISE_90);
         h.assertTrue(template.placeInWorld(level,origin,origin,settings,level.getRandom(),Block.UPDATE_ALL),
                 "annex placed");
+        int top=origin.getY()+(revision?8:5);
         var box=rotated?new BoundingBox(origin.getX()-14,origin.getY(),origin.getZ(),
-                origin.getX(),origin.getY()+5,origin.getZ()+12):
+                origin.getX(),top,origin.getZ()+12):
                 new BoundingBox(origin.getX(),origin.getY(),origin.getZ(),
-                origin.getX()+12,origin.getY()+5,origin.getZ()+14);
+                origin.getX()+12,top,origin.getZ()+14);
         var site=AnnexObservation.inspect(level,box);
         h.assertTrue(site!=null&&site.origin().equals(origin)&&site.turns()==(rotated?1:0),
                 "original records, sealed booths and both exits recognized");
         return site;
+    }
+
+    @GameTest(template="empty")
+    public static void annexRevisionPreservesPuzzleAndSealedSlots(GameTestHelper h){
+        var site=place(h,true,true);
+        var l=h.getLevel();
+        h.assertTrue(l.getBlockState(site.at(6,8,7)).is(Blocks.WEATHERED_CUT_COPPER),"technical roof");
+        h.assertTrue(l.getBlockState(site.at(4,1,0)).is(Blocks.POLISHED_DEEPSLATE),"entry pier");
+        h.assertTrue(l.getBlockState(site.at(1,2,4)).is(Blocks.WEATHERED_COPPER),"booth equipment");
+        h.assertTrue(AnnexObservation.paradoxSpaceClear(l,site),"clear apparition slots");
+        h.assertTrue(AnnexObservation.compare(l,site,3)==3,"initial mismatch");
+        var lever=site.at(7,1,7);
+        ((LeverBlock)Blocks.LEVER).pull(l.getBlockState(lever),l,lever,null);
+        h.assertTrue(AnnexObservation.compare(l,site,3)==7,"revised puzzle works");
+        var damaged=site.at(0,3,7);
+        l.setBlock(damaged,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!AnnexObservation.intact(l,site),"opened booth rejected");
+        h.assertTrue(l.getBlockState(damaged).isAir(),"player change preserved");
+        h.succeed();
     }
 
     @GameTest(template="empty")
