@@ -630,4 +630,6 @@ check(wpool['elements'][0]['element']['processors']=='whileaway:rail_sites','wat
 for suffix in ('inlet','outlet','incomplete','repeat','hint','levels','reproduced'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.waterworks.'+suffix,'')),'waterworks text')
 for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.waterworks','')),'waterworks discovery')
+for suffix in ('hint','unavailable','wait','begin','reverse','settle','record'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.waterworks.backflow_'+suffix,'')),'backflow text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

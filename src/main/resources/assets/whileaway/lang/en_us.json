@@ -310,5 +310,12 @@
   "story.whileaway.waterworks.hint": "Use water and empty glass bottles to reproduce inlet level 3 and outlet level 1. Check either vessel with the notebook.",
   "story.whileaway.waterworks.levels": "Current inlet level: %s. Current outlet level: %s.",
   "story.whileaway.waterworks.reproduced": "W-03: the two recorded levels were reproduced together. This verifies a possible configuration, not the cause of the original difference.",
-  "story.whileaway.rail_survey.site.waterworks": "Waterworks"
+  "story.whileaway.rail_survey.site.waterworks": "Waterworks",
+  "story.whileaway.waterworks.backflow_hint": "Recheck the outlet with the notebook while the reproduced levels are intact.",
+  "story.whileaway.waterworks.backflow_unavailable": "The waterworks is not ready for another observation.",
+  "story.whileaway.waterworks.backflow_wait": "Stand still in the central aisle for a moment.",
+  "story.whileaway.waterworks.backflow_begin": "The surface of the outlet trembles.",
+  "story.whileaway.waterworks.backflow_reverse": "Droplets rise toward the inlet, against the slope.",
+  "story.whileaway.waterworks.backflow_settle": "The last drops disappear. The water levels have not changed.",
+  "story.whileaway.waterworks.backflow_record": "W-03: a reverse-flow presentation occurred with the reproduced levels unchanged. No physical water transfer was established."
 }

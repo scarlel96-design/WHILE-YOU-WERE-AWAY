@@ -47,12 +47,28 @@ public final class WaterworksNotebook {
         });
         return true;
     }
+    public static boolean mayObserveBackflow(ItemStack book,WaterworksObservation.Site s){
+        return reproduced(book,s)&&!entry(book).contains("Backflow");
+    }
+    public static boolean backflowRecorded(ItemStack book,WaterworksObservation.Site s){
+        var t=entry(book);
+        return reproduced(book,s)&&t.contains("Backflow",Tag.TAG_BYTE)&&t.getByte("Backflow")==1;
+    }
+    public static boolean recordBackflow(ServerLevel l,ItemStack book,WaterworksObservation.Site s){
+        if(!mayObserveBackflow(book,s)||!WaterworksObservation.flowClear(l,s))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("Backflow",true);tag.put(KEY,t);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack book){
         var t=entry(book);if(!valid(t))return;
         var s=new WaterworksObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
         p.displayClientMessage(Component.translatable(t.getInt("Flags")!=3?
                 "story.whileaway.waterworks.incomplete":reproduced(book,s)?
                 "story.whileaway.waterworks.reproduced":"story.whileaway.waterworks.hint"),false);
+        if(backflowRecorded(book,s))p.displayClientMessage(Component.translatable("story.whileaway.waterworks.backflow_record"),false);
+        else if(mayObserveBackflow(book,s))p.displayClientMessage(Component.translatable("story.whileaway.waterworks.backflow_hint"),false);
     }
     public static boolean read(ServerPlayer p,ItemStack book,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
@@ -71,7 +87,12 @@ public final class WaterworksNotebook {
         }
         p.displayClientMessage(Component.translatable("story.whileaway.waterworks.levels",
                 WaterworksObservation.level(l,s.inlet()),WaterworksObservation.level(l,s.outlet())),false);
-        if(reproduced(book,s)||reproduce(l,book,s))summary(p,book);
+        if(reproduced(book,s)){
+            if(pos.equals(s.outlet())&&mayObserveBackflow(book,s)){
+                if(!io.github.whileaway.BackflowEvents.offer(p,book,s))
+                    p.displayClientMessage(Component.translatable("story.whileaway.waterworks.backflow_unavailable"),false);
+            }else summary(p,book);
+        }else if(reproduce(l,book,s))summary(p,book);
         else p.displayClientMessage(Component.translatable("story.whileaway.waterworks.hint"),false);
         return true;
     }

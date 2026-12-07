@@ -45,5 +45,6 @@ class EncounterTempoTest {
         assertTrue(Kind.AFTERIMAGE.duration>=AfterimageLogic.LIFE);
         assertTrue(Kind.EMPTY_TRAIN.duration>EmptyTrainLogic.TOTAL);
         assertTrue(Kind.WEATHER.duration>WeatherAnomalyLogic.TOTAL);
+        assertTrue(Kind.BACKFLOW.duration>BackflowLogic.TOTAL);
     }
 }

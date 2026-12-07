@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO, UNCLAIMED;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO, UNCLAIMED, BACKFLOW;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -25,6 +25,7 @@ public final class StoryConfig {
         WEATHER_ANOMALY=b.comment("Allow the optional weather station instrument anomaly. No physical weather changes.").define("weatherAnomaly",true);
         POST_ECHO=b.comment("Allow the optional private postal echo. No inventory or terrain changes.").define("postEcho",true);
         UNCLAIMED=b.comment("Allow the optional private lost-property apparition. No physical item or terrain changes.").define("unclaimedEncounter",true);
+        BACKFLOW=b.comment("Allow the optional private waterworks reverse-flow anomaly. No changes to water or terrain.").define("waterworksBackflow",true);
         SPEC = b.build();
     }
     private StoryConfig() {}

@@ -53,6 +53,17 @@ public final class WaterworksObservation {
     public static boolean matches(ServerLevel l,Site s){
         return intact(l,s)&&level(l,s.inlet())==3&&level(l,s.outlet())==1;
     }
+    /** Keep all presentation cells loaded and free of added blocks. */
+    public static boolean flowClear(ServerLevel l,Site s){
+        if(!matches(l,s))return false;
+        for(int x=2;x<=8;x++)for(int z=4;z<=6;z++){
+            var p=s.at(x,1,z);
+            if(!loaded(l,p))return false;
+            if(!p.equals(s.inlet())&&!p.equals(s.outlet())&&!l.getBlockState(p).isAir())return false;
+            if(!l.getBlockState(p.above()).isAir()||!l.getBlockState(p.above(2)).isAir())return false;
+        }
+        return true;
+    }
     public static Site inspect(ServerLevel l,BoundingBox box){
         if(box.getXSpan()!=11||box.getYSpan()!=8||box.getZSpan()!=11)return null;
         Site found=null;

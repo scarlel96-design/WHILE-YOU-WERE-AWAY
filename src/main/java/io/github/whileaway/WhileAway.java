@@ -147,6 +147,7 @@ public final class WhileAway {
         NeoForge.EVENT_BUS.register(new WeatherAnomalyEvents());
         NeoForge.EVENT_BUS.register(new PostEchoEvents());
         NeoForge.EVENT_BUS.register(new UnclaimedEvents());
+        NeoForge.EVENT_BUS.register(new BackflowEvents());
         NeoForge.EVENT_BUS.register(new HallEchoEvents());
         NeoForge.EVENT_BUS.register(new HorizonEvents());
         NeoForge.EVENT_BUS.register(new CollapseEvents());

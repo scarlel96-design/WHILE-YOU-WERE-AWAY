@@ -27,6 +27,7 @@ public final class WaterworksGameTests {
         h.assertTrue(!WaterworksNotebook.record(book,s,3)&&!WaterworksNotebook.reproduce(l,book,s),"no bypass");
         WaterworksNotebook.record(book,s,2);WaterworksNotebook.record(book,s,1);
         h.assertTrue(!WaterworksNotebook.reproduce(l,book,s),"initial mismatch refused");
+        h.assertTrue(!WaterworksNotebook.recordBackflow(l,book,s),"reproduction required");
         l.setBlock(s.inlet(),Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3),3);
         l.setBlock(s.outlet(),Blocks.LAVA_CAULDRON.defaultBlockState(),3);
         h.assertTrue(!WaterworksNotebook.reproduce(l,book,s)&&l.getBlockState(s.outlet()).is(Blocks.LAVA_CAULDRON),"wrong fluid retained");
@@ -36,7 +37,18 @@ public final class WaterworksGameTests {
         l.setBlock(obstruction,Blocks.AIR.defaultBlockState(),3);
         h.assertTrue(WaterworksNotebook.reproduce(l,book,s)&&WaterworksNotebook.reproduced(book.copy(),s),"actual states reproduced");
         h.assertTrue(!WaterworksNotebook.reproduce(l,book,s)&&WaterworksObservation.level(l,s.inlet())==3&&WaterworksObservation.level(l,s.outlet())==1,"no writes or replay");
+        h.assertTrue(WaterworksObservation.flowClear(l,s)&&WaterworksNotebook.mayObserveBackflow(book,s),"clear flow and legacy reproduction");
+        var flowBlock=s.at(3,2,5);
+        l.setBlock(flowBlock,Blocks.BRICKS.defaultBlockState(),3);
+        h.assertTrue(!WaterworksNotebook.recordBackflow(l,book,s)&&l.getBlockState(flowBlock).is(Blocks.BRICKS),"flow obstruction retained");
+        l.setBlock(flowBlock,Blocks.AIR.defaultBlockState(),3);
+        l.setBlock(s.outlet(),Blocks.CAULDRON.defaultBlockState(),3);
+        h.assertTrue(!WaterworksNotebook.recordBackflow(l,book,s),"live levels required");
+        l.setBlock(s.outlet(),Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,1),3);
+        h.assertTrue(WaterworksNotebook.recordBackflow(l,book,s)&&WaterworksNotebook.backflowRecorded(book.copy(),s),"typed result survives copy");
+        h.assertTrue(!WaterworksNotebook.recordBackflow(l,book,s)&&WaterworksObservation.matches(l,s),"no repeat or fluid write");
         WaterworksNotebook.record(book,new WaterworksObservation.Site(o.offset(128,0,0),0),1);
+        h.assertTrue(!WaterworksNotebook.backflowRecorded(book,s),"no cross-site witness");
         h.assertTrue(!WaterworksNotebook.reproduced(book,s)&&PostNotebook.completed(book).equals(post),"independent records");
         h.succeed();
     }

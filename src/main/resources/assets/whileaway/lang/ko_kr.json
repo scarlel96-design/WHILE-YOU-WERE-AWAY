@@ -310,5 +310,12 @@
   "story.whileaway.waterworks.hint": "물과 빈 유리병으로 유입 3단계와 배출 1단계를 재현하자. 조사 수첩으로 가마솥 하나를 확인하자.",
   "story.whileaway.waterworks.levels": "현재 유입 수위: %s. 현재 배출 수위: %s.",
   "story.whileaway.waterworks.reproduced": "W-03: 두 수위를 동시에 재현했다. 가능한 설정을 확인했지만 당시 수위 차이의 원인은 알 수 없다.",
-  "story.whileaway.rail_survey.site.waterworks": "용수 관리소"
+  "story.whileaway.rail_survey.site.waterworks": "용수 관리소",
+  "story.whileaway.waterworks.backflow_hint": "재현한 수위를 유지한 채 조사 수첩으로 배출 가마솥을 다시 확인하자.",
+  "story.whileaway.waterworks.backflow_unavailable": "지금은 용수 관리소를 다시 관찰할 수 없다.",
+  "story.whileaway.waterworks.backflow_wait": "중앙 통로로 이동해 잠시 움직이지 말자.",
+  "story.whileaway.waterworks.backflow_begin": "배출 가마솥의 수면이 떨린다.",
+  "story.whileaway.waterworks.backflow_reverse": "물방울이 위로 솟아 유입 가마솥 쪽으로 움직인다.",
+  "story.whileaway.waterworks.backflow_settle": "마지막 물방울이 사라졌다. 실제 수위는 그대로다.",
+  "story.whileaway.waterworks.backflow_record": "W-03: 재현 수위가 유지된 상태에서 역류 형상이 나타났다. 실제 물의 이동은 확인되지 않았다."
 }
