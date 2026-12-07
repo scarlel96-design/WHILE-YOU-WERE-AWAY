@@ -115,5 +115,32 @@
         "stream": false
       }
     ]
+  },
+  "umbra_warning": {
+    "subtitle": "subtitles.whileaway.umbra_warning",
+    "sounds": [
+      {
+        "name": "whileaway:umbra_warning",
+        "stream": false
+      }
+    ]
+  },
+  "umbra_windup": {
+    "subtitle": "subtitles.whileaway.umbra_windup",
+    "sounds": [
+      {
+        "name": "whileaway:umbra_windup",
+        "stream": false
+      }
+    ]
+  },
+  "excavation_cart": {
+    "subtitle": "subtitles.whileaway.excavation_cart",
+    "sounds": [
+      {
+        "name": "whileaway:excavation_cart",
+        "stream": false
+      }
+    ]
   }
 }

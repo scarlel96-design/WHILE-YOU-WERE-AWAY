@@ -193,5 +193,8 @@
   "entity.whileaway.umbra": "Umbra",
   "story.whileaway.umbra.warning": "A long-armed shape stands in the dark. Place a torch or move into light.",
   "story.whileaway.umbra.windup": "The Umbra raises its arms. Move into light or out of reach.",
-  "story.whileaway.umbra.evaded": "The Umbra withdraws from the light."
+  "story.whileaway.umbra.evaded": "The Umbra withdraws from the light.",
+  "subtitles.whileaway.umbra_warning": "A distorted breath rises",
+  "subtitles.whileaway.umbra_windup": "Something strains in the dark",
+  "subtitles.whileaway.excavation_cart": "Metal wheels grind on stone"
 }

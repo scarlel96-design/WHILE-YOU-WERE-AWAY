@@ -59,6 +59,14 @@ class ExcavationTerrainTest {
         assertEquals(Outcome.ENTRANCE_REJECTED,closed.outcome());
         assertTrue(closed.attempts()<=MAX_ATTEMPTS);
     }
+    @Test void cartSoundStartsOnceAtMovementOnset(){
+        int starts=0;
+        for(int t=-1;t<=ExcavationCartLogic.LIMIT;t++)if(ExcavationCartLogic.soundStarts(t))starts++;
+        assertEquals(1,starts);
+        assertTrue(ExcavationCartLogic.soundStarts(10));
+        assertEquals(8,ExcavationCartLogic.along(10),1e-8);
+        assertTrue(ExcavationCartLogic.along(11)<8);
+    }
     @Test void cartMovementRemainsInsideVerifiedVolume(){
         double previous=8;
         for(int t=0;t<ExcavationCartLogic.LIMIT;t++){

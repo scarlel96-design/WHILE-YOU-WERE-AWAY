@@ -76,5 +76,26 @@
     "peak": 0.48911184072494507,
     "source": "Original deterministic PCM synthesis; tools/generate-field-audio.py",
     "sha256": "f18f821c69bd5282ca35f6aa7889adcd08b253c4c460991dcaa463efc17ffebe"
+  },
+  "excavation_cart": {
+    "seconds": 2.4,
+    "channels": 1,
+    "peak": 0.6707403063774109,
+    "source": "Original deterministic PCM synthesis; tools/generate-r26-audio.py; direct Vorbis",
+    "sha256": "4746b66284671095b98b12eb98bab4621379b21d0ffb3c06c3df1dbec130d7b9"
+  },
+  "umbra_warning": {
+    "seconds": 2.2,
+    "channels": 1,
+    "peak": 0.6647234559059143,
+    "source": "Original deterministic PCM synthesis; tools/generate-r26-audio.py; direct Vorbis",
+    "sha256": "27bcdd8726c6a98cf712289502f5c21d8493e3f8d6cdd27e649364a10192aca1"
+  },
+  "umbra_windup": {
+    "seconds": 1.05,
+    "channels": 1,
+    "peak": 0.6726021766662598,
+    "source": "Original deterministic PCM synthesis; tools/generate-r26-audio.py; direct Vorbis",
+    "sha256": "d33ecc54bfda74a619363714cab7ac6dc61ca5fce8f6d44f09f9cb549904a51a"
   }
 }

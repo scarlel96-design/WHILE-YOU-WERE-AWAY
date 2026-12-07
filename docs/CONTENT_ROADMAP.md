@@ -144,3 +144,6 @@ R23 verified Linux/Windows 174/174, 24,834 assets, 13 decoded cues, 126 natural 
 
 ## 25. 2026-12-07 V2-04 quality and office candidate
 R24 exact-head CI PASS 174/174 each, 24,834 assets, 13 audio decodes and 126 natural samples/four signatures. Excavation 0/18, all entrance rejected; zero open approaches. R25 adds user-confirmed quality gate, opt-in bounded office terrain search and Umbra layered geometry, atlas and animation revision. Existing structure geometry/save/encounter rules retained. New CI and actual visual quality pending. Original dedicated cues and excavation discovery remain deferred; GAP-006/010 OPEN. [R25](work/V2-04-R25.md).
+
+## 26. 2026-12-07 V2-04 original underground horror cues
+R25 verified Linux/Windows 174/174, 24,848 asset assertions, 13 audio decodes and 126 natural candidates/four signatures. Office one layout accepted but placement rejected; excavation zero. R26 adds three original Vorbis cues, remote silent decode and pinned SHA-256, registration and Korean/English subtitles. Umbra warning and windup replace generic sounds. Cart cue starts once at movement onset and stops on cancellation; cart art adds bracing and patina. New integrated CI pending. Actual listening, spatial perception, client capture, architecture redesign and natural discovery remain NOT TESTED/DEFERRED. GAP-006/010 OPEN. [R26](work/V2-04-R26.md).

@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -93,7 +92,7 @@ public final class Umbra extends Monster implements GeoEntity {
             }
         }else getNavigation().stop();
         if(result.cue()==Cue.WINDUP){
-            StoryEvents.sound(p,SoundEvents.STONE_BREAK,SoundSource.HOSTILE,blockPosition(),.55f);
+            StoryEvents.sound(p,WhileAway.UMBRA_WINDUP.get(),SoundSource.HOSTILE,blockPosition(),.55f);
             p.displayClientMessage(Component.translatable("story.whileaway.umbra.windup"),true);
         }
         var currentPath=getNavigation().getPath();

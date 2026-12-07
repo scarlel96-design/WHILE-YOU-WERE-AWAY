@@ -69,6 +69,9 @@ public final class WhileAway {
     public static final DeferredHolder<SoundEvent, SoundEvent> FIGURE_UNFOLD = sound("figure_unfold");
     public static final DeferredHolder<SoundEvent, SoundEvent> LISTENER_CALL = sound("listener_call");
     public static final DeferredHolder<SoundEvent, SoundEvent> HORIZON_TENSION = sound("horizon_tension");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UMBRA_WARNING = sound("umbra_warning");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UMBRA_WINDUP = sound("umbra_windup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EXCAVATION_CART = sound("excavation_cart");
     public static final DeferredHolder<SoundEvent, SoundEvent> KNOCK = sound("distant_knock");
     public static final DeferredHolder<SoundEvent, SoundEvent> STEPS = sound("returning_steps");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREATH = sound("wayfarer_breath");

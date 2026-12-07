@@ -76,7 +76,7 @@ public final class UmbraEvents {
             if(!l.addFreshEntity(mob))continue;
             if(!EncounterCoordinator.reserve(p,Kind.UMBRA)){mob.discard();return false;}
             LAST.put(p,now);
-            StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.HOSTILE,at,.65f);
+            StoryEvents.sound(p,WhileAway.UMBRA_WARNING.get(),SoundSource.HOSTILE,at,.65f);
             var warning=Component.translatable("story.whileaway.umbra.warning");
             p.displayClientMessage(warning,false);p.displayClientMessage(warning,true);
             return true;

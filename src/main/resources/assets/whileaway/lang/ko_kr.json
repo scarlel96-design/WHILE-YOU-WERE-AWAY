@@ -193,5 +193,8 @@
   "entity.whileaway.umbra": "암영체",
   "story.whileaway.umbra.warning": "어둠 속에서 긴 팔을 늘어뜨린 형상이 나타난다. 횃불을 설치하거나 밝은 곳으로 이동하라.",
   "story.whileaway.umbra.windup": "암영체가 팔을 들어 올린다. 밝은 곳으로 피하거나 거리를 벌려라.",
-  "story.whileaway.umbra.evaded": "암영체가 빛을 피해 사라졌다."
+  "story.whileaway.umbra.evaded": "암영체가 빛을 피해 사라졌다.",
+  "subtitles.whileaway.umbra_warning": "일그러진 숨소리가 올라온다",
+  "subtitles.whileaway.umbra_windup": "어둠 속에서 무언가 몸을 비튼다",
+  "subtitles.whileaway.excavation_cart": "금속 바퀴가 돌을 긁는다"
 }
