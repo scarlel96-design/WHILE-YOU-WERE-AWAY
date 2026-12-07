@@ -56,6 +56,7 @@ public final class WhileAway {
     public static final DeferredHolder<EntityType<?>, EntityType<FoldedFigure>> FOLDED_FIGURE = ENTITIES.register("folded_figure", () -> EntityType.Builder.<FoldedFigure>of(FoldedFigure::new, MobCategory.MONSTER).sized(.85f,2.35f).noSave().clientTrackingRange(8).build("whileaway:folded_figure"));
     public static final DeferredHolder<EntityType<?>, EntityType<Umbra>> UMBRA = ENTITIES.register("umbra", () -> EntityType.Builder.<Umbra>of(Umbra::new, MobCategory.MONSTER).sized(.72f,1.9f).noSave().clientTrackingRange(8).build("whileaway:umbra"));
     public static final DeferredHolder<EntityType<?>, EntityType<Listener>> LISTENER = ENTITIES.register("listener", () -> EntityType.Builder.<Listener>of(Listener::new, MobCategory.MONSTER).sized(1.3f,1.3f).noSave().clientTrackingRange(8).build("whileaway:listener"));
+    public static final DeferredHolder<EntityType<?>, EntityType<io.github.whileaway.entity.Afterimage>> AFTERIMAGE = ENTITIES.register("afterimage", () -> EntityType.Builder.<io.github.whileaway.entity.Afterimage>of(io.github.whileaway.entity.Afterimage::new, MobCategory.MONSTER).sized(.95f,2.65f).noSave().clientTrackingRange(8).build("whileaway:afterimage"));
     public static final DeferredHolder<EntityType<?>, EntityType<StoryNpc>> STORY_NPC = ENTITIES.register("story_npc", () -> EntityType.Builder.<StoryNpc>of(StoryNpc::new, MobCategory.CREATURE).sized(.6f,1.95f).clientTrackingRange(10).build("whileaway:story_npc"));
     public static final DeferredItem<NoteItem> WARNING_BOOK = ITEMS.register("warning_record", () -> new NoteItem("warning"));
     public static final DeferredItem<NoteItem> EVACUATION_BOOK = ITEMS.register("evacuation_record", () -> new NoteItem("evacuation"));
@@ -102,6 +103,7 @@ public final class WhileAway {
         bus.addListener(this::attributes);
         container.registerConfig(ModConfig.Type.SERVER, StoryConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, AfterimageEvents.SPEC,"whileaway-afterimage-server.toml");
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) -> {
             var registrar=event.registrar("2");
             registrar.playToClient(ScenePayload.TYPE,ScenePayload.CODEC,
@@ -147,5 +149,5 @@ public final class WhileAway {
         NeoForge.EVENT_BUS.register(new NpcEvents());
         NeoForge.EVENT_BUS.register(new ReturnNetworkEvents());
     }
-    private void attributes(EntityAttributeCreationEvent event) { event.put(WAYFARER.get(), Wayfarer.attributes().build()); event.put(FOLDED_FIGURE.get(),FoldedFigure.attributes().build()); event.put(LISTENER.get(),Listener.attributes().build()); event.put(UMBRA.get(),Umbra.attributes().build()); event.put(STORY_NPC.get(),StoryNpc.attributes().build()); }
+    private void attributes(EntityAttributeCreationEvent event) { event.put(WAYFARER.get(), Wayfarer.attributes().build()); event.put(FOLDED_FIGURE.get(),FoldedFigure.attributes().build()); event.put(LISTENER.get(),Listener.attributes().build()); event.put(UMBRA.get(),Umbra.attributes().build()); event.put(AFTERIMAGE.get(),io.github.whileaway.entity.Afterimage.attributes().build()); event.put(STORY_NPC.get(),StoryNpc.attributes().build()); }
 }

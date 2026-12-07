@@ -237,5 +237,9 @@
   "story.whileaway.life.yeoul_route_blocked": "That route is blocked today. I won't force my way through.",
   "story.whileaway.life.yeoul_walking": "I'm still on my way. Let's talk when I'm done.",
   "story.whileaway.life.yeoul_route_unknown": "I can't check that area right now. I'll move when I know the way is clear.",
-  "story.whileaway.life.yeoul_bench_changed": "The workbench has changed. I can't do that work right now."
+  "story.whileaway.life.yeoul_bench_changed": "The workbench has changed. I can't do that work right now.",
+  "entity.whileaway.afterimage": "Afterimage",
+  "story.whileaway.afterimage.warning": "A tall shape moves away from your gaze. Keep looking at it to make it withdraw.",
+  "story.whileaway.afterimage.windup": "The Afterimage opens its arms. Look directly at it or move out of reach.",
+  "story.whileaway.afterimage.evaded": "The shape stops and disappears."
 }

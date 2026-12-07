@@ -521,4 +521,24 @@ for suffix in ('hint','warning','appear','fracture','recovery','record','record_
 
 for suffix in ('depart_hint','hint','departed','warning','appear','recovery','record','examined'):
     for data in (ko,en):check(bool(data.get('story.whileaway.collapse.return_'+suffix,'').strip()),'collapse return text')
+after=json.loads((R/'assets/whileaway/geo/afterimage.geo.json').read_text())['minecraft:geometry'][0]
+names={b['name'] for b in after['bones']}
+check(len(names)==len(after['bones'])==21,'afterimage unique bones')
+uv_cells=set()
+for b in after['bones']:
+    check(not b.get('parent') or b['parent'] in names,'afterimage parent')
+    for c in b.get('cubes',[]):
+        u,v=c['uv'];x,y,z=c['size']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'afterimage UV bounds')
+        cells={(a,d) for a in range(u,u+2*(x+z)) for d in range(v,v+y+z)}
+        check(not cells & uv_cells,'afterimage unique UV rectangle')
+        uv_cells.update(cells)
+a=json.loads((R/'assets/whileaway/animations/afterimage.animation.json').read_text())['animations']
+check(set(a)=={'animation.afterimage.'+n for n in ('warning','approach','still','windup')},'afterimage animations')
+for v in a.values():check(set(v['bones'])<=names,'afterimage animation bones')
+raw=(R/'assets/whileaway/textures/entity/afterimage.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(128,128),'afterimage PNG')
+check(json.loads((R/'data/whileaway/loot_table/entities/afterimage.json').read_text())['pools']==[],'afterimage no loot')
+for k in ["entity.whileaway.afterimage","story.whileaway.afterimage.warning","story.whileaway.afterimage.windup","story.whileaway.afterimage.evaded"]:
+    for data in (ko,en):check(bool(data.get(k,'')), 'afterimage language '+k)
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
