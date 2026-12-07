@@ -1,0 +1,15 @@
+{
+  "name": "whileaway:communal_kitchen",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "whileaway:communal_kitchen",
+        "processors": "whileaway:rail_sites",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
