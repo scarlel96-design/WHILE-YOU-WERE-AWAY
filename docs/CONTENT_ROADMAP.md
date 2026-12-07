@@ -237,3 +237,6 @@ R65 Linux/Windows 207/207, 72,983 assets/31 silent decodes, stage PASS. R64 surv
 
 ## 67. 2026-12-07 V2-04 Fixed wall trace
 R66 Linux/Windows 208/208, 73,004 assets/31 silent decodes, stage PASS. R65/R66 surveys 360 candidates/45 starts/42 signatures each; prior depot/excavation defects persist, R64 additional failure not reproduced. R67 adds fixed silent Shadow Mystery clue in lit sealed empty annex booth, deliberate record recheck, sustained first-person view direction, finite wall-plane proxy and optional typed same-site record. No random selection, hostile actor, canonical cause or world writes. B_EMPTY_BOOTH_WALL_TRACE PARTIAL. CI and actual client/human quality pending. [R67](work/V2-04-R67.md).
+
+## 68. 2026-12-07 V2-04 V-07 blocked viewpoint
+R67 Linux/Windows 209/209, 73,007 assets/31 silent decodes, stage PASS; survey 360 candidates/45 starts/42 signatures, prior defects remain. R68 adds independent V-07 fixed record plates in weather station v2, current roof/ceiling comparison and source-bound optional observation; v1 unchanged. No historical camera claim, randomized event, threat or world writes. B_V07_BLOCKED_VIEWPOINT PARTIAL. Integrated CI, actual discovery/interaction and human quality pending. [R68](work/V2-04-R68.md).

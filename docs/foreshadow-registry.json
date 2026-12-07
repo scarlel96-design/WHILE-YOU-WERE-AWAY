@@ -226,6 +226,54 @@
       "evidence": [
         "docs/work/V2-04-R67.md"
       ]
+    },
+    {
+      "id": "B_V07_BLOCKED_VIEWPOINT",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "R68: two V-07 plates in weather_station_v2, eye and target in local coordinates",
+      "likely_initial_interpretation": "An ordinary observation record that locates its viewpoint inside the roof",
+      "actual_meaning": "The claimed eye point is occupied by solid copper, and the wooden ceiling obstructs the downward line in the current authored layout. Date, historical geometry, authenticity and origin remain open.",
+      "reinforcement": "Physically inspect the central ceiling after reading both plates; optional independent evidence for later Shadow investigation.",
+      "related_npcs": [],
+      "related_places": [
+        "weather_station"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "viewpoint_roof_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Parallel Shadow Mystery, later viewpoint evidence planned",
+      "payoff_method": "Compare independent viewpoint records; distinguish present obstruction from historical impossibility. Do not infer a universal cause or identify Observer.",
+      "post_payoff_change": "planned further questions; no mandatory main ending gate",
+      "intentionally_unresolved": true,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R68.md"
+      ]
     }
   ]
 }

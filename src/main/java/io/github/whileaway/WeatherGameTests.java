@@ -14,6 +14,46 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class WeatherGameTests {
     @GameTest(template="empty")
+    public static void viewpointRevisionRequiresActualRoofAndIndependentPlates(GameTestHelper h){
+        var l=h.getLevel();var o=h.absolutePos(new BlockPos(15,1,2));
+        var settings=new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90);
+        var old=l.getStructureManager().get(WhileAway.id("weather_station")).orElseThrow();
+        h.assertTrue(old.placeInWorld(l,o,o,settings,l.getRandom(),Block.UPDATE_ALL),"legacy template");
+        var s=new WeatherObservation.Site(o,1);
+        h.assertTrue(WeatherObservation.intact(l,s)&&!ViewpointTrace.plates(l,s),"legacy still usable without clue");
+        var revised=l.getStructureManager().get(WhileAway.id("weather_station_v2")).orElseThrow();
+        h.assertTrue(revised.placeInWorld(l,o,o,settings,l.getRandom(),Block.UPDATE_ALL),"revision placed");
+        h.assertTrue(ViewpointTrace.plates(l,s)&&ViewpointTrace.obstructed(l,s),"rotated claimed view obstructed");
+        h.assertTrue(ViewpointTrace.eye(s).equals(o.offset(-6,6,6))&&ViewpointTrace.ceiling(s).equals(o.offset(-6,5,6)),"local rotation");
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        RailSurveyKit.remember(book,RailSurveyLogic.Observation.SIGNAL_OFFICE);
+        h.assertTrue(!ViewpointTrace.record(book,s,1),"ordinary source required");
+        WeatherNotebook.record(book,s,1);WeatherNotebook.record(book,s,2);
+        WeatherNotebook.recordAnomaly(book,s,7,0);
+        h.assertTrue(!ViewpointTrace.compare(l,book,s)&&!ViewpointTrace.record(book,s,4),"no bypass");
+        h.assertTrue(ViewpointTrace.record(book,s,2)&&!ViewpointTrace.compare(l,book,s),"both plates needed");
+        h.assertTrue(ViewpointTrace.record(book,s,1)&&!ViewpointTrace.record(book,s,1),"idempotent notes");
+        var roof=ViewpointTrace.eye(s);var ceiling=ViewpointTrace.ceiling(s);
+        l.setBlock(roof,Blocks.AIR.defaultBlockState(),3);
+        h.assertTrue(!ViewpointTrace.compare(l,book,s)&&l.getBlockState(roof).isAir(),"changed roof retained");
+        l.setBlock(roof,Blocks.WEATHERED_CUT_COPPER.defaultBlockState(),3);
+        l.setBlock(ceiling,Blocks.GLASS.defaultBlockState(),3);
+        h.assertTrue(!ViewpointTrace.compare(l,book,s)&&l.getBlockState(ceiling).is(Blocks.GLASS),"changed ceiling retained");
+        l.setBlock(ceiling,Blocks.DARK_OAK_PLANKS.defaultBlockState(),3);
+        h.assertTrue(ViewpointTrace.compare(l,book,s)&&ViewpointTrace.flags(book.copy(),s)==7,"typed observed contradiction");
+        h.assertTrue(!ViewpointTrace.compare(l,book,s)&&WeatherNotebook.reading(book,s).equals(new WeatherNotebook.Reading(7,0)),"no duplicate, instrument data retained");
+        var other=new WeatherObservation.Site(o.offset(128,0,0),0);
+        WeatherNotebook.record(book,other,1);
+        WeatherNotebook.record(book,s,1);WeatherNotebook.record(book,s,2);
+        h.assertTrue(ViewpointTrace.flags(book,s)==0&&RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,"source reset preserves unrelated notes");
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound("whileawayWeatherStation");t.putString("Viewpoint","7");tag.put("whileawayWeatherStation",t);
+        });
+        h.assertTrue(ViewpointTrace.flags(book,s)==0,"invalid type rejected");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void weatherStationRotatedRecordsAndObstruction(GameTestHelper h){
         var l=h.getLevel();var o=h.absolutePos(new BlockPos(15,1,2));
         var template=l.getStructureManager().get(WhileAway.id("weather_station")).orElseThrow();
