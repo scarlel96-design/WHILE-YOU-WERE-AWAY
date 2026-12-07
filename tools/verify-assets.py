@@ -634,4 +634,27 @@ for suffix in ('hint','unavailable','wait','begin','reverse','settle','record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.waterworks.backflow_'+suffix,'')),'backflow text')
 for suffix in ('stop','follow','appear','end'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.forest_echo.'+suffix,'')),'forest echo text')
+thicket=json.loads((R/'assets/whileaway/geo/thicket.geo.json').read_text())['minecraft:geometry'][0]
+names={b['name'] for b in thicket['bones']}
+check(len(names)==len(thicket['bones'])==21,'thicket unique bones')
+uv_cells=set()
+cubes=0
+for b in thicket['bones']:
+    check(not b.get('parent') or b['parent'] in names,'thicket parent')
+    for c in b.get('cubes',[]):
+        cubes+=1
+        u,v=c['uv'];x,y,z=c['size']
+        check(u>=0 and v>=0 and u+2*(x+z)<=128 and v+y+z<=128,'thicket UV bounds')
+        cells={(a,d) for a in range(u,u+2*(x+z)) for d in range(v,v+y+z)}
+        check(not cells & uv_cells,'thicket unique UV rectangle')
+        uv_cells.update(cells)
+check(cubes==31 and len(uv_cells)==3546,'thicket art contract')
+a=json.loads((R/'assets/whileaway/animations/thicket.animation.json').read_text())['animations']
+check(set(a)=={'animation.thicket.'+n for n in ('warning','pursue','listen','windup')},'thicket animation set')
+for v in a.values():check(set(v['bones'])<=names,'thicket animation bones')
+raw=(R/'assets/whileaway/textures/entity/thicket.png').read_bytes()
+check(raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(128,128),'thicket PNG')
+check(json.loads((R/'data/whileaway/loot_table/entities/thicket.json').read_text())['pools']==[],'thicket no loot')
+for k in ('entity.whileaway.thicket','story.whileaway.thicket.warning','story.whileaway.thicket.windup','story.whileaway.thicket.evaded'):
+    for lang in (ko,en):check(bool(lang.get(k,'')),'thicket localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

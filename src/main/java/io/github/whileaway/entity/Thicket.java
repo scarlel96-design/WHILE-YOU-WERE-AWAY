@@ -56,7 +56,7 @@ public final class Thicket extends Monster implements GeoEntity {
         if(path==null||!path.canReach()||path.getNodeCount()==0||path.getNodeCount()>28)return false;
         for(int i=0;i<path.getNodeCount();i++){
             var n=path.getNode(i);var p=new BlockPos(n.x,n.y,n.z);
-            if(!inside(p)||!ThicketEvents.ground(l,p))return false;
+            if(!inside(p)||!ThicketEvents.ground(l,p)||!ListenerEvents.loadedCorridor(l,blockPosition(),p))return false;
         }
         return true;
     }

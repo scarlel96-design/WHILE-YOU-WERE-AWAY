@@ -219,3 +219,6 @@ R59 Linux 201/201, 72,780 assets, 28 silent decodes and stage PASS; Windows/surv
 
 ## 61. 2026-12-07 V2-04 woodland following footsteps
 R59 Windows 201/201, survey 360 candidates/45 starts/41 signatures, waterworks 3/3, new postal birch-log obstruction plus old depot/excavation failures. R60 Linux/Windows 201/201, 72,802 assets and 28 silent decodes, stage PASS; survey incomplete at inspection. R61 adds notebook-independent dusk woodland movement/stop trigger, loaded tree-gap gate, private footstep sequence and finite moving silhouette, tests and opt-out. No world writes or new generation rules. CI and actual encounter frequency/client/human quality pending. [R61](work/V2-04-R61.md).
+
+## 62. 2026-12-07 V2-04 Thicket physical woodland threat
+R61 Linux/Windows 202/202, 72,814 assets and 28 silent decodes, stage PASS; R60 survey 360 candidates/45 starts/42 signatures, three depot failures and excavation blockage. R62 adds an independent physical woodland pursuer armed by completed Forest Echo, quiet crouching and sight-loss evasion, bounded navigation and single warned strike, 21-bone original model/atlas/four animations and tests. No terrain, canonical actor or release changes. Integrated CI and connected human/client combat pending. [R62](work/V2-04-R62.md).
