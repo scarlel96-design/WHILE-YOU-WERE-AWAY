@@ -119,7 +119,11 @@ public final class RailWorldgenBatch {
                 }
                 if(type.equals("abandoned_excavation")){
                     String approach=!valid?"NO_START":RailWorldgenProbe.containsExcavationApproach(level,start)?"OPEN":"BLOCKED";
-                    if(valid&&(!physical||!approach.equals("OPEN")))RailWorldgenProbe.diagnoseExcavation(level,start);
+                    if(valid){
+                        // The approach probe has already loaded the bounded mouth chunks.
+                        RailWorldgenProbe.profileExcavation(level,start,region[0],region[1]);
+                        if(!physical||!approach.equals("OPEN"))RailWorldgenProbe.diagnoseExcavation(level,start);
+                    }
                     System.out.println("RAIL_BATCH_EXCAVATION_APPROACH seed="+level.getSeed()
                             +" region="+region[0]+","+region[1]+" status="+approach);
                 }

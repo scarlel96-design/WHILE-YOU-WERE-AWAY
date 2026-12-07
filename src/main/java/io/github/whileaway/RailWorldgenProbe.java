@@ -277,6 +277,44 @@ public final class RailWorldgenProbe {
         }
     }
 
+    /** Disposable survey only. Compare the exact final mouth columns with the original noise model.
+     * The difference alone cannot establish whether carving, surface rules or features caused it.
+     */
+    static void profileExcavation(ServerLevel level,StructureStart start,int rx,int rz){
+        var pieces=start.getPieces();
+        if(pieces.size()!=1)throw new IllegalStateException("Excavation profile requires one piece");
+        var box=pieces.getFirst().getBoundingBox();
+        int w=box.getXSpan(),d=box.getZSpan(),y=box.minY();
+        if(box.getYSpan()!=6||!((w==9&&d==11)||(w==11&&d==9)))
+            throw new IllegalStateException("Excavation profile requires original extent");
+        var generator=level.getChunkSource().getGenerator();
+        var random=level.getChunkSource().randomState();
+        for(int end:new int[]{-1,1})for(int side=-1;side<=1;side++)for(int step=1;step<=2;step++){
+            int x=w==9?box.minX()+4+side:end<0?box.minX()-step:box.maxX()+step;
+            int z=d==9?box.minZ()+4+side:end<0?box.minZ()-step:box.maxZ()+step;
+            if(level.getChunkSource().getChunkNow(x>>4,z>>4)==null)
+                throw new IllegalStateException("Excavation profile chunk unavailable");
+            var noise=generator.getBaseColumn(x,z,level,random);
+            var predicted=new StringBuilder();var actual=new StringBuilder();
+            for(int dy=-12;dy<=2;dy++){
+                int yy=y+dy;
+                if(yy<level.getMinBuildHeight()||yy>=level.getMaxBuildHeight()){
+                    predicted.append('X');actual.append('X');continue;
+                }
+                predicted.append(profileCell(noise.getBlock(yy)));
+                actual.append(profileCell(level.getBlockState(new BlockPos(x,yy,z))));
+            }
+            System.out.println("RAIL_BATCH_EXCAVATION_COLUMN seed="+level.getSeed()+" region="+rx+","+rz+
+                    " end="+end+" side="+side+" step="+step+" x="+x+" y="+y+" z="+z+
+                    " noise="+predicted+" final="+actual);
+        }
+    }
+    private static char profileCell(net.minecraft.world.level.block.state.BlockState s){
+        if(!s.getFluidState().isEmpty())return 'X';
+        if(s.isAir())return 'A';
+        return io.github.whileaway.content.DeepEchoSpace.rock(s)?'R':'X';
+    }
+
     /** Disposable survey only. Inspect the actual dry approach after full generation. */
     static boolean containsExcavationApproach(ServerLevel level,StructureStart start){
         for(var piece:start.getPieces()){
