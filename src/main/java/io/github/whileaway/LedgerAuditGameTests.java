@@ -49,8 +49,8 @@ public final class LedgerAuditGameTests {
             var t=tag.getCompound("whileawayLedgerAudit");t.putString("Checks","3");tag.put("whileawayLedgerAudit",t);
         });
         h.assertTrue(LedgerAudit.checks(book)==0,"malformed checks rejected");
-        h.assertTrue(RailSurveyKit.surveyTypes().size()==10&&RailSurveyKit.surveyTypes().containsAll(java.util.List.of(
-                "weather_station","post_sorting_office","lost_property_depot")),"new sites discoverable");
+        h.assertTrue(RailSurveyKit.surveyTypes().size()==11&&RailSurveyKit.surveyTypes().containsAll(java.util.List.of(
+                "weather_station","post_sorting_office","lost_property_depot","waterworks")),"new sites discoverable");
         h.succeed();
     }
 }

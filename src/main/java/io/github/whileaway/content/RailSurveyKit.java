@@ -93,6 +93,8 @@ public final class RailSurveyKit extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (WaterworksNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (LedgerAudit.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         if (LostPropertyNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
@@ -182,6 +184,7 @@ public final class RailSurveyKit extends Item {
             LostPropertyNotebook.summary(server,stack);
             FieldComparison.summary(server,stack);
             LedgerAudit.summary(server,stack);
+            WaterworksNotebook.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);
@@ -226,7 +229,7 @@ public final class RailSurveyKit extends Item {
     public static java.util.List<String> surveyTypes(){
         return java.util.List.of("rail_signal_office","rail_maintenance_passage","repeated_waiting_hall",
                 "observation_annex","return_shelter","abandoned_excavation","dispatch_archive",
-                "weather_station","post_sorting_office","lost_property_depot");
+                "weather_station","post_sorting_office","lost_property_depot","waterworks");
     }
 
     private record SurveyHit(int dx, int dz, long distanceSquared) {}

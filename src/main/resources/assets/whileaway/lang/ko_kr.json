@@ -302,5 +302,13 @@
   "story.whileaway.ledger.limit": "대조 완료: 수량 차이와 보관 건수는 같다. 그러나 동일한 물품이나 날짜를 확인할 식별자가 없다. 두 기록은 구분하고 가설은 미해결로 남겨 두자.",
   "story.whileaway.rail_survey.site.weather_station": "기상 관측소",
   "story.whileaway.rail_survey.site.post_sorting_office": "우편 분류소",
-  "story.whileaway.rail_survey.site.lost_property_depot": "유실물 보관소"
+  "story.whileaway.rail_survey.site.lost_property_depot": "유실물 보관소",
+  "story.whileaway.waterworks.inlet": "W-03 유입 수위: 06:20, 3단계.",
+  "story.whileaway.waterworks.outlet": "W-03 배출 수위: 06:20, 1단계.",
+  "story.whileaway.waterworks.incomplete": "용수 관리소의 두 기록이 필요하다.",
+  "story.whileaway.waterworks.repeat": "이미 수첩에 기록한 자료다.",
+  "story.whileaway.waterworks.hint": "물과 빈 유리병으로 유입 3단계와 배출 1단계를 재현하자. 조사 수첩으로 가마솥 하나를 확인하자.",
+  "story.whileaway.waterworks.levels": "현재 유입 수위: %s. 현재 배출 수위: %s.",
+  "story.whileaway.waterworks.reproduced": "W-03: 두 수위를 동시에 재현했다. 가능한 설정을 확인했지만 당시 수위 차이의 원인은 알 수 없다.",
+  "story.whileaway.rail_survey.site.waterworks": "용수 관리소"
 }

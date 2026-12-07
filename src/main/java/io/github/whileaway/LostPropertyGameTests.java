@@ -13,6 +13,22 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class LostPropertyGameTests {
     @GameTest(template="empty")
+    public static void protectedNaturalLogRetainsObstruction(GameTestHelper h){
+        var l=h.getLevel();var o=h.absolutePos(new BlockPos(2,1,2));
+        var s=new LostPropertyObservation.Site(o,0);
+        var pos=s.at(6,1,6);
+        for(int y=0;y<3;y++)l.setBlock(pos.above(y),Blocks.SPRUCE_LOG.defaultBlockState(),3);
+        var template=l.getStructureManager().get(WhileAway.id("lost_property_depot")).orElseThrow();
+        var settings=new StructurePlaceSettings().addProcessor(
+                new net.minecraft.world.level.levelgen.structure.templatesystem.ProtectedBlockProcessor(
+                net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,WhileAway.id("rail_site_protected"))));
+        h.assertTrue(template.placeInWorld(l,o,o,settings,l.getRandom(),Block.UPDATE_ALL),"protected placement");
+        for(int y=0;y<3;y++)h.assertTrue(l.getBlockState(pos.above(y)).is(Blocks.SPRUCE_LOG),"protected log retained");
+        var box=new BoundingBox(o.getX(),o.getY(),o.getZ(),o.getX()+12,o.getY()+7,o.getZ()+12);
+        h.assertTrue(LostPropertyObservation.inspect(l,box)==null,"strict signature refuses retained log");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void rotatedDepotThreeIndependentRecords(GameTestHelper h){
         var l=h.getLevel();var o=h.absolutePos(new BlockPos(15,1,2));
         var template=l.getStructureManager().get(WhileAway.id("lost_property_depot")).orElseThrow();

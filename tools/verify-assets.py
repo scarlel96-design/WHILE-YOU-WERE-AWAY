@@ -612,4 +612,22 @@ for suffix in ('counts','post_hint','hold_hint','post_check','hold_check','repea
     for lang in (ko,en):check(bool(lang.get('story.whileaway.ledger.'+suffix,'')),'ledger audit localization')
 for name in ('weather_station','post_sorting_office','lost_property_depot'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.'+name,'')),'survey localization')
+waterworks=readnbt(R/'data/whileaway/structure/waterworks.nbt')
+check(waterworks['size']==[11,8,11] and not waterworks['entities'],'waterworks extent')
+ww=station_cells(waterworks)
+check(len(ww)==968,'waterworks complete volume')
+for x in (4,5,6):
+    for z in range(11):
+        check(ww[x,0,z][0]['Name']=='minecraft:polished_andesite','waterworks route floor')
+        for y in (1,2,3):check(ww[x,y,z][0]['Name']=='minecraft:air','waterworks route clear')
+for p,lines in (((2,2,1),['W-03','용수 관리소','WATER','WORKS']),((1,2,3),['W-03','INLET 3','06:20','유입 3']),((9,2,7),['W-03','OUTLET 1','06:20','배출 1'])):
+    check(ww[p][0]['Name']=='minecraft:oak_wall_sign','waterworks sign')
+    check([json.loads(t)['text'] for t in ww[p][1]['front_text']['messages']]==lines,'waterworks exact record')
+for p,level in (((2,1,4),'1'),((8,1,6),'3')):
+    check(ww[p][0]['Name']=='minecraft:water_cauldron' and ww[p][0]['Properties']['level']==level,'waterworks initial levels')
+wpool=json.loads((R/'data/whileaway/worldgen/template_pool/waterworks.json').read_text())
+check(wpool['elements'][0]['element']['processors']=='whileaway:rail_sites','waterworks protection')
+for suffix in ('inlet','outlet','incomplete','repeat','hint','levels','reproduced'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.waterworks.'+suffix,'')),'waterworks text')
+for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.waterworks','')),'waterworks discovery')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

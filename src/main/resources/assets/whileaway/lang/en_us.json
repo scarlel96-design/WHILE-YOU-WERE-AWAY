@@ -302,5 +302,13 @@
   "story.whileaway.ledger.limit": "Audit complete: the numerical difference equals the holding count, but no shared item identifier or date establishes a link. Keep the two records separate; the hypothesis remains open.",
   "story.whileaway.rail_survey.site.weather_station": "Weather station",
   "story.whileaway.rail_survey.site.post_sorting_office": "Postal sorting office",
-  "story.whileaway.rail_survey.site.lost_property_depot": "Lost property depot"
+  "story.whileaway.rail_survey.site.lost_property_depot": "Lost property depot",
+  "story.whileaway.waterworks.inlet": "W-03 inlet: level 3 at 06:20.",
+  "story.whileaway.waterworks.outlet": "W-03 outlet: level 1 at 06:20.",
+  "story.whileaway.waterworks.incomplete": "Both waterworks records are needed.",
+  "story.whileaway.waterworks.repeat": "This record is already in the notebook.",
+  "story.whileaway.waterworks.hint": "Use water and empty glass bottles to reproduce inlet level 3 and outlet level 1. Check either vessel with the notebook.",
+  "story.whileaway.waterworks.levels": "Current inlet level: %s. Current outlet level: %s.",
+  "story.whileaway.waterworks.reproduced": "W-03: the two recorded levels were reproduced together. This verifies a possible configuration, not the cause of the original difference.",
+  "story.whileaway.rail_survey.site.waterworks": "Waterworks"
 }
