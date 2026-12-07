@@ -58,6 +58,29 @@ public final class RailSiteGameTests {
         h.assertTrue(h.getLevel().getBlockState(origin.offset(-6,1,7)).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT),"ordinary lever operates signal lamp");h.succeed();
     }
     @GameTest(template="empty")
+    public static void revisedPassagePreservesRotatedApproachAndLamp(GameTestHelper h){
+        var l=h.getLevel();var origin=h.absolutePos(new BlockPos(20,1,2));
+        var template=l.getStructureManager().get(WhileAway.id("rail_maintenance_passage_v2")).orElseThrow();
+        h.assertTrue(template.placeInWorld(l,origin,origin,new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),l.getRandom(),Block.UPDATE_ALL),"revised passage placed");
+        var box=new BoundingBox(origin.getX()-20,origin.getY(),origin.getZ(),origin.getX(),origin.getY()+8,origin.getZ()+16);
+        var site=PassageApproachEvents.inspect(l,box);
+        h.assertTrue(site!=null&&site.entrance().equals(origin.offset(-1,4,8))&&site.sign().equals(origin.offset(-12,1,10)),"original rotated geometry");
+        for(int[] step:new int[][]{{0,3},{1,3},{2,2},{3,1},{4,0},{5,0}})
+            for(int x=7;x<=9;x++){
+                var p=origin.offset(-step[0],step[1],x);
+                h.assertTrue(l.getBlockState(p).is(Blocks.STONE_BRICK_STAIRS)&&l.getBlockState(p.above()).isAir()&&l.getBlockState(p.above(2)).isAir(),"clear stair lanes");
+            }
+        var lamp=origin.offset(-8,1,10);var lever=origin.offset(-7,1,10);
+        var initial=RailLampObservation.inspect(l,lamp);
+        h.assertTrue(initial!=null&&!initial.lit(),"original lamp reading");
+        ((LeverBlock)Blocks.LEVER).pull(l.getBlockState(lever),l,lever,null);
+        var next=RailLampObservation.inspect(l,lamp);
+        h.assertTrue(next!=null&&next.lit(),"opposite lamp reading");
+        h.assertTrue(l.getBlockState(origin.offset(-8,3,8)).is(Blocks.STRIPPED_DARK_OAK_LOG),"new timber support");
+        h.assertTrue(l.getBlockState(origin.offset(-10,1,5)).isAir(),"side workshop entry");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void maintenancePassageProvidesStairsAndWorkSpace(GameTestHelper h){
         var origin=h.absolutePos(new BlockPos(1,1,1));
         var template=h.getLevel().getStructureManager().get(WhileAway.id("rail_maintenance_passage")).orElseThrow();

@@ -75,7 +75,7 @@ public final class ExcavationTerrain {
             var p=new Origin(x+dx,y,z+dz);
             if(!checked.add(p))continue;
             attempts++;
-            if(!mouthOpen(p.x(),p.y(),p.z(),width,depth,sample))continue;
+            if(!mouthSupported(p.x(),p.y(),p.z(),width,depth,sample))continue;
             var outcome=assess(p.x(),p.y(),p.z(),width,height,depth,chunkX,chunkZ,sample);
             if(outcome==Outcome.ACCEPTED){
                 if(biome.allows(p))return new Selection(p,outcome,attempts);
@@ -100,19 +100,31 @@ public final class ExcavationTerrain {
                 if(cell!=Cell.AIR&&cell!=Cell.ROCK)return Outcome.SUBSTRATE_REJECTED;
             }
         }
-        return mouthOpen(x,y,z,width,depth,sample)?Outcome.ACCEPTED:Outcome.ENTRANCE_REJECTED;
+        return mouthSupported(x,y,z,width,depth,sample)?Outcome.ACCEPTED:Outcome.ENTRANCE_REJECTED;
     }
 
-    /** Check the same external approach in noise columns or final survey blocks. */
+    /** Preserve the actual final-world survey contract: one rock floor layer. */
     public static boolean mouthOpen(int x,int y,int z,int width,int depth,Sample sample){
+        return mouthFits(x,y,z,width,depth,sample,1);
+    }
+
+    /** Generation-only risk guard: require three predicted rock layers under one mouth.
+     * Noise columns cannot establish final carver or decoration outcomes.
+     */
+    public static boolean mouthSupported(int x,int y,int z,int width,int depth,Sample sample){
+        return mouthFits(x,y,z,width,depth,sample,3);
+    }
+
+    private static boolean mouthFits(int x,int y,int z,int width,int depth,Sample sample,int rockLayers){
         if(!((width==9&&depth==11)||(width==11&&depth==9)))return false;
         for(int end:new int[]{-1,1}){
             boolean open=true;
             for(int side=-1;side<=1;side++)for(int f=1;f<=2;f++){
                 int px=width==9?x+4+side:x+(end<0?-f:width-1+f);
                 int pz=depth==9?z+4+side:z+(end<0?-f:depth-1+f);
-                if(open&&(sample.at(px,y,pz)!=Cell.ROCK||sample.at(px,y+1,pz)!=Cell.AIR
-                        ||sample.at(px,y+2,pz)!=Cell.AIR))open=false;
+                if(open&&(sample.at(px,y+1,pz)!=Cell.AIR||sample.at(px,y+2,pz)!=Cell.AIR))open=false;
+                for(int below=0;open&&below<rockLayers;below++)
+                    if(sample.at(px,y-below,pz)!=Cell.ROCK)open=false;
             }
             if(open)return true;
         }

@@ -94,6 +94,21 @@ class ExcavationTerrainTest {
         assertFalse(localBiomeSafe(p,11,9,(x,y,z)->!(x==-5&&y==-6&&z==-4)));
         assertFalse(localBiomeSafe(p,10,10,(x,y,z)->{fail("invalid footprint sampled");return true;}));
     }
+    @Test void generationRequiresMoreSupportWithoutChangingFinalApproachContract(){
+        Sample thin=(x,y,z)->z>=11&&y==-26?Cell.AIR:normal(x,y,z);
+        assertTrue(mouthOpen(0,-24,0,9,11,thin));
+        assertFalse(mouthSupported(0,-24,0,9,11,thin));
+        assertEquals(Outcome.ENTRANCE_REJECTED,assess(0,-24,0,9,6,11,0,0,thin));
+        assertTrue(mouthSupported(0,-24,0,9,11,this::normal));
+        Sample rotated=(x,y,z)->x<0&&y>=-23&&y<=-22?Cell.AIR:
+                x<0&&y==-25?Cell.OTHER:Cell.ROCK;
+        assertTrue(mouthOpen(0,-24,0,11,9,rotated));
+        assertFalse(mouthSupported(0,-24,0,11,9,rotated));
+        Sample alternate=(x,y,z)->(z>=11||z<0)&&y>=-23&&y<=-22?Cell.AIR:
+                z>=11&&y==-26?Cell.AIR:Cell.ROCK;
+        assertTrue(mouthSupported(0,-24,0,9,11,alternate));
+        assertEquals(Outcome.ACCEPTED,assess(0,-24,0,9,6,11,0,0,alternate));
+    }
     @Test void cartSoundStartsOnceAtMovementOnset(){
         int starts=0;
         for(int t=-1;t<=ExcavationCartLogic.LIMIT;t++)if(ExcavationCartLogic.soundStarts(t))starts++;

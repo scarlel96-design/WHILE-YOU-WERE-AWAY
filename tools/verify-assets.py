@@ -91,6 +91,39 @@ for name,extent in [('rail_signal_office',[19,10,17]),('rail_maintenance_passage
         check(0<=b['state']<len(site['palette']),'rail site palette')
     check(not site['entities'],'no actor embedded in optional structure')
     check(not any(p['Name'] in ['whileaway:station_anchor','whileaway:signal_relay'] for p in site['palette']),'optional site cannot impersonate story station')
+pass_old=readnbt(R/'data/whileaway/structure/rail_maintenance_passage.nbt')
+pass_rev=readnbt(R/'data/whileaway/structure/rail_maintenance_passage_v2.nbt')
+check(pass_rev['size']==pass_old['size']==[17,9,21] and not pass_rev['entities'],'passage revision extent')
+def passage_cells(root):
+    result={}
+    for b in root['blocks']:
+        p=tuple(b['pos'])
+        check(all(0<=p[i]<root['size'][i] for i in range(3)),'passage bounds')
+        check(p not in result and 0<=b['state']<len(root['palette']),'passage unique cell')
+        result[p]=(root['palette'][b['state']],b.get('nbt'))
+    return result
+po=passage_cells(pass_old);pr=passage_cells(pass_rev)
+for p,v in po.items():
+    if v[0]['Name'] in ('minecraft:stone_brick_stairs','minecraft:rail','minecraft:coal_ore','minecraft:weathered_copper_bulb','minecraft:lever','minecraft:crafting_table','minecraft:barrel','minecraft:lantern'):
+        check(pr[p]==v,'passage original fixture')
+p=(10,1,12)
+check(pr[p][0]==po[p][0],'passage original sign state')
+check([json.loads(t) for t in pr[p][1]['front_text']['messages']]==[json.loads(t) for t in po[p][1]['front_text']['messages']],'passage exact sign text')
+for z,y in ((0,3),(1,3),(2,2),(3,1),(4,0),(5,0)):
+    for x in (7,8,9):
+        for up in (1,2):
+            check(pr[x,y+up,z][0]['Name']=='minecraft:air','passage stair headroom')
+for z in range(6,17):
+    for x in (7,8,9):
+        for y in (0,1,2):
+            check(pr[x,y,z]==po[x,y,z],'passage central route unchanged')
+for z in (10,11):
+    for x in (4,5,6):
+        for y in (1,2):
+            check(pr[x,y,z][0]['Name']=='minecraft:air','passage workshop access')
+ppool=json.loads((R/'data/whileaway/worldgen/template_pool/rail_maintenance_passage.json').read_text())
+check(ppool['elements'][0]['element']['location']=='whileaway:rail_maintenance_passage_v2','passage new starts')
+check(ppool['elements'][0]['element']['processors']=='whileaway:rail_sites','passage protection')
 office_old=readnbt(R/'data/whileaway/structure/rail_signal_office.nbt')
 office_rev=readnbt(R/'data/whileaway/structure/rail_signal_office_v2.nbt')
 check(office_rev['size']==office_old['size']==[19,10,17] and not office_rev['entities'],'office revision extent')
