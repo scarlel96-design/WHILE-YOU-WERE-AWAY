@@ -26,6 +26,7 @@ public final class MusterNotebook {
     public static boolean record(ItemStack b,MusterObservation.Site s,int fact){
         if(!b.is(WhileAway.RAIL_SURVEY_KIT.get())||s==null||s.turns()<0||s.turns()>3||(fact!=1&&fact!=2&&fact!=4))return false;
         int before=flags(b,s),after=before|fact;if(before==after)return false;
+        EvacuationAudit.invalidate(b);
         CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
             var t=new CompoundTag();t.putLong("Origin",s.origin().asLong());t.putInt("Rotation",s.turns());t.putInt("Flags",after);tag.put(KEY,t);
         });return true;

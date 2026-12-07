@@ -397,5 +397,12 @@
   "story.whileaway.muster_echo.approach": "A dry scuff travels down the empty aisle.",
   "story.whileaway.muster_echo.reply": "The far threshold answers. The sound comes back against the marked route.",
   "story.whileaway.muster_echo.silence": "The aisle falls quiet, but no one has crossed it.",
-  "story.whileaway.muster_echo.record": "E-02: a private route anomaly was observed. Its sounds and traces do not identify people, establish a head count or prove the sequence of the evacuation."
+  "story.whileaway.muster_echo.record": "E-02: a private route anomaly was observed. Its sounds and traces do not identify people, establish a head count or prove the sequence of the evacuation.",
+  "story.whileaway.evac_audit.meal_hint": "Return to the K-04 distribution-closure sign. Crouch and use the survey kit to verify the original record and seating.",
+  "story.whileaway.evac_audit.route_hint": "Return to the E-02 departure-count sign. Crouch and use the survey kit to verify the original record and marked passage.",
+  "story.whileaway.evac_audit.meal": "K-04, batch D4: 12 portions prepared, 7 issued. 5 are not accounted for by the issue count. Service closed at 18:40.",
+  "story.whileaway.evac_audit.route": "E-02, batch E2: 9 admissions, 6 departures. 3 are not accounted for by the departure count. Assembly opened at 18:35.",
+  "story.whileaway.evac_audit.repeat": "This original source has already been rechecked.",
+  "story.whileaway.evac_audit.limit": "The clock values differ by five minutes. The dates are unknown. Portions and admissions measure different things. Do not combine the differences or treat them as missing people.",
+  "story.whileaway.evac_audit.question": "Look for independent destination or transfer evidence. Neither record establishes where anyone went."
 }

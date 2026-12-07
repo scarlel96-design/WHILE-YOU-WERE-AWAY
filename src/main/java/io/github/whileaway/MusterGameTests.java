@@ -46,8 +46,17 @@ public final class MusterGameTests {
             var t=tag.getCompound("whileawayCommunalKitchen");t.putBoolean("Compared",true);tag.put("whileawayCommunalKitchen",t);
         });
         h.assertTrue(MusterNotebook.hasIndependentKitchen(b),"independent records permit comparison");
+        var pair=EvacuationAudit.pair(b);
+        h.assertTrue(pair!=null&&EvacuationAudit.checks(b)==0,"two sources without rechecks");
+        h.assertTrue(!EvacuationAudit.recheck(l,b,pair,EvacuationAudit.ROUTE,s.second()),"wrong sign");
+        l.setBlock(marker,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!EvacuationAudit.recheck(l,b,pair,EvacuationAudit.ROUTE,s.third()),"changed route refused");
+        l.setBlock(marker,Blocks.YELLOW_TERRACOTTA.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(EvacuationAudit.recheck(l,b,pair,EvacuationAudit.ROUTE,s.third())&&EvacuationAudit.checks(b.copy())==2,"real route recheck");
+        h.assertTrue(!EvacuationAudit.recheck(l,b,pair,EvacuationAudit.ROUTE,s.third()),"no duplicate");
         MusterNotebook.record(b,new MusterObservation.Site(o.offset(256,0,0),0),1);
         h.assertTrue(MusterNotebook.completed(b)==null&&!MusterNotebook.echoed(b,s)&&!MusterNotebook.hasIndependentKitchen(b)&&KitchenNotebook.compared(b,k),"source replacement retains meal");
+        h.assertTrue(EvacuationAudit.checks(b)==0&&!b.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().contains("whileawayEvacuationAudit"),"route replacement clears audit");
         CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
             var t=tag.getCompound("whileawayMusterPoint");t.putString("Flags","7");tag.put("whileawayMusterPoint",t);
         });

@@ -95,6 +95,8 @@ public final class RailSurveyKit extends Item {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
         if (ShadowComparison.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
+        if (EvacuationAudit.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (MusterNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         if (KitchenNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
@@ -193,6 +195,7 @@ public final class RailSurveyKit extends Item {
             WaterworksNotebook.summary(server,stack);
             KitchenNotebook.summary(server,stack);
             MusterNotebook.summary(server,stack);
+            EvacuationAudit.summary(server,stack);
             WoodlandTrace.collect(server,stack);
             WoodlandTrace.summary(server,stack);
             io.github.whileaway.HomeEchoEvents.collect(server,stack);

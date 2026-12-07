@@ -725,4 +725,6 @@ for suffix in ('fact0','fact1','fact2','more','hint','limit','kitchen_compare'):
 for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.muster_point','')),'muster discovery')
 for suffix in ('hint','unavailable','begin','approach','reply','silence','record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.muster_echo.'+suffix,'')),'muster echo text')
+for suffix in ('meal_hint','route_hint','meal','route','repeat','limit','question'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.evac_audit.'+suffix,'')),'evacuation audit text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

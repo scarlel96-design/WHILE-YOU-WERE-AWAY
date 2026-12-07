@@ -44,7 +44,24 @@ public final class KitchenGameTests {
         l.setBlock(table.above(),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
         h.assertTrue(KitchenNotebook.recordEcho(l,b,s)&&KitchenNotebook.echoed(b.copy(),s),"typed echo receipt");
         h.assertTrue(!KitchenNotebook.recordEcho(l,b,s)&&KitchenNotebook.compared(b,s),"no replay or comparison loss");
+        // Synthetic remote E-02 receipt. Only the local kitchen is physically tested here.
+        var m=new MusterObservation.Site(o.offset(128,0,0),0);
+        MusterNotebook.record(b,m,1);MusterNotebook.record(b,m,2);MusterNotebook.record(b,m,4);
+        CustomData.update(DataComponents.CUSTOM_DATA,b,t->{var e=t.getCompound("whileawayMusterPoint");e.putInt("Checks",3);t.put("whileawayMusterPoint",e);});
+        var pair=EvacuationAudit.pair(b);
+        h.assertTrue(pair!=null&&!EvacuationAudit.recheck(l,b,pair,EvacuationAudit.MEAL,s.second()),"wrong meal sign");
+        l.setBlock(seat,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!EvacuationAudit.recheck(l,b,pair,EvacuationAudit.MEAL,s.third()),"changed furniture refused");
+        l.setBlock(seat,original,Block.UPDATE_ALL);
+        h.assertTrue(EvacuationAudit.recheck(l,b,pair,EvacuationAudit.MEAL,s.third())&&EvacuationAudit.checks(b.copy())==1,"real meal recheck");
+        h.assertTrue(!EvacuationAudit.recheck(l,b,pair,EvacuationAudit.MEAL,s.third()),"no duplicate");
+        // Simulate the second receipt for serialization tests, not physical route evidence.
+        CustomData.update(DataComponents.CUSTOM_DATA,b,t->{var e=t.getCompound("whileawayEvacuationAudit");e.putInt("Checks",3);t.put("whileawayEvacuationAudit",e);});
+        h.assertTrue(EvacuationAudit.checks(b.copy())==3,"both typed receipts");
+        CustomData.update(DataComponents.CUSTOM_DATA,b,t->{var e=t.getCompound("whileawayEvacuationAudit");e.putString("Checks","3");t.put("whileawayEvacuationAudit",e);});
+        h.assertTrue(EvacuationAudit.checks(b)==0,"bad audit type");
         KitchenNotebook.record(b,new KitchenObservation.Site(o.offset(256,0,0),0),1);
+        h.assertTrue(!b.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().contains("whileawayEvacuationAudit")&&MusterNotebook.completed(b).equals(m),"meal replacement clears audit but retains route");
         h.assertTrue(!KitchenNotebook.compared(b,s)&&!KitchenNotebook.echoed(b,s)&&PostNotebook.completed(b).equals(post),"source reset retains other notes");
         CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
             var t=tag.getCompound("whileawayCommunalKitchen");t.putString("Flags","7");tag.put("whileawayCommunalKitchen",t);
