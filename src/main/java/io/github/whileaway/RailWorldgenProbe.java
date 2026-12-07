@@ -88,6 +88,31 @@ public final class RailWorldgenProbe {
         return scanned;
     }
 
+    /** Survey exact story object coordinates in each possible station rotation. */
+    static boolean containsStationStoryObjects(ServerLevel level,StructureStart start){
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            if(box.getXSpan()!=19||box.getYSpan()!=10||box.getZSpan()!=19)continue;
+            for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)
+                for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)level.getChunk(x,z);
+            for(int turn=0;turn<4;turn++){
+                var origin=new BlockPos(turn==1||turn==2?box.maxX():box.minX(),box.minY(),
+                        turn==2||turn==3?box.maxZ():box.minZ());
+                int[][] offsets={{6,9},{8,6},{3,6},{3,11},{8,13}};
+                String[] ids={"station_anchor","signal_relay","warning_note","evacuation_note","personal_note"};
+                boolean matches=true;
+                for(int i=0;i<offsets.length;i++){
+                    int x=offsets[i][0],z=offsets[i][1];
+                    var p=switch(turn){case 1->origin.offset(-z,1,x);case 2->origin.offset(-x,1,-z);case 3->origin.offset(z,1,-x);default->origin.offset(x,1,z);};
+                    var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock());
+                    if(!id.equals(WhileAway.id(ids[i]))||(i==0&&!(level.getBlockEntity(p) instanceof io.github.whileaway.content.StationEntity))){matches=false;break;}
+                }
+                if(matches)return true;
+            }
+        }
+        return false;
+    }
+
     static boolean containsBeam(ServerLevel level, StructureStart start) {
         for (var piece : start.getPieces()) {
             var box = piece.getBoundingBox();

@@ -22,7 +22,7 @@ public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
     private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},
             {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
-    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation"};
+    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station"};
 
     @SubscribeEvent
     public void started(ServerStartedEvent event) throws IOException {
@@ -45,7 +45,7 @@ public final class RailWorldgenBatch {
         Files.delete(expected.resolve(".rail-batch"));
         try {
             survey(server.overworld());
-            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (3*REGIONS.length+3*ANNEX_REGIONS.length));
+            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (4*REGIONS.length+3*ANNEX_REGIONS.length));
         } finally {
             // Request normal shutdown and saving. Never halt the JVM.
             server.halt(false);
@@ -85,7 +85,15 @@ public final class RailWorldgenBatch {
                 if(target instanceof RailSiteStructure rail)layoutOutcome=rail.diagnosticOutcome(context);
                 else if(target instanceof io.github.whileaway.content.ExcavationStructure excavation)
                     layoutOutcome=excavation.diagnosticOutcome(context);
-                else throw new IllegalStateException("Unexpected structure class");
+                else if(type.equals("abandoned_station")&&target instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure station){
+                    var point=station.findGenerationPoint(context);
+                    if(point.isEmpty())layoutOutcome="LAYOUT_EMPTY";
+                    else{
+                        var p=point.orElseThrow().position();
+                        var biome=generator.getBiomeSource().getNoiseBiome(p.getX()>>2,p.getY()>>2,p.getZ()>>2,context.randomState().sampler());
+                        layoutOutcome=context.validBiome().test(biome)?"ACCEPTED":"BIOME_REJECTED";
+                    }
+                }else throw new IllegalStateException("Unexpected structure class");
                 long replayNanos=System.nanoTime()-replayStart;
                 long generationStart=System.nanoTime();
                 // Request a FULL chunk from the real Overworld generator.
@@ -104,6 +112,7 @@ public final class RailWorldgenBatch {
                         case "observation_annex" -> RailWorldgenProbe.containsObservationAnnex(level,start);
                         case "return_shelter" -> RailWorldgenProbe.containsReturnShelter(level,start);
                         case "abandoned_excavation" -> RailWorldgenProbe.containsExcavation(level,start);
+                        case "abandoned_station" -> RailWorldgenProbe.containsStationStoryObjects(level,start);
                         default -> throw new IllegalStateException("Unexpected survey type");
                     };
                 }

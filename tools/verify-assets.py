@@ -74,6 +74,31 @@ for b in station['blocks']:
 for p,name in [((6,1,9),'station_anchor'),((8,1,6),'signal_relay'),((3,1,6),'warning_note'),((3,1,11),'evacuation_note'),((8,1,13),'personal_note')]:
     check(placed[p]=='whileaway:'+name,'story object '+name)
 for p in [(5,1,3),(6,1,3),(5,2,3),(6,2,3)]:check(placed[p]=='minecraft:air','entry is open')
+station_rev=readnbt(R/'data/whileaway/structure/abandoned_station_v2.nbt')
+check(station_rev['size']==station['size']==[19,10,19] and not station_rev['entities'],'station revision extent')
+def station_cells(root):
+    result={}
+    for b in root['blocks']:
+        p=tuple(b['pos'])
+        check(all(0<=p[i]<root['size'][i] for i in range(3)),'station revision bounds')
+        check(p not in result and 0<=b['state']<len(root['palette']),'station revision unique cell')
+        result[p]=(root['palette'][b['state']],b.get('nbt'))
+    return result
+so=station_cells(station);sr=station_cells(station_rev)
+for p,v in so.items():
+    if v[0]['Name'].startswith('whileaway:') or v[0]['Name'] in ('minecraft:rail','minecraft:chest','minecraft:barrel','minecraft:crafting_table','minecraft:lantern'):
+        check(sr[p]==v,'station original fixture and NBT')
+for x in (5,6):
+    for y in (1,2,3):
+        check(sr[x,y,3][0]['Name']=='minecraft:air','station entrance')
+for z in range(19):
+    for x in (14,16):
+        for y in (2,3):
+            check(sr[x,y,z][0]['Name']=='minecraft:air','station rail clearance')
+check(all(p in so for p,v in sr.items() if v[0]['Name']=='minecraft:air'),'station no new explicit air positions')
+spool=json.loads((R/'data/whileaway/worldgen/template_pool/station.json').read_text())
+check(spool['elements'][0]['element']['location']=='whileaway:abandoned_station_v2','station new starts')
+check(spool['elements'][0]['element']['processors']=='whileaway:rail_sites','station added protected processor')
 geo=json.loads((R/'assets/whileaway/geo/wayfarer.geo.json').read_text())['minecraft:geometry'][0]
 bones={b['name'] for b in geo['bones']}
 for b in geo['bones']:check(not b.get('parent') or b['parent'] in bones,'bone parent')
