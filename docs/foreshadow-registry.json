@@ -91,7 +91,7 @@
       "first_exposure": "R64 Familiar Threshold private door sounds, then R65 Home Echo after a fresh return",
       "likely_initial_interpretation": "A familiar doorway occupies an impossible position; possible memory or spatial anomaly",
       "actual_meaning": "Only the resemblance to the current doorway is established. Historical cause, continuity correction and memory interpretation remain open.",
-      "reinforcement": "Optional notebook record after R65; later comparison with independently authored past-memory evidence planned",
+      "reinforcement": "R65 optional notebook record; R66 comparison with recollected opening gate, kept distinct from historical evidence.",
       "related_npcs": [],
       "related_places": [
         "player_current_home_candidate"
@@ -128,7 +128,55 @@
       ],
       "evidence": [
         "docs/work/V2-04-R64.md",
-        "docs/work/V2-04-R65.md"
+        "docs/work/V2-04-R65.md",
+        "docs/work/V2-04-R66.md"
+      ]
+    },
+    {
+      "id": "B_OPENING_GATE_GAP",
+      "tier": "B",
+      "first_chapter": "opening",
+      "first_exposure": "OpeningEvents: rail, sealed iron-bar passage, missing interval, distant warning",
+      "likely_initial_interpretation": "Interrupted memory of passing a closed route",
+      "actual_meaning": "A gap in presented memory and a warning to continue are established; chronology, identity and historical cause remain open.",
+      "reinforcement": "R66 private recollection at completed dispatch archive; optional R65 doorway comparison",
+      "related_npcs": [],
+      "related_places": [
+        "memory_route",
+        "dispatch_archive"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [],
+      "related_endings": [],
+      "payoff_timing": "planned later Player Past investigation",
+      "payoff_method": "Compare independent historical evidence; do not infer occupation, identity or single cause from the recollection",
+      "post_payoff_change": "planned",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R66.md"
       ]
     }
   ]

@@ -32,6 +32,12 @@ public final class DispatchGameTests {
         h.assertTrue(DispatchObservation.matches(l,s),"actual departure lamp on");
         h.assertTrue(DispatchNotebook.compare(book,s,DispatchObservation.matches(l,s)),"comparison");
         h.assertTrue(!DispatchNotebook.compare(book,s,true),"no repeated comparison");
+        h.assertTrue(io.github.whileaway.content.MemoryFragmentSpace.clear(l,s,p->true),"authored rotated memory volume");
+        h.assertTrue(!io.github.whileaway.content.MemoryFragmentSpace.clear(l,s,p->!p.equals(s.at(5,3,6))),"unloaded cell rejected");
+        l.setBlock(s.at(5,3,6),Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!io.github.whileaway.content.MemoryFragmentSpace.clear(l,s,p->true)&&l.getBlockState(s.at(5,3,6)).is(Blocks.BRICKS),"side obstruction preserved");
+        l.setBlock(s.at(5,3,6),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(io.github.whileaway.content.MemoryFragmentSpace.clear(l,s,p->true),"restored volume");
         l.setBlock(s.at(6,1,6),Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
         h.assertTrue(DispatchObservation.inspect(l,box)==null,"blocked route rejected");
         h.assertTrue(l.getBlockState(s.at(6,1,6)).is(Blocks.BRICKS),"player block preserved");
