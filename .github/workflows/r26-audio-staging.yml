@@ -15,7 +15,6 @@ jobs:
       - name: Generate and decode original assets without playback
         run: |
           python -m pip install numpy==2.3.5 soundfile==0.13.1
-          ffmpeg -version
           python tools/generate-r26-audio.py r26-staging
           python - <<'PY'
           from pathlib import Path

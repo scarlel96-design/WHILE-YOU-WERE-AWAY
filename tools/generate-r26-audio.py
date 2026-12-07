@@ -1,5 +1,5 @@
 """Original positional horror cues. No playback or automatic shipped-asset writes."""
-import argparse, io, subprocess
+import argparse, io
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -28,8 +28,8 @@ def synth(name):
         n=round(delay*RATE); y[n:]+=gain*dry[:-n]
     y*=np.minimum(1,t/.035)*np.minimum(1,(d-t)/.16)
     y*=.66/max(np.max(np.abs(y)),1e-9)
-    wav=io.BytesIO(); sf.write(wav,y,RATE,format='WAV',subtype='PCM_16')
-    return subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-i','pipe:0','-c:a','libvorbis','-q:a','1','-f','ogg','pipe:1'],input=wav.getvalue(),capture_output=True,check=True).stdout
+    ogg=io.BytesIO(); sf.write(ogg,y,RATE,format='OGG',subtype='VORBIS')
+    return ogg.getvalue()
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('output',type=Path); a=p.parse_args(); a.output.mkdir(parents=True,exist_ok=True)
     for name in DURATIONS:
