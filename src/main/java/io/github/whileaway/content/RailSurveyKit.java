@@ -97,6 +97,8 @@ public final class RailSurveyKit extends Item {
             return InteractionResult.SUCCESS;
         if (EvacuationAudit.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
+        if (TransferNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (MusterNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         if (KitchenNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
@@ -196,6 +198,7 @@ public final class RailSurveyKit extends Item {
             KitchenNotebook.summary(server,stack);
             MusterNotebook.summary(server,stack);
             EvacuationAudit.summary(server,stack);
+            TransferNotebook.summary(server,stack);
             WoodlandTrace.collect(server,stack);
             WoodlandTrace.summary(server,stack);
             io.github.whileaway.HomeEchoEvents.collect(server,stack);
@@ -248,7 +251,7 @@ public final class RailSurveyKit extends Item {
     public static java.util.List<String> surveyTypes(){
         return java.util.List.of("rail_signal_office","rail_maintenance_passage","repeated_waiting_hall",
                 "observation_annex","return_shelter","abandoned_excavation","dispatch_archive",
-                "weather_station","post_sorting_office","lost_property_depot","waterworks","communal_kitchen","muster_point");
+                "weather_station","post_sorting_office","lost_property_depot","waterworks","communal_kitchen","muster_point","transfer_station");
     }
 
     private record SurveyHit(int dx, int dz, long distanceSquared) {}

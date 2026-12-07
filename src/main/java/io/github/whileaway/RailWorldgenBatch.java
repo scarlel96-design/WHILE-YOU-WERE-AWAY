@@ -22,7 +22,7 @@ public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
     private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},
             {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
-    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive", "weather_station", "post_sorting_office", "lost_property_depot", "waterworks", "communal_kitchen", "muster_point"};
+    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive", "weather_station", "post_sorting_office", "lost_property_depot", "waterworks", "communal_kitchen", "muster_point","transfer_station"};
 
     @SubscribeEvent
     public void started(ServerStartedEvent event) throws IOException {
@@ -73,7 +73,7 @@ public final class RailWorldgenBatch {
             }
             if (placement == null) throw new IllegalStateException("Missing structure set: " + type);
             var visited = new HashSet<Long>();
-            for (int[] region : (type.equals("observation_annex")||type.equals("rail_signal_office")||type.equals("abandoned_excavation")||type.equals("dispatch_archive")||type.equals("weather_station")||type.equals("post_sorting_office")||type.equals("lost_property_depot")||type.equals("waterworks")||type.equals("communal_kitchen")||type.equals("muster_point")) ? ANNEX_REGIONS : REGIONS) {
+            for (int[] region : (type.equals("observation_annex")||type.equals("rail_signal_office")||type.equals("abandoned_excavation")||type.equals("dispatch_archive")||type.equals("weather_station")||type.equals("post_sorting_office")||type.equals("lost_property_depot")||type.equals("waterworks")||type.equals("communal_kitchen")||type.equals("muster_point")||type.equals("transfer_station")) ? ANNEX_REGIONS : REGIONS) {
                 var candidate = placement.getPotentialStructureChunk(level.getSeed(),
                         region[0] * placement.spacing(), region[1] * placement.spacing());
                 if (!visited.add(candidate.toLong())) throw new IllegalStateException("Duplicate candidate");
@@ -125,6 +125,7 @@ public final class RailWorldgenBatch {
                         case "waterworks" -> RailWorldgenProbe.containsWaterworks(level,start);
                         case "communal_kitchen" -> RailWorldgenProbe.containsKitchen(level,start);
                         case "muster_point" -> RailWorldgenProbe.containsMuster(level,start);
+                        case "transfer_station" -> RailWorldgenProbe.containsTransfer(level,start);
                         default -> throw new IllegalStateException("Unexpected survey type");
                     };
                 }

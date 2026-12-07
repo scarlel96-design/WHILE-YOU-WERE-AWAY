@@ -404,5 +404,13 @@
   "story.whileaway.evac_audit.route": "E-02, batch E2: 9 admissions, 6 departures. 3 are not accounted for by the departure count. Assembly opened at 18:35.",
   "story.whileaway.evac_audit.repeat": "This original source has already been rechecked.",
   "story.whileaway.evac_audit.limit": "The clock values differ by five minutes. The dates are unknown. Portions and admissions measure different things. Do not combine the differences or treat them as missing people.",
-  "story.whileaway.evac_audit.question": "Look for independent destination or transfer evidence. Neither record establishes where anyone went."
+  "story.whileaway.evac_audit.question": "Look for independent destination or transfer evidence. Neither record establishes where anyone went.",
+  "story.whileaway.transfer.intake": "T-05: route B, four transfer entries.",
+  "story.whileaway.transfer.hold": "T-05, batch T5: two on hold.",
+  "story.whileaway.transfer.destination": "T-05, batch T5: destination field unset.",
+  "story.whileaway.transfer.more": "Read the remaining transfer records.",
+  "story.whileaway.transfer.hint": "Inspect the two blue route markers beside the aisle.",
+  "story.whileaway.transfer.limit": "The current passage and both markers are intact. The intake and hold fields do not establish a common population, date or destination.",
+  "story.whileaway.transfer.compare": "E-02 and T-05 both mention route B. E2 and T5 are distinct record identifiers. No transfer link or destination is authenticated.",
+  "story.whileaway.rail_survey.site.transfer_station": "Transfer office"
 }

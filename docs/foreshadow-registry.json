@@ -335,7 +335,7 @@
       "first_exposure": "E-02 muster point: OPEN 18:35 ROUTE B; E2 ENTRY 9 and EXIT 6",
       "likely_initial_interpretation": "An assembly procedure was opened and departure records do not account for every admission",
       "actual_meaning": "Three admissions are not matched by the recorded departure count. Present marked route is verifiable; historical date, persons, destination and reason remain open.",
-      "reinforcement": "Inspect both physical route markers, optional K-04 comparison of independent records with a five-minute clock difference but unknown dates. R74: independent exact-source rechecks on both closure signs, with intact local geometry and source-bound receipt. Distinguish portions from admissions; no common date or destination established.",
+      "reinforcement": "Inspect both physical route markers, optional K-04 comparison of independent records with a five-minute clock difference but unknown dates. R74: independent exact-source rechecks on both closure signs, with intact local geometry and source-bound receipt. Distinguish portions from admissions; no common date or destination established. R75: independent T-05 route B reference with unknown destination; no authenticated transfer link.",
       "related_npcs": [],
       "related_places": [
         "muster_point",
@@ -375,7 +375,8 @@
       ],
       "evidence": [
         "docs/work/V2-04-R72.md",
-        "docs/work/V2-04-R74.md"
+        "docs/work/V2-04-R74.md",
+        "docs/work/V2-04-R75.md"
       ]
     }
   ]

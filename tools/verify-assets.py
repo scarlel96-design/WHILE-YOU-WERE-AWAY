@@ -727,4 +727,21 @@ for suffix in ('hint','unavailable','begin','approach','reply','silence','record
     for lang in (ko,en):check(bool(lang.get('story.whileaway.muster_echo.'+suffix,'')),'muster echo text')
 for suffix in ('meal_hint','route_hint','meal','route','repeat','limit','question'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.evac_audit.'+suffix,'')),'evacuation audit text')
+transfer=readnbt(R/'data/whileaway/structure/transfer_station.nbt')
+tcells=station_cells(transfer)
+check(transfer['size']==[15,9,13] and len(tcells)==1755 and not transfer['entities'],'transfer extent')
+for x in (6,7,8):
+    for z in range(13):
+        check(tcells[x,0,z][0]['Name']=='minecraft:polished_andesite','transfer floor')
+        for y in (1,2,3):check(tcells[x,y,z][0]['Name']=='minecraft:air','transfer aisle')
+for p,lines in (((3,2,1),['T-05','인계 연락소','TRANSFER','OFFICE']),((1,2,4),['T-05','ROUTE B','INTAKE 4','인계 4']),((13,2,5),['T-05','BATCH T5','HOLD 2','보류 2']),((1,2,10),['T-05','BATCH T5','DEST UNSET','목적지 미기입'])):
+    check(tcells[p][0]['Name']=='minecraft:oak_wall_sign','transfer sign')
+    check([json.loads(t)['text'] for t in tcells[p][1]['front_text']['messages']]==lines,'transfer exact record')
+for x in (5,9):
+    for z in (2,10):check(tcells[x,1,z][0]['Name']=='minecraft:blue_terracotta','transfer markers')
+pool=json.loads((R/'data/whileaway/worldgen/template_pool/transfer_station.json').read_text())
+check(pool['elements'][0]['element']['processors']=='whileaway:rail_sites','transfer protection')
+for suffix in ('intake','hold','destination','more','hint','limit','compare'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.transfer.'+suffix,'')),'transfer text')
+for data in (ko,en):check(bool(data.get('story.whileaway.rail_survey.site.transfer_station','')),'transfer discovery')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
