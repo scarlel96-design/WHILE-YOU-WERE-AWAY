@@ -183,6 +183,32 @@ for x in (3,4,5):
             check(shelter_blocks[x,y,z][0]['Name']=='minecraft:air','shelter exits open')
 for z in (2,5,8):
     check(shelter_blocks[4,4,z][0]['Name']=='minecraft:sea_lantern','shelter lighting')
+revision=readnbt(R/'data/whileaway/structure/return_shelter_v2.nbt')
+check(revision['size']==[9,8,11] and not revision['entities'],'revised shelter extent and no entities')
+rev={}
+for b in revision['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<revision['size'][i] for i in range(3)),'revised shelter bounds')
+    check(p not in rev and 0<=b['state']<len(revision['palette']),'revised shelter unique valid cell')
+    rev[p]=(revision['palette'][b['state']],b.get('nbt'))
+check(len(rev)==792,'revised shelter complete volume')
+for p in ((2,2,1),(1,2,7),(7,2,7),(1,1,2),(7,1,2)):
+    check(rev[p]==shelter_blocks[p],'revision preserves record or workstation')
+for p in ((1,1,4),(7,1,4)):
+    check(rev[p][0]['Name']=='minecraft:barrel' and rev[p][1] is None,'revision empty barrel')
+for z in range(11):
+    check(rev[4,0,z][0]['Name']=='minecraft:polished_andesite','revision floor')
+    for x in (3,4,5):
+        for y in (1,2,3):
+            check(rev[x,y,z][0]['Name']=='minecraft:air','revision open passage')
+    for x in range(9):
+        y=4+min(x,8-x,3)
+        check(rev[x,y,z][0]['Name']!='minecraft:air','revision roof coverage')
+for z in (2,5,8):
+    check(rev[4,4,z][0]['Name']=='minecraft:sea_lantern','revision beam light')
+pool=json.loads((R/'data/whileaway/worldgen/template_pool/return_shelter.json').read_text())
+check(pool['elements'][0]['element']['location']=='whileaway:return_shelter_v2','revision selected for new starts')
+check(pool['elements'][0]['element']['processors']=='whileaway:rail_sites','revision protection retained')
 for suffix in ('pending','unverified','repeat','both','compare'):
     for lang,data in (('ko_kr',ko),('en_us',en)):
         check(bool(data.get('story.whileaway.shelter.'+suffix,'').strip()),'shelter text '+lang+':'+suffix)

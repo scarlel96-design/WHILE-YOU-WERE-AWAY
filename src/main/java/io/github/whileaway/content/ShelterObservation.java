@@ -47,7 +47,8 @@ public final class ShelterObservation {
         return true;
     }
     public static Site inspect(ServerLevel l,BoundingBox box){
-        if(box.getYSpan()!=6)return null;
+        // Accept both immutable original and pitched-roof revision.
+        if(box.getYSpan()!=6&&box.getYSpan()!=8)return null;
         Site found=null;
         for(int t=0;t<4;t++){
             if(box.getXSpan()!=(t%2==0?9:11)||box.getZSpan()!=(t%2==0?11:9))continue;

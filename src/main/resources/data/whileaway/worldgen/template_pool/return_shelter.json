@@ -6,7 +6,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "whileaway:return_shelter",
+        "location": "whileaway:return_shelter_v2",
         "processors": "whileaway:rail_sites",
         "projection": "rigid"
       }

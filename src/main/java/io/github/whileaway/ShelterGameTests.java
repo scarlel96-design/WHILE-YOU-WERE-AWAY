@@ -24,21 +24,39 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class ShelterGameTests {
     private static ShelterObservation.Site place(GameTestHelper h,boolean rotated){
+        return place(h,rotated,false);
+    }
+    private static ShelterObservation.Site place(GameTestHelper h,boolean rotated,boolean revision){
         var level=h.getLevel();
         var origin=h.absolutePos(new BlockPos(rotated?13:1,1,1));
-        var template=level.getStructureManager().get(WhileAway.id("return_shelter")).orElseThrow();
+        var template=level.getStructureManager().get(WhileAway.id(revision?"return_shelter_v2":"return_shelter")).orElseThrow();
         var settings=new StructurePlaceSettings();
         if(rotated)settings.setRotation(Rotation.CLOCKWISE_90);
         h.assertTrue(template.placeInWorld(level,origin,origin,settings,level.getRandom(),Block.UPDATE_ALL),
                 "shelter placed");
+        int top=origin.getY()+(revision?7:5);
         var box=rotated?new BoundingBox(origin.getX()-10,origin.getY(),origin.getZ(),
-                origin.getX(),origin.getY()+5,origin.getZ()+8):
+                origin.getX(),top,origin.getZ()+8):
                 new BoundingBox(origin.getX(),origin.getY(),origin.getZ(),
-                origin.getX()+8,origin.getY()+5,origin.getZ()+10);
+                origin.getX()+8,top,origin.getZ()+10);
         var site=ShelterObservation.inspect(level,box);
         h.assertTrue(site!=null&&site.origin().equals(origin)&&site.turns()==(rotated?1:0),
                 "actual records and central passage recognized");
         return site;
+    }
+
+    @GameTest(template="empty")
+    public static void revisedShelterRetainsRecordsAndRoof(GameTestHelper h){
+        var s=place(h,true,true);
+        var level=h.getLevel();
+        h.assertTrue(level.getBlockState(s.at(4,7,5)).is(Blocks.DARK_OAK_PLANKS),"ridge");
+        h.assertTrue(level.getBlockState(s.at(4,4,5)).is(Blocks.SEA_LANTERN),"beam light");
+        h.assertTrue(level.getBlockState(s.at(0,1,0)).is(Blocks.MOSSY_STONE_BRICKS),"weathered footing");
+        h.assertTrue(level.getBlockState(s.at(2,2,5)).is(Blocks.SPRUCE_SLAB),"table");
+        h.assertTrue(ShelterObservation.fact(s,s.pending())==ShelterRecordLogic.PENDING,"record");
+        for(int z=0;z<=10;z++)for(int x=3;x<=5;x++)for(int y=1;y<=3;y++)
+            h.assertTrue(level.getBlockState(s.at(x,y,z)).isAir(),"route clear");
+        h.succeed();
     }
 
     @GameTest(template="empty")

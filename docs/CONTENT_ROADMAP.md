@@ -147,3 +147,6 @@ R24 exact-head CI PASS 174/174 each, 24,834 assets, 13 audio decodes and 126 nat
 
 ## 26. 2026-12-07 V2-04 original underground horror cues
 R25 verified Linux/Windows 174/174, 24,848 asset assertions, 13 audio decodes and 126 natural candidates/four signatures. Office one layout accepted but placement rejected; excavation zero. R26 adds three original Vorbis cues, remote silent decode and pinned SHA-256, registration and Korean/English subtitles. Umbra warning and windup replace generic sounds. Cart cue starts once at movement onset and stops on cancellation; cart art adds bracing and patina. New integrated CI pending. Actual listening, spatial perception, client capture, architecture redesign and natural discovery remain NOT TESTED/DEFERRED. GAP-006/010 OPEN. [R26](work/V2-04-R26.md).
+
+## 27. 2026-12-07 V2-04 return shelter architecture revision
+R26 exact-head Linux 174/174, 24,860 assets, 16 decodes PASS. Windows and final survey pending at R27 start. R27 preserves original template, adds 9x8x11 pitched-roof revision at same footprint, new materials, beams, furniture, unchanged records/workstations and open route. New starts use revision; recognizer supports both heights. Adds offline checks, reproducible NBT and rotated GameTest. New CI and actual client capture pending. GAP-006/010 OPEN. [R27](work/V2-04-R27.md).
