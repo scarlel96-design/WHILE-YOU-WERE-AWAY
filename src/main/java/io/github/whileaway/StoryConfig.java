@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -23,6 +23,7 @@ public final class StoryConfig {
         COLLAPSE_EVENT=b.comment("Allow the optional distant collapse after archive research. No physical world changes.").define("collapseEvent",true);
         EMPTY_TRAIN=b.comment("Allow the optional empty train encounter after collapse research.").define("emptyTrain",true);
         WEATHER_ANOMALY=b.comment("Allow the optional weather station instrument anomaly. No physical weather changes.").define("weatherAnomaly",true);
+        POST_ECHO=b.comment("Allow the optional private postal echo. No inventory or terrain changes.").define("postEcho",true);
         SPEC = b.build();
     }
     private StoryConfig() {}

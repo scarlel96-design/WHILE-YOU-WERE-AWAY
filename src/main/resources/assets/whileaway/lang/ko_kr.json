@@ -272,5 +272,10 @@
   "story.whileaway.post.receipts": "우편 수령 기록 B-08: 20:15, 수령증 2건.",
   "story.whileaway.post.repeat": "이미 기록한 우편 자료다.",
   "story.whileaway.post.compare": "같은 분류 번호에 접수 3건과 수령증 2건이 남아 있다. 나머지 우편물의 배달 여부와 날짜는 확인되지 않았다.",
-  "story.whileaway.post.incomplete": "우편 분류소의 기록 하나가 남아 있다. 다른 기록을 찾아보자."
+  "story.whileaway.post.incomplete": "우편 분류소의 기록 하나가 남아 있다. 다른 기록을 찾아보자.",
+  "story.whileaway.post.echo_hint": "양쪽 분류 선반이 그대로라면 수령 기록을 다시 조사하자.",
+  "story.whileaway.post.echo_unavailable": "지금은 분류실을 관찰할 수 없다.",
+  "story.whileaway.post.echo_begin": "분류실에 정적이 내려앉는다.",
+  "story.whileaway.post.echo_center": "텅 빈 통로에서 발소리가 들린다.",
+  "story.whileaway.post.echo_record": "B-08: 맞은편 선반에서 각각 노크 소리, 통로에서 발소리. 원인 불명."
 }

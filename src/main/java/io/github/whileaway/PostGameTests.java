@@ -29,7 +29,14 @@ public final class PostGameTests {
         WeatherNotebook.recordAnomaly(book,w,7,4);
         h.assertTrue(PostNotebook.record(book,s,1)&&!PostNotebook.record(book,s,1),"duplicate refused");
         h.assertTrue(PostNotebook.completed(book)==null,"one record not complete");
+        h.assertTrue(!PostNotebook.recordEcho(book,s),"pair required");
         h.assertTrue(PostNotebook.record(book,s,2)&&s.equals(PostNotebook.completed(book.copy())),"paired records");
+        h.assertTrue(PostObservation.echoReady(l,s)&&PostNotebook.mayEcho(book,s),"closed storage and paired records");
+        h.assertTrue(PostNotebook.recordEcho(book,s)&&PostNotebook.echoed(book.copy(),s),"echo recorded once");
+        h.assertTrue(!PostNotebook.recordEcho(book,s),"repeat refused");
+        var barrel=s.leftBarrel();
+        l.setBlock(barrel,Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.OPEN,true),3);
+        h.assertTrue(!PostObservation.echoReady(l,s)&&l.getBlockState(barrel).getValue(BarrelBlock.OPEN),"open barrel preserved");
         var obstruction=s.at(6,2,7);
         l.setBlock(obstruction,Blocks.BRICKS.defaultBlockState(),3);
         h.assertTrue(PostObservation.inspect(l,box)==null,"obstructed aisle rejected");
@@ -37,7 +44,7 @@ public final class PostGameTests {
         h.assertTrue(s.equals(PostNotebook.completed(book)),"prior record retained");
         var other=new PostObservation.Site(o.offset(100,0,0),0);
         PostNotebook.record(book,other,1);
-        h.assertTrue(PostNotebook.flags(book,s)==0&&PostNotebook.completed(book)==null,"no cross-site combination");
+        h.assertTrue(PostNotebook.flags(book,s)==0&&PostNotebook.completed(book)==null&&!PostNotebook.echoed(book,s),"no cross-site combination");
         h.assertTrue(RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG
                 &&new WeatherNotebook.Reading(7,4).equals(WeatherNotebook.reading(book,w)),"other facts retained");
         h.succeed();

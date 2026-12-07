@@ -272,5 +272,10 @@
   "story.whileaway.post.receipts": "Postal batch B-08: 20:15, two receipts.",
   "story.whileaway.post.repeat": "This postal record is already noted.",
   "story.whileaway.post.compare": "The same batch label has three accepted items and two receipts. Delivery of the remaining item and the dates are unknown.",
-  "story.whileaway.post.incomplete": "One postal record remains in the notebook. Find the other record."
+  "story.whileaway.post.incomplete": "One postal record remains in the notebook. Find the other record.",
+  "story.whileaway.post.echo_hint": "Recheck the receipt record while both sorting shelves are undisturbed.",
+  "story.whileaway.post.echo_unavailable": "The sorting room is not ready for observation.",
+  "story.whileaway.post.echo_begin": "The sorting room grows still.",
+  "story.whileaway.post.echo_center": "A footstep crosses the empty aisle.",
+  "story.whileaway.post.echo_record": "B-08: Two knocks from opposite shelves; a footstep in the aisle. Source unknown."
 }

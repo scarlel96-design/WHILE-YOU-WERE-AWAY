@@ -205,6 +205,11 @@ public final class RailWorldgenProbe {
             for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)
                 for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)level.getChunk(x,z);
             if(io.github.whileaway.content.PostObservation.inspect(level,box)!=null)return true;
+            for(int t=0;t<4;t++){
+                var s=new io.github.whileaway.content.PostObservation.Site(new BlockPos(
+                        t==1||t==2?box.maxX():box.minX(),box.minY(),t==2||t==3?box.maxZ():box.minZ()),t);
+                System.out.println("RAIL_POST_SIGNATURE_DIAGNOSTIC seed="+level.getSeed()+" "+io.github.whileaway.content.PostObservation.diagnose(level,s));
+            }
         }
         return false;
     }

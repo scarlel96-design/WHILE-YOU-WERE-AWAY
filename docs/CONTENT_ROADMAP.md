@@ -195,3 +195,6 @@ R40 Linux 186/186, 19 decodes, build PASS but asset FAIL from a second concatena
 
 ## 42. 2026-12-07 V2-04 canonical resident implementation order
 R41 Linux 188/188, 59,545 assets, 19 decodes, build and localization PASS. Windows/survey pending at start. User confirms user-mediated Codex handoff. R42 GPT inspected current actor identity, storage, checkpoint, Yeoul-specific witness/dependency and Return Network boundaries. Issue [CODEX-R42](work/V2-04-R42-CODEX.md) for independent Doyun then Miru resident integration, with staged lifecycle and preservation gates. No production source changes in GPT order; CODEX NOT RUN, NPC runtime not implemented. GAP-006/010 OPEN. [R42](work/V2-04-R42.md).
+
+## 54. 2026-12-07 V2-04 postal echo
+R53 Linux/Windows/stage PASS; natural survey FAIL seed203 postal signature and existing excavation access. R54 adds failed-post signature diagnostics and optional private B-08 echo using existing audio, site-local typed evidence, config and shared encounter reservation. CI, root cause, real client quality and dedicated audio pending. R42 reserved. [R54](work/V2-04-R54.md).

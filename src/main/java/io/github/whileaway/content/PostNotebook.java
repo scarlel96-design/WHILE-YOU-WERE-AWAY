@@ -41,10 +41,27 @@ public final class PostNotebook {
         return valid(t)&&t.getInt("Flags")==3
                 ?new PostObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation")):null;
     }
+    public static boolean mayEcho(ItemStack stack,PostObservation.Site s){
+        return flags(stack,s)==3&&!entry(stack).contains("Echo");
+    }
+    public static boolean echoed(ItemStack stack,PostObservation.Site s){
+        var t=entry(stack);
+        return flags(stack,s)==3&&t.contains("Echo",Tag.TAG_BYTE)&&t.getByte("Echo")==1;
+    }
+    public static boolean recordEcho(ItemStack stack,PostObservation.Site s){
+        if(!mayEcho(stack,s))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("Echo",true);tag.put(KEY,t);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);if(!valid(t))return;
         p.displayClientMessage(Component.translatable(t.getInt("Flags")==3?
                 "story.whileaway.post.compare":"story.whileaway.post.incomplete"),false);
+        var s=completed(stack);
+        if(s!=null&&echoed(stack,s))p.displayClientMessage(Component.translatable("story.whileaway.post.echo_record"),false);
+        else if(s!=null&&mayEcho(stack,s))p.displayClientMessage(Component.translatable("story.whileaway.post.echo_hint"),false);
     }
     public static boolean read(ServerPlayer p,ItemStack stack,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
@@ -53,11 +70,19 @@ public final class PostNotebook {
         int fact=PostObservation.fact(s,pos);
         if(fact==0)return false;
         int before=flags(stack,s);
+        if(fact==2&&before==3){
+            if(echoed(stack,s))summary(p,stack);
+            else if(!io.github.whileaway.PostEchoEvents.offer(p,stack,s))
+                p.displayClientMessage(Component.translatable("story.whileaway.post.echo_unavailable"),false);
+            return true;
+        }
         boolean changed=record(stack,s,fact);
         p.displayClientMessage(Component.translatable(!changed?"story.whileaway.post.repeat":
                 fact==1?"story.whileaway.post.accepted":"story.whileaway.post.receipts"),false);
-        if(changed&&before!=3&&flags(stack,s)==3)
+        if(changed&&before!=3&&flags(stack,s)==3){
             p.displayClientMessage(Component.translatable("story.whileaway.post.compare"),false);
+            p.displayClientMessage(Component.translatable("story.whileaway.post.echo_hint"),false);
+        }
         return true;
     }
 }

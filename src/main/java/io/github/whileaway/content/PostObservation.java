@@ -15,6 +15,8 @@ public final class PostObservation {
         public BlockPos at(int x,int y,int z){return HorizonGeometry.at(origin,turns,x,y,z);}
         public BlockPos first(){return at(1,2,5);}
         public BlockPos second(){return at(13,2,10);}
+        public BlockPos leftBarrel(){return at(1,1,8);}
+        public BlockPos rightBarrel(){return at(13,1,8);}
     }
     private PostObservation(){}
     private static boolean loaded(ServerLevel l,BlockPos p){
@@ -36,6 +38,36 @@ public final class PostObservation {
                     ||!l.getBlockState(p.above()).isAir()||!l.getBlockState(p.above(2)).isAir()||!l.getBlockState(p.above(3)).isAir())return false;
         }
         return true;
+    }
+    public static boolean echoReady(ServerLevel l,Site s){
+        if(!intact(l,s))return false;
+        var a=s.leftBarrel();var b=s.rightBarrel();
+        return loaded(l,a)&&loaded(l,b)&&l.getBlockState(a).is(Blocks.BARREL)
+                &&l.getBlockState(b).is(Blocks.BARREL)
+                &&!l.getBlockState(a).getValue(net.minecraft.world.level.block.BarrelBlock.OPEN)
+                &&!l.getBlockState(b).getValue(net.minecraft.world.level.block.BarrelBlock.OPEN);
+    }
+    /** Diagnostic only. Call from the disposable natural generation survey. */
+    public static String diagnose(ServerLevel l,Site s){
+        boolean title=sign(l,s.at(3,2,1),"08","우편 분류소","POST","SORTING");
+        boolean first=sign(l,s.first(),"B-08","ACCEPTED 03","19:25","접수 3");
+        boolean second=sign(l,s.second(),"B-08","RECEIPTS 02","20:15","수령증 2");
+        int unloaded=0,floor=0,obstruction=0;
+        String sample="none";
+        for(int x=6;x<=8;x++)for(int z=0;z<15;z++){
+            var p=s.at(x,0,z);
+            if(!loaded(l,p)){unloaded++;continue;}
+            if(!l.getBlockState(p).is(Blocks.POLISHED_ANDESITE)){
+                floor++;
+                if(sample.equals("none"))sample=p.toShortString()+":"+l.getBlockState(p);
+            }
+            for(int y=1;y<=3;y++)if(!l.getBlockState(p.above(y)).isAir()){
+                obstruction++;
+                if(sample.equals("none"))sample=p.above(y).toShortString()+":"+l.getBlockState(p.above(y));
+            }
+        }
+        return "turn="+s.turns()+" origin="+s.origin().toShortString()+" title="+title+" first="+first
+                +" second="+second+" unloaded="+unloaded+" floor="+floor+" obstruction="+obstruction+" sample="+sample;
     }
     public static Site inspect(ServerLevel l,BoundingBox box){
         if(box.getXSpan()!=15||box.getYSpan()!=10||box.getZSpan()!=15)return null;
