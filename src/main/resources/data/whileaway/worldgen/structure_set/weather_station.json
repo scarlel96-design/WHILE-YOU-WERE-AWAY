@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "whileaway:weather_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 18,
+    "salt": 74192383,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}
