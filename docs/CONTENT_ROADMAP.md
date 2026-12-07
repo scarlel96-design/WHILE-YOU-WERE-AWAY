@@ -222,3 +222,6 @@ R59 Windows 201/201, survey 360 candidates/45 starts/41 signatures, waterworks 3
 
 ## 62. 2026-12-07 V2-04 Thicket physical woodland threat
 R61 Linux/Windows 202/202, 72,814 assets and 28 silent decodes, stage PASS; R60 survey 360 candidates/45 starts/42 signatures, three depot failures and excavation blockage. R62 adds an independent physical woodland pursuer armed by completed Forest Echo, quiet crouching and sight-loss evasion, bounded navigation and single warned strike, 21-bone original model/atlas/four animations and tests. No terrain, canonical actor or release changes. Integrated CI and connected human/client combat pending. [R62](work/V2-04-R62.md).
+
+## 63. 2026-12-07 V2-04 Thicket audio and woodland escape record
+R62 Linux/Windows 204/204, 72,924 assets, 28 silent decodes, stage PASS; natural survey FAIL. R63 adds three original dedicated audio cues (silent synthesis PASS, integrated hash/decode pending), bounded optional quiet/cover escape observation with typed notebook evidence. No world changes or canonical cause. CI and actual client/human quality pending. [R63](work/V2-04-R63.md).

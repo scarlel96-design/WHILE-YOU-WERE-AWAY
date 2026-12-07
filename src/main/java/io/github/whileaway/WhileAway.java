@@ -83,6 +83,9 @@ public final class WhileAway {
     public static final DeferredHolder<SoundEvent, SoundEvent> WEATHER_INSTRUMENT = sound("weather_instrument");
     public static final DeferredHolder<SoundEvent, SoundEvent> WEATHER_REVERSE = sound("weather_reverse");
     public static final DeferredHolder<SoundEvent, SoundEvent> WEATHER_HUSH = sound("weather_hush");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THICKET_WARNING = sound("thicket_warning");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THICKET_WINDUP = sound("thicket_windup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THICKET_WITHDRAW = sound("thicket_withdraw");
     public static final DeferredHolder<SoundEvent, SoundEvent> POST_WOOD_KNOCK = sound("post_wood_knock");
     public static final DeferredHolder<SoundEvent, SoundEvent> POST_SHELF_REPLY = sound("post_shelf_reply");
     public static final DeferredHolder<SoundEvent, SoundEvent> POST_AISLE_STEP = sound("post_aisle_step");

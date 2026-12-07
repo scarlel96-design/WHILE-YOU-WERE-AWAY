@@ -50,4 +50,13 @@ for name, max_seconds in {'post_wood_knock':2.0,'post_shelf_reply':1.75,'post_ai
     rms=float(np.sqrt(np.mean(samples**2)))
     assert 0<peak<.80 and 0<rms<.20, name
     assert abs(peak-expected['peak'])<.0001 and abs(rms-expected['rms'])<.0001, name
+# Thicket cue duration fits warning and windup windows at 20 TPS.
+for name, bound in {'thicket_warning':2.0,'thicket_windup':1.2,'thicket_withdraw':1.5}.items():
+    expected=metadata[name]
+    assert expected['seconds'] < bound, name
+    samples,rate=sf.read(root / f'src/main/resources/assets/whileaway/sounds/{name}.ogg',always_2d=True)
+    peak=float(np.max(np.abs(samples)))
+    rms=float(np.sqrt(np.mean(samples**2)))
+    assert 0<peak<.80 and 0<rms<.20, name
+    assert abs(peak-expected['peak'])<.0001 and abs(rms-expected['rms'])<.0001, name
 print(f'PASS audio files={len(metadata)}; decoded/finite/duration/mono/44100Hz/peak<0.95; playback=NONE')

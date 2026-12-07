@@ -250,5 +250,32 @@
         "stream": false
       }
     ]
+  },
+  "thicket_warning": {
+    "subtitle": "subtitles.whileaway.thicket_warning",
+    "sounds": [
+      {
+        "name": "whileaway:thicket_warning",
+        "stream": false
+      }
+    ]
+  },
+  "thicket_windup": {
+    "subtitle": "subtitles.whileaway.thicket_windup",
+    "sounds": [
+      {
+        "name": "whileaway:thicket_windup",
+        "stream": false
+      }
+    ]
+  },
+  "thicket_withdraw": {
+    "subtitle": "subtitles.whileaway.thicket_withdraw",
+    "sounds": [
+      {
+        "name": "whileaway:thicket_withdraw",
+        "stream": false
+      }
+    ]
   }
 }

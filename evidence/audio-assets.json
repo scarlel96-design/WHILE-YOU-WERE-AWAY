@@ -211,5 +211,35 @@
     "rms": 0.06062674108540462,
     "bytes": 16444,
     "sha256": "0ad76ca26c384c5ec9d3dec7d85086062950ba43e56584579a7b2e64c69a1aec"
+  },
+  "thicket_warning": {
+    "seconds": 1.62,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.44051840901374817,
+    "rms": 0.082709939012485,
+    "bytes": 18130,
+    "sha256": "768b26a577e153fced87b0d502fe0466dc405e5e6c6cfa29af9a6cb5c3478836",
+    "source": "Original PCM synthesis; tools/generate-r63-audio.py; silent direct Vorbis run 47821237090"
+  },
+  "thicket_windup": {
+    "seconds": 0.96,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.4146804213523865,
+    "rms": 0.06702668783471834,
+    "bytes": 12510,
+    "sha256": "f9f40b529453fe67c1007c36b254ccb911e95c6ad3996e42bdfa934d425dfc62",
+    "source": "Original PCM synthesis; tools/generate-r63-audio.py; silent direct Vorbis run 47821237090"
+  },
+  "thicket_withdraw": {
+    "seconds": 1.18,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.4273907542228699,
+    "rms": 0.04030764559967536,
+    "bytes": 14633,
+    "sha256": "8b0865ac6d163646a9c022c82b5385095cd024424496b3fe08df8514429131c7",
+    "source": "Original PCM synthesis; tools/generate-r63-audio.py; silent direct Vorbis run 47821237090"
   }
 }

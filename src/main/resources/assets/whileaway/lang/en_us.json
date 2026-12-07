@@ -331,5 +331,8 @@
   "story.whileaway.woodland_trace.repeat": "This escape method is already recorded.",
   "story.whileaway.woodland_trace.quiet": "Quiet observation: crouching and slow movement interrupted the pursuit.",
   "story.whileaway.woodland_trace.cover": "Cover observation: breaking sight interrupted the pursuit.",
-  "story.whileaway.woodland_trace.limit": "These are observed responses, not proof of the creature's origin or a universal weakness."
+  "story.whileaway.woodland_trace.limit": "These are observed responses, not proof of the creature's origin or a universal weakness.",
+  "subtitles.whileaway.thicket_warning": "Twigs snap irregularly",
+  "subtitles.whileaway.thicket_windup": "Dry jaw and joints rattle",
+  "subtitles.whileaway.thicket_withdraw": "Branches crack farther away"
 }

@@ -58,7 +58,7 @@ public final class ThicketEvents {
             mob.bind(p,origin);
             if(!l.addFreshEntity(mob))continue;
             if(!EncounterCoordinator.reserve(p,Kind.THICKET)){mob.discard();return false;}
-            StoryEvents.sound(p,WhileAway.LISTENER_CALL.get(),SoundSource.HOSTILE,at,.48f);
+            StoryEvents.sound(p,WhileAway.THICKET_WARNING.get(),SoundSource.HOSTILE,at,.48f);
             var msg=Component.translatable("story.whileaway.thicket.warning");
             p.displayClientMessage(msg,false);p.displayClientMessage(msg,true);
             return true;

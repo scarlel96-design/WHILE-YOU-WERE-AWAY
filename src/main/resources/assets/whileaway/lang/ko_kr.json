@@ -331,5 +331,8 @@
   "story.whileaway.woodland_trace.repeat": "이미 기록한 회피 방법이다.",
   "story.whileaway.woodland_trace.quiet": "정숙 관찰: 웅크려 천천히 움직이자 추적이 중단됐다.",
   "story.whileaway.woodland_trace.cover": "엄폐 관찰: 시야를 차단하자 추적이 중단됐다.",
-  "story.whileaway.woodland_trace.limit": "관찰한 반응일 뿐, 개체의 기원이나 모든 상황에 적용되는 약점은 확인하지 못했다."
+  "story.whileaway.woodland_trace.limit": "관찰한 반응일 뿐, 개체의 기원이나 모든 상황에 적용되는 약점은 확인하지 못했다.",
+  "subtitles.whileaway.thicket_warning": "나뭇가지가 불규칙하게 꺾인다",
+  "subtitles.whileaway.thicket_windup": "마른 턱과 관절이 떨린다",
+  "subtitles.whileaway.thicket_withdraw": "나뭇가지가 멀어지며 부러진다"
 }
