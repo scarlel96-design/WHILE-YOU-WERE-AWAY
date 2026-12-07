@@ -88,5 +88,32 @@
         "stream": false
       }
     ]
+  },
+  "figure_unfold": {
+    "subtitle": "subtitles.whileaway.figure_unfold",
+    "sounds": [
+      {
+        "name": "whileaway:figure_unfold",
+        "stream": false
+      }
+    ]
+  },
+  "listener_call": {
+    "subtitle": "subtitles.whileaway.listener_call",
+    "sounds": [
+      {
+        "name": "whileaway:listener_call",
+        "stream": false
+      }
+    ]
+  },
+  "horizon_tension": {
+    "subtitle": "subtitles.whileaway.horizon_tension",
+    "sounds": [
+      {
+        "name": "whileaway:horizon_tension",
+        "stream": false
+      }
+    ]
   }
 }

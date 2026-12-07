@@ -1,0 +1,72 @@
+package io.github.whileaway.core;
+
+import static io.github.whileaway.core.ExcavationTerrain.*;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class ExcavationTerrainTest {
+    private Cell normal(int x,int y,int z){
+        return z>=11&&y>=-23&&y<=-22?Cell.AIR:Cell.ROCK;
+    }
+    @Test void acceptsOneOpenMouthAndRejectsClosedOrUnsafeSubstrate(){
+        assertEquals(Outcome.ACCEPTED,assess(0,-24,0,9,6,11,0,0,this::normal));
+        assertEquals(Outcome.ENTRANCE_REJECTED,assess(0,-24,0,9,6,11,0,0,(x,y,z)->Cell.ROCK));
+        assertEquals(Outcome.SUBSTRATE_REJECTED,assess(0,-24,0,9,6,11,0,0,
+                (x,y,z)->x==4&&y==-22&&z==5?Cell.OTHER:normal(x,y,z)));
+        assertEquals(Outcome.SUBSTRATE_REJECTED,assess(0,-24,0,9,6,11,0,0,
+                (x,y,z)->y==-25?Cell.AIR:normal(x,y,z)));
+    }
+    @Test void footprintRejectsBeforeSamplingAndRotatedMouthWorks(){
+        assertEquals(Outcome.FOOTPRINT_REJECTED,assess(8,-24,0,9,6,11,0,0,(x,y,z)->{fail("sampled");return Cell.ROCK;}));
+        assertEquals(Outcome.FOOTPRINT_REJECTED,assess(0,-2,0,9,6,11,0,0,(x,y,z)->{fail("sampled");return Cell.ROCK;}));
+        assertEquals(Outcome.ACCEPTED,assess(0,-24,0,11,6,9,0,0,
+                (x,y,z)->x<0&&y>=-23&&y<=-22?Cell.AIR:Cell.ROCK));
+    }
+    @Test void preservesOriginalAndRepairsOutOfChunkFootprint(){
+        var original=new Origin(0,-24,0);
+        var accepted=select(original,9,6,11,0,0,this::normal,p->true);
+        assertEquals(original,accepted.origin());
+        assertEquals(1,accepted.attempts());
+        var repaired=select(new Origin(8,-24,0),9,6,11,0,0,this::normal,p->true);
+        assertNotNull(repaired.origin());
+        assertEquals(Outcome.ACCEPTED,repaired.outcome());
+        assertEquals(Outcome.ACCEPTED,assess(repaired.origin().x(),repaired.origin().y(),
+                repaired.origin().z(),9,6,11,0,0,this::normal));
+        assertEquals(repaired,select(new Origin(8,-24,0),9,6,11,0,0,this::normal,p->true));
+    }
+    @Test void searchesDepthAndRejectsUnsafeOrDisallowedCandidates(){
+        Sample cave=(x,y,z)->z>=11&&y>=-35&&y<=-34?Cell.AIR:Cell.ROCK;
+        var repaired=select(new Origin(0,-24,0),9,6,11,0,0,cave,p->true);
+        assertNotNull(repaired.origin());
+        assertEquals(-36,repaired.origin().y());
+        var blocked=select(new Origin(0,-24,0),9,6,11,0,0,cave,p->false);
+        assertNull(blocked.origin());
+        assertEquals(Outcome.BIOME_REJECTED,blocked.outcome());
+        assertTrue(blocked.attempts()<=MAX_ATTEMPTS);
+        var unsafe=select(new Origin(0,-24,0),9,6,11,0,0,(x,y,z)->Cell.OTHER,p->true);
+        assertNull(unsafe.origin());
+        assertEquals(Outcome.SUBSTRATE_REJECTED,unsafe.outcome());
+    }
+    @Test void negativeChunkAndRotatedSearchRemainBounded(){
+        Sample cave=(x,y,z)->x< -32&&y>=-23&&y<=-22?Cell.AIR:Cell.ROCK;
+        var result=select(new Origin(-30,-24,-16),11,6,9,-2,-1,cave,p->true);
+        assertNotNull(result.origin());
+        var p=result.origin();
+        assertEquals(Outcome.ACCEPTED,assess(p.x(),p.y(),p.z(),11,6,9,-2,-1,cave));
+        assertTrue(result.attempts()<=MAX_ATTEMPTS);
+        var closed=select(new Origin(-30,-24,-16),11,6,9,-2,-1,(x,y,z)->Cell.ROCK,p0->true);
+        assertNull(closed.origin());
+        assertEquals(Outcome.ENTRANCE_REJECTED,closed.outcome());
+        assertTrue(closed.attempts()<=MAX_ATTEMPTS);
+    }
+    @Test void cartMovementRemainsInsideVerifiedVolume(){
+        double previous=8;
+        for(int t=0;t<ExcavationCartLogic.LIMIT;t++){
+            double z=ExcavationCartLogic.along(t);
+            assertTrue(z<=previous&&z>=2&&z<=8);
+            assertTrue(z-.72>=0&&z+.72<=10);
+            previous=z;
+        }
+        assertEquals(2,previous,1e-8);
+    }
+}
