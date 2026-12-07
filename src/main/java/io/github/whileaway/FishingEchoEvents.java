@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Private fishing-side anomaly. Never modifies bobber, catch, water, loot or terrain. */
 public final class FishingEchoEvents {
-    private record Cast(UUID hook,BlockPos anchor,BlockPos surface,FishingEchoLogic.Wait wait){}
+    private record Cast(UUID hook,BlockPos anchor,BlockPos surface,FishingEchoLogic.Wait dwell){}
     private record Visit(UUID hook,BlockPos anchor,BlockPos surface,FishingEchoSpace.Line line,long start,long last){}
     private final WeakHashMap<ServerPlayer,Cast> casts=new WeakHashMap<>();
     private final WeakHashMap<ServerPlayer,Visit> visits=new WeakHashMap<>();
@@ -119,9 +119,9 @@ public final class FishingEchoEvents {
         if(s==null||p.fishing==null||FishingEchoSpace.propose(p.blockPosition(),s)==null){casts.remove(p);return;}
         var prior=casts.get(p);var id=p.fishing.getUUID();
         boolean same=prior!=null&&prior.hook().equals(id)&&prior.anchor().distSqr(p.blockPosition())<=1&&prior.surface().distSqr(s)<=1;
-        var wait=FishingEchoLogic.sample(prior==null?null:prior.wait(),now,same);
+        var wait=FishingEchoLogic.sample(prior==null?null:prior.dwell(),now,same);
         if(wait==null){casts.remove(p);return;}
-        boolean continued=same&&wait.start()==prior.wait().start();
+        boolean continued=same&&wait.start()==prior.dwell().start();
         var cast=new Cast(id,continued?prior.anchor():p.blockPosition().immutable(),continued?prior.surface():s,wait);
         if(FishingEchoLogic.ready(wait)){casts.remove(p);offer(p,cast,now);}
         else casts.put(p,cast);
