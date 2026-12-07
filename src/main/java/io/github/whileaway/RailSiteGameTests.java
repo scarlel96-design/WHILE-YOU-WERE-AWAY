@@ -19,6 +19,26 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class RailSiteGameTests {
     @GameTest(template="empty")
+    public static void revisedOfficeRetainsBeamAndLampContract(GameTestHelper h){
+        var level=h.getLevel();var origin=h.absolutePos(new BlockPos(20,1,2));
+        var template=level.getStructureManager().get(WhileAway.id("rail_signal_office_v2")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level,origin,origin,new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),level.getRandom(),Block.UPDATE_ALL),"revised office placed");
+        var anchor=origin.offset(-8,6,10);
+        for(int i=0;i<7;i++){
+            var pos=anchor.south(i);
+            h.assertTrue(level.getBlockState(pos).is(WhileAway.RAIL_BEAM.get())&&level.getBlockState(pos).getValue(RailBeamBlock.SEGMENT)==i,"beam preserved");
+            h.assertTrue(level.getBlockEntity(pos) instanceof RailBeamEntity beam&&beam.anchor().equals(anchor),"beam anchor");
+        }
+        var lamp=origin.offset(-6,1,7);var lever=origin.offset(-6,1,6);
+        h.assertTrue(RailLampObservation.inspect(level,lamp)!=null,"original survey geometry");
+        ((LeverBlock)Blocks.LEVER).pull(level.getBlockState(lever),level,lever,null);
+        h.assertTrue(level.getBlockState(lamp).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT),"lamp works");
+        h.assertTrue(level.getBlockState(origin.offset(-8,9,5)).is(Blocks.DEEPSLATE_TILE_SLAB),"ridge");
+        h.assertTrue(level.getBlockState(origin.offset(-4,1,4)).isAir(),"entry clear");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void signalOfficeRotatesWithoutLosingBeamIdentity(GameTestHelper h){
         var origin=h.absolutePos(new BlockPos(20,1,2));
         var template=h.getLevel().getStructureManager().get(WhileAway.id("rail_signal_office")).orElseThrow();

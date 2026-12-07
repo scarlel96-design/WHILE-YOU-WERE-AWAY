@@ -80,13 +80,19 @@ public final class RailWorldgenBatch {
                         target.biomes()::contains);
                 boolean placementAllowed = placement.isStructureChunk(
                         level.getChunkSource().getGeneratorState(), candidate.x, candidate.z);
+                long replayStart=System.nanoTime();
                 String layoutOutcome;
                 if(target instanceof RailSiteStructure rail)layoutOutcome=rail.diagnosticOutcome(context);
                 else if(target instanceof io.github.whileaway.content.ExcavationStructure excavation)
                     layoutOutcome=excavation.diagnosticOutcome(context);
                 else throw new IllegalStateException("Unexpected structure class");
+                long replayNanos=System.nanoTime()-replayStart;
+                long generationStart=System.nanoTime();
                 // Request a FULL chunk from the real Overworld generator.
                 LevelChunk chunk = level.getChunk(candidate.x, candidate.z);
+                long generationNanos=System.nanoTime()-generationStart;
+                System.out.println("RAIL_TIMING seed="+level.getSeed()+" type="+type+" region="+region[0]+","+region[1]
+                        +" replayNanos="+replayNanos+" chunkNanos="+generationNanos);
                 var start = chunk.getStartForStructure(target);
                 boolean valid = start != null && start.isValid();
                 boolean physical = false;
@@ -103,6 +109,7 @@ public final class RailWorldgenBatch {
                 }
                 if(type.equals("abandoned_excavation")){
                     String approach=!valid?"NO_START":RailWorldgenProbe.containsExcavationApproach(level,start)?"OPEN":"BLOCKED";
+                    if(valid&&(!physical||!approach.equals("OPEN")))RailWorldgenProbe.diagnoseExcavation(level,start);
                     System.out.println("RAIL_BATCH_EXCAVATION_APPROACH seed="+level.getSeed()
                             +" region="+region[0]+","+region[1]+" status="+approach);
                 }

@@ -91,6 +91,32 @@ for name,extent in [('rail_signal_office',[19,10,17]),('rail_maintenance_passage
         check(0<=b['state']<len(site['palette']),'rail site palette')
     check(not site['entities'],'no actor embedded in optional structure')
     check(not any(p['Name'] in ['whileaway:station_anchor','whileaway:signal_relay'] for p in site['palette']),'optional site cannot impersonate story station')
+office_old=readnbt(R/'data/whileaway/structure/rail_signal_office.nbt')
+office_rev=readnbt(R/'data/whileaway/structure/rail_signal_office_v2.nbt')
+check(office_rev['size']==office_old['size']==[19,10,17] and not office_rev['entities'],'office revision extent')
+def office_cells(root):
+    result={}
+    for b in root['blocks']:
+        p=tuple(b['pos'])
+        check(all(0<=p[i]<root['size'][i] for i in range(3)),'office cell bounds')
+        check(p not in result and 0<=b['state']<len(root['palette']),'office unique cell')
+        result[p]=(root['palette'][b['state']],b.get('nbt'))
+    return result
+oo=office_cells(office_old);orr=office_cells(office_rev)
+for p,v in oo.items():
+    if v[0]['Name'] in ('whileaway:rail_memory_beam','minecraft:rail','minecraft:weathered_copper_bulb','minecraft:lever','minecraft:crafting_table','minecraft:barrel'):
+        check(orr[p]==v,'office preserved functional block')
+p=(3,1,6)
+check(orr[p][0]==oo[p][0],'office sign state')
+check([json.loads(t) for t in orr[p][1]['front_text']['messages']]==[json.loads(t) for t in oo[p][1]['front_text']['messages']],'office sign text')
+for x in (4,5):
+    for y in (1,2,3):
+        check(orr[x,y,4][0]['Name']=='minecraft:air','office entry')
+for z in range(3,14):
+    check(orr[5,9,z][0]['Name']=='minecraft:deepslate_tile_slab','office ridge')
+opool=json.loads((R/'data/whileaway/worldgen/template_pool/rail_signal_office.json').read_text())
+check(opool['elements'][0]['element']['location']=='whileaway:rail_signal_office_v2','office new starts')
+check(opool['elements'][0]['element']['processors']=='whileaway:rail_sites','office protection')
 hall=readnbt(R/'data/whileaway/structure/repeated_waiting_hall.nbt')
 check(hall['size']==[15,7,19],'waiting hall extent')
 check(not hall['entities'],'no preplaced hall entities')

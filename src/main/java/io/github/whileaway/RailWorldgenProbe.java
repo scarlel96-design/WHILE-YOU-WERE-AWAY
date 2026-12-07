@@ -195,6 +195,52 @@ public final class RailWorldgenProbe {
         }
         return false;
     }
+    /** Survey-only diagnosis. Read final block states; do not repair failed sites. */
+    static void diagnoseExcavation(ServerLevel level,StructureStart start){
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            int w=box.getXSpan(),d=box.getZSpan();
+            if(box.getYSpan()!=6||!((w==9&&d==11)||(w==11&&d==9)))continue;
+            var p=new BlockPos.MutableBlockPos();
+            for(int t=0;t<4;t++){
+                if(w!=(t%2==0?9:11))continue;
+                var s=new io.github.whileaway.content.ExcavationObservation.Site(
+                        new BlockPos(t==1||t==2?box.maxX():box.minX(),box.minY(),
+                                t==2||t==3?box.maxZ():box.minZ()),t);
+                int records=0;int badFloor=0,badAir=0;
+                var kinds=new java.util.TreeMap<String,Integer>();
+                for(var pos:new BlockPos[]{s.at(2,2,1),s.stopped(),s.absent()})
+                    if(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity)records++;
+                for(int x=3;x<=5;x++)for(int z=0;z<=10;z++){
+                    var floor=level.getBlockState(s.at(x,0,z));
+                    if(!floor.is(Blocks.POLISHED_DEEPSLATE)){badFloor++;kinds.merge(floor.getBlock().toString(),1,Integer::sum);}
+                    for(int y=1;y<=3;y++){
+                        var state=level.getBlockState(s.at(x,y,z));
+                        if(!state.isAir()||!state.getFluidState().isEmpty()){badAir++;kinds.merge(state.getBlock().toString(),1,Integer::sum);}
+                    }
+                }
+                for(int end:new int[]{-1,1}){
+                    int badRock=0,badHeadroom=0;var mouth=new java.util.TreeMap<String,Integer>();
+                    for(int side=-1;side<=1;side++)for(int step=1;step<=2;step++){
+                        int x=w==9?box.minX()+4+side:end<0?box.minX()-step:box.maxX()+step;
+                        int z=d==9?box.minZ()+4+side:end<0?box.minZ()-step:box.maxZ()+step;
+                        var floor=level.getBlockState(p.set(x,box.minY(),z));
+                        if(!floor.getFluidState().isEmpty()||!io.github.whileaway.content.DeepEchoSpace.rock(floor)){
+                            badRock++;mouth.merge(floor.getBlock().toString(),1,Integer::sum);}
+                        for(int y=1;y<=2;y++){
+                            var state=level.getBlockState(p.set(x,box.minY()+y,z));
+                            if(!state.isAir()||!state.getFluidState().isEmpty()){
+                                badHeadroom++;mouth.merge(state.getBlock().toString(),1,Integer::sum);}
+                        }
+                    }
+                    System.out.println("EXCAVATION_FINAL_DETAIL box="+box+" rotation="+t+" signEntities="+records+
+                            " badFloor="+badFloor+" badAir="+badAir+" interior="+kinds+
+                            " end="+end+" badMouthFloor="+badRock+" badMouthAir="+badHeadroom+" mouth="+mouth);
+                }
+            }
+        }
+    }
+
     /** Disposable survey only. Inspect the actual dry approach after full generation. */
     static boolean containsExcavationApproach(ServerLevel level,StructureStart start){
         for(var piece:start.getPieces()){
