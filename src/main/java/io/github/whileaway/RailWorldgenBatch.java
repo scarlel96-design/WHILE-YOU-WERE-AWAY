@@ -101,6 +101,11 @@ public final class RailWorldgenBatch {
                         default -> throw new IllegalStateException("Unexpected survey type");
                     };
                 }
+                if(type.equals("abandoned_excavation")){
+                    String approach=!valid?"NO_START":RailWorldgenProbe.containsExcavationApproach(level,start)?"OPEN":"BLOCKED";
+                    System.out.println("RAIL_BATCH_EXCAVATION_APPROACH seed="+level.getSeed()
+                            +" region="+region[0]+","+region[1]+" status="+approach);
+                }
                 int x = candidate.x * 16 + 8;
                 int z = candidate.z * 16 + 8;
                 int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);

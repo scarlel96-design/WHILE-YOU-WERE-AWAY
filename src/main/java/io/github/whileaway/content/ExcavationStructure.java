@@ -38,7 +38,9 @@ public final class ExcavationStructure extends Structure {
         if(pieces.size()!=1)return new Evaluation(Optional.empty(),"PIECE_COUNT");
         var box=pieces.getFirst().getBoundingBox();
         var columns=new HashMap<Long,NoiseColumn>();
-        var result=ExcavationTerrain.assess(box.minX(),box.minY(),box.minZ(),
+        var original=new ExcavationTerrain.Origin(box.minX(),box.minY(),box.minZ());
+        var anchor=candidate.orElseThrow().position();
+        var result=ExcavationTerrain.select(original,
                 box.getXSpan(),box.getYSpan(),box.getZSpan(),c.chunkPos().x,c.chunkPos().z,(x,y,z)->{
             if(y<c.heightAccessor().getMinBuildHeight()||y>=c.heightAccessor().getMaxBuildHeight())
                 return ExcavationTerrain.Cell.OTHER;
@@ -48,9 +50,18 @@ public final class ExcavationStructure extends Structure {
             if(!state.getFluidState().isEmpty())return ExcavationTerrain.Cell.OTHER;
             return state.isAir()?ExcavationTerrain.Cell.AIR:DeepEchoSpace.rock(state)
                     ?ExcavationTerrain.Cell.ROCK:ExcavationTerrain.Cell.OTHER;
+        },p->{
+            var moved=anchor.offset(p.x()-original.x(),p.y()-original.y(),p.z()-original.z());
+            var biome=c.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(moved.getX()),
+                    QuartPos.fromBlock(moved.getY()),QuartPos.fromBlock(moved.getZ()),c.randomState().sampler());
+            return c.validBiome().test(biome);
         });
-        if(result!=ExcavationTerrain.Outcome.ACCEPTED)return new Evaluation(Optional.empty(),result.name());
-        return new Evaluation(Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder))),"ACCEPTED");
+        if(result.origin()==null)return new Evaluation(Optional.empty(),result.outcome().name());
+        var p=result.origin();
+        int dx=p.x()-original.x(),dy=p.y()-original.y(),dz=p.z()-original.z();
+        // Translate the existing single rigid piece once. Keep its chosen rotation.
+        if(dx!=0||dy!=0||dz!=0)pieces.getFirst().move(dx,dy,dz);
+        return new Evaluation(Optional.of(new GenerationStub(anchor.offset(dx,dy,dz),Either.right(builder))),"ACCEPTED");
     }
     @Override public StructureType<?> type(){return WhileAway.EXCAVATION_SITE.get();}
 }

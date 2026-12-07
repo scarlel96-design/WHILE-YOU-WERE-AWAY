@@ -12,6 +12,7 @@ SAMPLE = re.compile(
     r"RAIL_BATCH_SAMPLE seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
     r"chunk=(-?\d+),(-?\d+) biome=([\w:./-]+) start=([01]) physical=([01])\s*$"
 )
+APPROACH = re.compile(r"RAIL_BATCH_EXCAVATION_APPROACH seed=(-?\d+) region=(-?\d+),(-?\d+) status=(NO_START|OPEN|BLOCKED)\s*$")
 DONE = re.compile(r"RAIL_BATCH_DONE seed=(-?\d+) samples=(\d+)\s*$")
 
 
@@ -33,6 +34,7 @@ def parse(log, seed):
     expected = expected_samples()
     seen, chunks, rows, done = set(), set(), [], []
     diagnostics = {}
+    approaches = {}
     for line in log.splitlines():
         if "RAIL_BATCH_SAMPLE" in line:
             m = SAMPLE.search(line)
@@ -51,6 +53,15 @@ def parse(log, seed):
             chunks.add(chunk_key)
             rows.append(dict(type=kind, region=region, chunk=chunk,
                              surface_biome=biome, start=int(start), physical=int(physical)))
+        elif "RAIL_BATCH_EXCAVATION_APPROACH" in line:
+            m = APPROACH.search(line)
+            if not m:
+                raise ValueError("malformed excavation approach marker")
+            s, rx, rz, status = m.groups()
+            key = (int(rx), int(rz))
+            if int(s) != seed or key not in REGIONS or key in approaches:
+                raise ValueError("wrong seed, duplicate or unexpected approach")
+            approaches[key] = status
         elif "RAIL_BATCH_DIAGNOSTIC" in line:
             m = DIAGNOSTIC.search(line)
             if not m:
@@ -69,7 +80,14 @@ def parse(log, seed):
         raise ValueError("incomplete survey or missing/duplicate completion marker")
     if diagnostics.keys() != expected:
         raise ValueError("incomplete diagnostic set")
+    if approaches.keys() != REGIONS:
+        raise ValueError("incomplete excavation approach set")
     for row in rows:
+        if row["type"] == "abandoned_excavation":
+            status = approaches[row["region"]]
+            if (status == "NO_START") == bool(row["start"]):
+                raise ValueError("approach/start mismatch")
+            row["final_approach"] = status
         placement, layout = diagnostics[(row["type"], row["region"])]
         row["placement_replay"] = placement
         row["layout_replay"] = layout
@@ -80,6 +98,8 @@ def parse(log, seed):
                 physical_signatures=sum(r["physical"] for r in rows),
                 missing_signatures=missing, rows=rows,
                 replay_mismatches=sum(not r["replay_matches_start"] for r in rows),
+                excavation_open_approaches=sum(r.get("final_approach")=="OPEN" for r in rows),
+                excavation_blocked_approaches=sum(r.get("final_approach")=="BLOCKED" for r in rows),
                 measurement="PLACEMENT_CANDIDATES_ONLY", human_discovery="NOT_TESTED")
 
 
@@ -90,15 +110,18 @@ def self_test():
                      f"chunk={i},0 biome=minecraft:plains start=0 physical=0")
         lines.append(f"RAIL_BATCH_DIAGNOSTIC seed=203 type={kind} region={x},{z} "
                      "placement=ALLOWED layout=RELIEF_REJECTED")
+        if kind == "abandoned_excavation":
+            lines.append(f"RAIL_BATCH_EXCAVATION_APPROACH seed=203 region={x},{z} status=NO_START")
     marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
     assert len(expected_samples()) == 42
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
-    positive = full.replace("start=0 physical=0", "start=1 physical=1", 1)
+    positive = full.replace("start=0 physical=0", "start=1 physical=1", 1).replace("status=NO_START", "status=OPEN", 1)
     assert parse(positive, 203)["physical_signatures"] == 1
     assert parse(positive, 203)["replay_mismatches"] == 1
-    missing = full.replace("start=0 physical=0", "start=1 physical=0", 1)
+    assert parse(positive, 203)["excavation_open_approaches"] == 1
+    missing = full.replace("start=0 physical=0", "start=1 physical=0", 1).replace("status=NO_START", "status=BLOCKED", 1)
     assert len(parse(missing, 203)["missing_signatures"]) == 1
     for invalid in ("\n".join(lines[:-1] + [marker]),
                     full + "\n" + lines[0], full + "\n" + marker,
@@ -107,7 +130,9 @@ def self_test():
                     full.replace("seed=203", "seed=1482", 1),
                     full.replace("start=0 physical=0", "start=0 physical=1", 1),
                     full.replace("minecraft:plains", "unknown", 1),
-                    full.replace("chunk=1,0", "chunk=0,0", 1)):
+                    full.replace("chunk=1,0", "chunk=0,0", 1),
+                    full.replace("status=NO_START", "status=OPEN", 1),
+                    full.replace("status=NO_START", "status=UNKNOWN", 1)):
         try:
             parse(invalid, 203)
         except ValueError:

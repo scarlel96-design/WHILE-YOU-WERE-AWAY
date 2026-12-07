@@ -195,6 +195,28 @@ public final class RailWorldgenProbe {
         }
         return false;
     }
+    /** Disposable survey only. Inspect the actual dry approach after full generation. */
+    static boolean containsExcavationApproach(ServerLevel level,StructureStart start){
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            int width=box.getXSpan(),depth=box.getZSpan();
+            if(box.getYSpan()!=6||!((width==9&&depth==11)||(width==11&&depth==9)))continue;
+            for(int x=(box.minX()-2)>>4;x<=(box.maxX()+2)>>4;x++)
+                for(int z=(box.minZ()-2)>>4;z<=(box.maxZ()+2)>>4;z++)level.getChunk(x,z);
+            var cursor=new BlockPos.MutableBlockPos();
+            if(io.github.whileaway.core.ExcavationTerrain.mouthOpen(box.minX(),box.minY(),box.minZ(),width,depth,(x,y,z)->{
+                var state=level.getBlockState(cursor.set(x,y,z));
+                var cell=io.github.whileaway.core.ExcavationTerrain.Cell.OTHER;
+                if(state.getFluidState().isEmpty()){
+                    if(state.isAir())cell=io.github.whileaway.core.ExcavationTerrain.Cell.AIR;
+                    else if(io.github.whileaway.content.DeepEchoSpace.rock(state))
+                        cell=io.github.whileaway.core.ExcavationTerrain.Cell.ROCK;
+                }
+                return cell;
+            }))return true;
+        }
+        return false;
+    }
     private static boolean bounded(int x, int y, int z) {
         return x > 0 && z > 0 && y > 0 && x <= 32 && z <= 32 && y <= 24;
     }
