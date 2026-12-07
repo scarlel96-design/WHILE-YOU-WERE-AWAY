@@ -267,5 +267,10 @@
   "subtitles.whileaway.weather_hush": "짧게 잦아드는 진동",
   "story.whileaway.field_comparison.compare": "현장 기록 비교: 기상 관측소 %s, 운행 기록소 %s. 관측 기록 18:10과 운행 기록 22:40의 시각 표기 차이는 %s분이다. 같은 날짜인지는 알 수 없다.",
   "story.whileaway.field_comparison.power": "관측 장비 출력 %s → %s. 운행 기록: 출발 1, 도착 0. 두 장소 모두 일부 기록이 누락됐으나 동일 원인이라는 증거는 없다.",
-  "story.whileaway.field_comparison.train": "붕괴 지점의 열차 잔상도 기록돼 있다. 관측소와의 관계는 확인되지 않았다."
+  "story.whileaway.field_comparison.train": "붕괴 지점의 열차 잔상도 기록돼 있다. 관측소와의 관계는 확인되지 않았다.",
+  "story.whileaway.post.accepted": "우편 분류 기록 B-08: 19:25, 접수 3건.",
+  "story.whileaway.post.receipts": "우편 수령 기록 B-08: 20:15, 수령증 2건.",
+  "story.whileaway.post.repeat": "이미 기록한 우편 자료다.",
+  "story.whileaway.post.compare": "같은 분류 번호에 접수 3건과 수령증 2건이 남아 있다. 나머지 우편물의 배달 여부와 날짜는 확인되지 않았다.",
+  "story.whileaway.post.incomplete": "우편 분류소의 기록 하나가 남아 있다. 다른 기록을 찾아보자."
 }

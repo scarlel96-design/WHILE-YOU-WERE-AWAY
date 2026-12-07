@@ -267,5 +267,10 @@
   "subtitles.whileaway.weather_hush": "Brief fading vibration",
   "story.whileaway.field_comparison.compare": "Field comparison: weather station %s, dispatch archive %s. The recorded clock times 18:10 and 22:40 differ by %s minutes. The dates are unknown.",
   "story.whileaway.field_comparison.power": "Instrument output %s to %s. Dispatch: 1 departure, 0 arrivals. Both sites have missing readings or records, but a shared cause is not established.",
-  "story.whileaway.field_comparison.train": "A train-like image at the collapse point is also recorded. Its relationship to the weather station is unknown."
+  "story.whileaway.field_comparison.train": "A train-like image at the collapse point is also recorded. Its relationship to the weather station is unknown.",
+  "story.whileaway.post.accepted": "Postal batch B-08: 19:25, three accepted items.",
+  "story.whileaway.post.receipts": "Postal batch B-08: 20:15, two receipts.",
+  "story.whileaway.post.repeat": "This postal record is already noted.",
+  "story.whileaway.post.compare": "The same batch label has three accepted items and two receipts. Delivery of the remaining item and the dates are unknown.",
+  "story.whileaway.post.incomplete": "One postal record remains in the notebook. Find the other record."
 }

@@ -570,4 +570,23 @@ for suffix in ('anomaly_hint','anomaly_unavailable','anomaly_warning','anomaly_r
     for lang in (ko,en):check(bool(lang.get('story.whileaway.weather.'+suffix,'')), 'weather anomaly localization')
 for suffix in ('compare','power','train'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.field_comparison.'+suffix,'')), 'field comparison text')
+post=readnbt(R/'data/whileaway/structure/post_sorting_office.nbt')
+check(post['size']==[15,10,15] and not post['entities'],'post extent')
+pc=station_cells(post)
+check(len(pc)==2250,'post complete volume')
+for x in (6,7,8):
+    for z in range(15):
+        check(pc[x,0,z][0]['Name']=='minecraft:polished_andesite','post route floor')
+        for y in (1,2,3):
+            check(pc[x,y,z][0]['Name']=='minecraft:air','post route clear')
+for p,lines in (((3,2,1),['08','우편 분류소','POST','SORTING']),((1,2,5),['B-08','ACCEPTED 03','19:25','접수 3']),((13,2,10),['B-08','RECEIPTS 02','20:15','수령증 2'])):
+    check(pc[p][0]['Name']=='minecraft:oak_wall_sign','post sign')
+    check([json.loads(t)['text'] for t in pc[p][1]['front_text']['messages']]==lines,'post exact record')
+for x in (1,13):
+    for z in (6,8,9,11,12):
+        check(pc[x,1,z][0]['Name']=='minecraft:barrel' and pc[x,2,z][0]['Name']=='minecraft:bookshelf','post sorting shelves')
+pp=json.loads((R/'data/whileaway/worldgen/template_pool/post_sorting_office.json').read_text())
+check(pp['elements'][0]['element']['processors']=='whileaway:rail_sites','post protected processor')
+for suffix in ('accepted','receipts','repeat','compare','incomplete'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.post.'+suffix,'')), 'post localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

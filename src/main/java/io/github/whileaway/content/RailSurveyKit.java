@@ -93,6 +93,8 @@ public final class RailSurveyKit extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (PostNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (WeatherNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         if (DispatchNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
@@ -172,6 +174,7 @@ public final class RailSurveyKit extends Item {
             ExcavationNotebook.summary(server,stack);
             DispatchNotebook.summary(server,stack);
             WeatherNotebook.summary(server,stack);
+            PostNotebook.summary(server,stack);
             FieldComparison.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(

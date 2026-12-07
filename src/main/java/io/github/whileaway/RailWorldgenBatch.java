@@ -22,7 +22,7 @@ public final class RailWorldgenBatch {
     private static final int[][] REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2}};
     private static final int[][] ANNEX_REGIONS = {{0,0},{1,0},{0,1},{-1,-1},{2,-1},{-1,2},
             {2,0},{0,2},{1,1},{-1,0},{0,-1},{2,2}};
-    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive", "weather_station"};
+    private static final String[] TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive", "weather_station", "post_sorting_office"};
 
     @SubscribeEvent
     public void started(ServerStartedEvent event) throws IOException {
@@ -49,7 +49,7 @@ public final class RailWorldgenBatch {
                 return;
             }
             survey(server.overworld());
-            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (4*REGIONS.length+5*ANNEX_REGIONS.length));
+            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (4*REGIONS.length+6*ANNEX_REGIONS.length));
         } finally {
             // Request normal shutdown and saving. Never halt the JVM.
             server.halt(false);
@@ -72,7 +72,7 @@ public final class RailWorldgenBatch {
             }
             if (placement == null) throw new IllegalStateException("Missing structure set: " + type);
             var visited = new HashSet<Long>();
-            for (int[] region : (type.equals("observation_annex")||type.equals("rail_signal_office")||type.equals("abandoned_excavation")||type.equals("dispatch_archive")||type.equals("weather_station")) ? ANNEX_REGIONS : REGIONS) {
+            for (int[] region : (type.equals("observation_annex")||type.equals("rail_signal_office")||type.equals("abandoned_excavation")||type.equals("dispatch_archive")||type.equals("weather_station")||type.equals("post_sorting_office")) ? ANNEX_REGIONS : REGIONS) {
                 var candidate = placement.getPotentialStructureChunk(level.getSeed(),
                         region[0] * placement.spacing(), region[1] * placement.spacing());
                 if (!visited.add(candidate.toLong())) throw new IllegalStateException("Duplicate candidate");
@@ -119,6 +119,7 @@ public final class RailWorldgenBatch {
                         case "abandoned_station" -> RailWorldgenProbe.containsStationStoryObjects(level,start);
                         case "dispatch_archive" -> RailWorldgenProbe.containsDispatchArchive(level,start);
                         case "weather_station" -> RailWorldgenProbe.containsWeatherStation(level,start);
+                        case "post_sorting_office" -> RailWorldgenProbe.containsPostOffice(level,start);
                         default -> throw new IllegalStateException("Unexpected survey type");
                     };
                 }
