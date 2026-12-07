@@ -32,6 +32,7 @@ public final class Afterimage extends Monster implements GeoEntity {
     private UUID owner;
     private BlockPos origin;
     private long born=-1;
+    private int lastWindupSound=-1;
     private State state=AfterimageLogic.initial();
     public Afterimage(EntityType<? extends Monster> type,Level level){super(type,level);xpReward=0;}
     public static AttributeSupplier.Builder attributes(){
@@ -81,7 +82,10 @@ public final class Afterimage extends Monster implements GeoEntity {
                     &&EncounterCoordinator.active(p,Kind.AFTERIMAGE)&&AfterimageEvents.outside(p)
                     &&hasLineOfSight(p)&&p.hasLineOfSight(this)&&!watched(p,true)&&distanceToSqr(p)<=4)
                 doHurtTarget(p);
-            if(result.cue()==Cue.EVADE)p.displayClientMessage(Component.translatable("story.whileaway.afterimage.evaded"),true);
+            if(result.cue()==Cue.EVADE){
+                StoryEvents.sound(p,WhileAway.AFTERIMAGE_WITHDRAW.get(),SoundSource.HOSTILE,blockPosition(),.38f);
+                p.displayClientMessage(Component.translatable("story.whileaway.afterimage.evaded"),true);
+            }
             finish();return;
         }
         if(state.phase()==Phase.APPROACH){
@@ -98,7 +102,10 @@ public final class Afterimage extends Monster implements GeoEntity {
             if(sight&&!gaze)getLookControl().setLookAt(p);
         }
         if(result.cue()==Cue.WINDUP){
-            StoryEvents.sound(p,WhileAway.FIGURE_UNFOLD.get(),SoundSource.HOSTILE,blockPosition(),.48f);
+            if(AfterimageLogic.mayPlayWindup((int)age,lastWindupSound)){
+                StoryEvents.sound(p,WhileAway.AFTERIMAGE_WINDUP.get(),SoundSource.HOSTILE,blockPosition(),.48f);
+                lastWindupSound=(int)age;
+            }
             p.displayClientMessage(Component.translatable("story.whileaway.afterimage.windup"),true);
         }
         var path=getNavigation().getPath();if(path!=null&&!pathAllowed(l,path))getNavigation().stop();

@@ -22,4 +22,14 @@ for name, expected in metadata.items():
 # At nominal 20 TPS, each dispatch cue must finish before the next cue or recovery.
 for name, max_seconds in {'dispatch_departure':2.0,'dispatch_reply':1.8,'dispatch_absent':1.7}.items():
     assert metadata[name]['seconds'] < max_seconds, name
+# Afterimage: nominal 20 TPS; warning before movement, windup before damage
+# and before the next possible audio replay. Measure signal bounds without playback.
+for name, max_seconds in {'afterimage_warning':1.9,'afterimage_windup':1.0,'afterimage_withdraw':1.0}.items():
+    expected=metadata[name]
+    assert expected['seconds'] < max_seconds, name
+    samples,rate=sf.read(root / f'src/main/resources/assets/whileaway/sounds/{name}.ogg',always_2d=True)
+    peak=float(np.max(np.abs(samples)))
+    rms=float(np.sqrt(np.mean(samples**2)))
+    assert 0<peak<.80 and 0<rms<.20, name
+    assert abs(peak-expected['peak'])<.0001 and abs(rms-expected['rms'])<.0001, name
 print(f'PASS audio files={len(metadata)}; decoded/finite/duration/mono/44100Hz/peak<0.95; playback=NONE')

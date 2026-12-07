@@ -63,7 +63,7 @@ public final class AfterimageEvents {
             if(!l.addFreshEntity(mob))continue;
             if(!EncounterCoordinator.reserve(p,Kind.AFTERIMAGE)){mob.discard();return false;}
             LAST.put(p,now);
-            StoryEvents.sound(p,WhileAway.DISPATCH_ABSENT.get(),SoundSource.HOSTILE,at,.5f);
+            StoryEvents.sound(p,WhileAway.AFTERIMAGE_WARNING.get(),SoundSource.HOSTILE,at,.5f);
             var msg=Component.translatable("story.whileaway.afterimage.warning");
             p.displayClientMessage(msg,false);p.displayClientMessage(msg,true);
             return true;

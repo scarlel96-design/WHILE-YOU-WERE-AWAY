@@ -124,5 +124,35 @@
     "bytes": 13749,
     "sha256": "8d8c9233f5df0df1a318112f7c214a8c451dc5e113994665e3020986f2ab87b2",
     "source": "Original deterministic PCM synthesis; tools/generate-r37-audio.py; staged direct Vorbis, run 47776934416"
+  },
+  "afterimage_warning": {
+    "seconds": 1.65,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.47153007984161377,
+    "rms": 0.08830221107295666,
+    "bytes": 18492,
+    "sha256": "9e5060f04097a15b2476ecdc59632ce31ddd8879d893403617b71fc04360b52e",
+    "source": "Original deterministic PCM synthesis; tools/generate-r48-audio.py; direct Vorbis; staging run 47794765456"
+  },
+  "afterimage_windup": {
+    "seconds": 0.88,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.45857593417167664,
+    "rms": 0.08114605413008895,
+    "bytes": 12101,
+    "sha256": "0cb767c751b107598dedc22fbdc7ca9b23193d351521753ef12e3ff7ecc2870f",
+    "source": "Original deterministic PCM synthesis; tools/generate-r48-audio.py; direct Vorbis; staging run 47794765456"
+  },
+  "afterimage_withdraw": {
+    "seconds": 0.72,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.4617692530155182,
+    "rms": 0.08511544585594115,
+    "bytes": 10578,
+    "sha256": "6be7c7c998dfc5dfbf7f2df9dc1d2656c98a08ab33c2712100ac48e7525873ca",
+    "source": "Original deterministic PCM synthesis; tools/generate-r48-audio.py; direct Vorbis; staging run 47794765456"
   }
 }

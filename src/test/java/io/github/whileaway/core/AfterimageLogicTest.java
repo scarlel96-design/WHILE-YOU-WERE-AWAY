@@ -5,6 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class AfterimageLogicTest {
+    @Test void windupAudioCadenceDoesNotChangeAttackClock(){
+        assertFalse(mayPlayWindup(WARNING-1,-1));assertTrue(mayPlayWindup(WARNING,-1));
+        for(int t=WARNING;t<WARNING+WINDUP_SOUND_GAP;t++)assertFalse(mayPlayWindup(t,WARNING));
+        assertTrue(mayPlayWindup(WARNING+WINDUP_SOUND_GAP,WARNING));
+        assertFalse(mayPlayWindup(WARNING,WARNING+1));assertFalse(mayPlayWindup(LIFE,WARNING));
+        assertFalse(mayPlayWindup(WARNING,-2));
+    }
     private State advance(){
         var s=initial();
         for(int t=0;t<WARNING;t++)s=step(s,t,true,true,false,true).state();

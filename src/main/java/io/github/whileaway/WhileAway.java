@@ -76,6 +76,9 @@ public final class WhileAway {
     public static final DeferredHolder<SoundEvent, SoundEvent> DISPATCH_DEPARTURE = sound("dispatch_departure");
     public static final DeferredHolder<SoundEvent, SoundEvent> DISPATCH_REPLY = sound("dispatch_reply");
     public static final DeferredHolder<SoundEvent, SoundEvent> DISPATCH_ABSENT = sound("dispatch_absent");
+    public static final DeferredHolder<SoundEvent, SoundEvent> AFTERIMAGE_WARNING = sound("afterimage_warning");
+    public static final DeferredHolder<SoundEvent, SoundEvent> AFTERIMAGE_WINDUP = sound("afterimage_windup");
+    public static final DeferredHolder<SoundEvent, SoundEvent> AFTERIMAGE_WITHDRAW = sound("afterimage_withdraw");
     public static final DeferredHolder<SoundEvent, SoundEvent> KNOCK = sound("distant_knock");
     public static final DeferredHolder<SoundEvent, SoundEvent> STEPS = sound("returning_steps");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREATH = sound("wayfarer_breath");

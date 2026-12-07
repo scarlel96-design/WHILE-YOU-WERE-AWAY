@@ -241,5 +241,8 @@
   "entity.whileaway.afterimage": "Afterimage",
   "story.whileaway.afterimage.warning": "A tall shape moves away from your gaze. Keep looking at it to make it withdraw.",
   "story.whileaway.afterimage.windup": "The Afterimage opens its arms. Look directly at it or move out of reach.",
-  "story.whileaway.afterimage.evaded": "The shape stops and disappears."
+  "story.whileaway.afterimage.evaded": "The shape stops and disappears.",
+  "subtitles.whileaway.afterimage_warning": "Low warped metallic resonance",
+  "subtitles.whileaway.afterimage_windup": "Quickly snapping joints",
+  "subtitles.whileaway.afterimage_withdraw": "Fading hollow metallic resonance"
 }

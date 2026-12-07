@@ -4,11 +4,16 @@ package io.github.whileaway.core;
 public final class AfterimageLogic {
     public static final int LIFE=240, WARNING=40, HOLD=40, WINDUP=24, COOLDOWN=7200;
     public static final double GAZE=.92;
+    public static final int WINDUP_SOUND_GAP=20;
     public enum Phase { WARNING, APPROACH, STILL, WINDUP, END }
     public enum Cue { NONE, WINDUP, EVADE, HIT, END }
     public record State(Phase phase,int since,int watched,int last){}
     public record Result(State state,Cue cue){}
     private AfterimageLogic(){}
+    /** Limit repeated audio, not attack warning text or state transitions. */
+    public static boolean mayPlayWindup(int age,int last){
+        return age>=WARNING&&age<LIFE&&(last==-1||(last>=WARNING&&age>=last&&age-last>=WINDUP_SOUND_GAP));
+    }
     public static State initial(){return new State(Phase.WARNING,0,0,-1);}
     public static boolean watched(double dot,boolean sight){
         return sight&&Double.isFinite(dot)&&dot>=GAZE&&dot<=1.000001;
