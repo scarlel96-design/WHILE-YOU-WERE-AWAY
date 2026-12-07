@@ -515,10 +515,10 @@ if len(sys.argv)>1:
             if p.is_file():check(p.relative_to(R).as_posix() in archive.namelist(),'shipped resource '+str(p))
         check('io/github/whileaway/WhileAway.class' in archive.namelist(),'compiled entry point')
         check(not any('/minecraft/' in n and n.endswith('.ogg') for n in archive.namelist()),'no bundled original soundtrack')
-print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
 
 for suffix in ('hint','warning','appear','fracture','recovery','record','record_location'):
     for data in (ko,en):check(bool(data.get('story.whileaway.collapse.'+suffix,'').strip()),'collapse text')
 
 for suffix in ('depart_hint','hint','departed','warning','appear','recovery','record','examined'):
     for data in (ko,en):check(bool(data.get('story.whileaway.collapse.return_'+suffix,'').strip()),'collapse return text')
+print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

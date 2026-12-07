@@ -230,5 +230,10 @@
   "story.whileaway.collapse.return_appear": "떨어진 승강장의 조각 세 개가 잠시 나타난다.",
   "story.whileaway.collapse.return_recovery": "잔상이 사라졌다. 실제 지형에는 변화가 없다.",
   "story.whileaway.collapse.return_record": "수첩: 붕괴 이후 조각의 잔상이 다시 나타났다. 실제 물질이었는지는 확인되지 않았다.",
-  "story.whileaway.collapse.return_examined": "붕괴 관측 장소 재조사 기록 완료."
+  "story.whileaway.collapse.return_examined": "붕괴 관측 장소 재조사 기록 완료.",
+  "story.whileaway.life.yeoul_morning": "아침에는 잠깐 거리를 걸어. 불빛만 보고 있으면 하루가 너무 길어.",
+  "story.whileaway.life.yeoul_approach": "돌아오는 길에 걸리는 것이 없는지 살펴보고 있어.",
+  "story.whileaway.life.yeoul_evening": "해가 지기 전에 한 번 더 거리를 둘러보려고.",
+  "story.whileaway.life.yeoul_route_blocked": "오늘은 그쪽 길이 막혀 있어. 무리해서 지나가지는 않을 거야.",
+  "story.whileaway.life.yeoul_walking": "아직 가는 중이야. 할 일을 마치고 이야기하자."
 }

@@ -230,5 +230,10 @@
   "story.whileaway.collapse.return_appear": "Three fragments of the fallen platform briefly appear.",
   "story.whileaway.collapse.return_recovery": "The remnants disappear. The physical terrain is unchanged.",
   "story.whileaway.collapse.return_record": "Notebook: fragments reappeared after the collapse. Their physical nature remains unconfirmed.",
-  "story.whileaway.collapse.return_examined": "Collapse observation site re-examination complete."
+  "story.whileaway.collapse.return_examined": "Collapse observation site re-examination complete.",
+  "story.whileaway.life.yeoul_morning": "I take a short walk in the morning. A whole day staring at the light feels too long.",
+  "story.whileaway.life.yeoul_approach": "I'm checking the approach for anything in the way.",
+  "story.whileaway.life.yeoul_evening": "I want to look around the street once more before night.",
+  "story.whileaway.life.yeoul_route_blocked": "That route is blocked today. I won't force my way through.",
+  "story.whileaway.life.yeoul_walking": "I'm still on my way. Let's talk when I'm done."
 }

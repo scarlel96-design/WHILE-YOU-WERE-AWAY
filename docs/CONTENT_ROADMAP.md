@@ -186,3 +186,6 @@ R37 Linux/Windows 184/184, 59,510 assets, 19 decodes; 216 candidates/19 starts/1
 
 ## 39. 2026-12-07 V2-04 collapse return investigation
 R38 Linux 185/185, 59,513 assets, 19 decodes; other CI pending at start. R39 adds departure >=48 and return <=12 notebook interaction, separate 100-tick sequence, three guarded nonphysical fragments and additive examined record. Retain original collapse and archive evidence, same-site replay guard, server/client opt-out, no world mutation. New packet and tests; actual client and CI pending. WWA-WORLD-05 PARTIAL; physical scar still deferred, GAP-006/010 OPEN. [R39](work/V2-04-R39.md).
+
+## 40. 2026-12-07 V2-04 Yeoul ordinary-life expansion
+R39 Linux 186/186, 19 decodes, build PASS but asset FAIL from concatenated localization key. R40 explicit complete keys and final asset summary after all checks; no gate relaxation. Settled layout-v3 Yeoul adds morning/evening walks, seven-task pure schedule, actual arrival-sensitive dialogue, blocked target home fallback and actual bench check. Legacy routes, identity, Return Network priority, dependency and path budgets unchanged. New pure tests and authored route checks; real navigation and CI pending. Doyun/Miru deferred. GAP-006/010 OPEN. [R40](work/V2-04-R40.md).

@@ -112,8 +112,11 @@ public final class DispatchNotebook {
                 var origin=BlockPos.of(t.getLong("CollapseOrigin"));
                 p.displayClientMessage(Component.translatable("story.whileaway.collapse.record_location",origin.getX(),origin.getY(),origin.getZ()),false);
                 var trace=collapseTrace(stack);
-                if(trace!=null)p.displayClientMessage(Component.translatable("story.whileaway.collapse.return_"+
-                        (trace.examined()?"examined":trace.departed()?"hint":"depart_hint")),false);
+                if(trace!=null){
+                    String key=trace.examined()?"story.whileaway.collapse.return_examined":
+                            trace.departed()?"story.whileaway.collapse.return_hint":"story.whileaway.collapse.return_depart_hint";
+                    p.displayClientMessage(Component.translatable(key),false);
+                }
             }else p.displayClientMessage(Component.translatable("story.whileaway.collapse.hint"),false);
         }
     }
