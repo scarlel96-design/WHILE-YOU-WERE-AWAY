@@ -359,5 +359,13 @@
   "story.whileaway.viewpoint.hint": "The two points lie on the same vertical line at the center of the station. Inspect the ceiling directly over the central aisle with the survey kit.",
   "story.whileaway.viewpoint.plates": "Read both V-07 plates first.",
   "story.whileaway.viewpoint.changed": "The current ceiling or recorded viewpoint geometry does not match. No comparison was recorded.",
-  "story.whileaway.viewpoint.record": "V-07: the claimed eye point lies inside the solid copper roof, and the solid wooden ceiling blocks the downward view. This conflicts with the current layout. The date, historical layout and origin of the record are unknown."
+  "story.whileaway.viewpoint.record": "V-07: the claimed eye point lies inside the solid copper roof, and the solid wooden ceiling blocks the downward view. This conflicts with the current layout. The date, historical layout and origin of the record are unknown.",
+  "story.whileaway.shadow_comparison.annex_hint": "Return to annex 03 (%s). Recheck the EMPTY record while sneaking with the notebook. Keep both lamps lit and the booth empty.",
+  "story.whileaway.shadow_comparison.weather_hint": "Return to station V-07 (%s). Recheck the central ceiling while sneaking with the notebook.",
+  "story.whileaway.shadow_comparison.changed": "The current source or its geometry does not match the recheck conditions. The earlier note is unchanged.",
+  "story.whileaway.shadow_comparison.repeat": "This local recheck is already recorded.",
+  "story.whileaway.shadow_comparison.annex_check": "Annex 03: the sealed booth is still empty with both lamps lit. This verifies the current room, not a recurrence of the shadow.",
+  "story.whileaway.shadow_comparison.weather_check": "V-07: the claimed eye point and the downward path are still obstructed in the present layout.",
+  "story.whileaway.shadow_comparison.limit": "The two observations concern a missing visible source and a blocked claimed viewpoint. Their dates, authors and historical conditions cannot be matched.",
+  "story.whileaway.shadow_comparison.question": "Unanswered: were the records intended to describe what occurred, or where an observation was made?"
 }

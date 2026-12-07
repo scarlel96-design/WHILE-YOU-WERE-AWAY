@@ -30,6 +30,12 @@ public final class ShadowTraceNotebook {
             var t=tag.getCompound(KEY);t.putBoolean("WallTrace",true);tag.put(KEY,t);
         });return true;
     }
+    public static AnnexObservation.Site completedSite(ItemStack book){
+        var t=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
+        if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return null;
+        var s=new AnnexObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+        return recorded(book,s)?s:null;
+    }
     public static void summary(ServerPlayer p,ItemStack book){
         var t=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
         if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return;

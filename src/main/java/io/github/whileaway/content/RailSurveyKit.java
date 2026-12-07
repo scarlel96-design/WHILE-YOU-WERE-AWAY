@@ -93,6 +93,8 @@ public final class RailSurveyKit extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.PASS;
+        if (ShadowComparison.read(player, context.getItemInHand(), context.getClickedPos()))
+            return InteractionResult.SUCCESS;
         if (WaterworksNotebook.read(player, context.getItemInHand(), context.getClickedPos()))
             return InteractionResult.SUCCESS;
         if (LedgerAudit.read(player, context.getItemInHand(), context.getClickedPos()))
@@ -192,6 +194,7 @@ public final class RailSurveyKit extends Item {
             MemoryFragmentNotebook.summary(server,stack);
             ShadowTraceNotebook.summary(server,stack);
             ViewpointTrace.summary(server,stack);
+            ShadowComparison.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);

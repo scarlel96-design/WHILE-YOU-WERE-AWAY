@@ -64,6 +64,12 @@ public final class ViewpointTrace {
             var t=tag.getCompound(KEY);t.putInt(FIELD,7);tag.put(KEY,t);
         });return true;
     }
+    public static WeatherObservation.Site completedSite(ItemStack book){
+        var t=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
+        if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return null;
+        var s=new WeatherObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+        return flags(book,s)==7?s:null;
+    }
     public static void summary(ServerPlayer p,ItemStack book){
         var t=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
         if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return;

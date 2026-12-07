@@ -8,12 +8,10 @@ import io.github.whileaway.core.EncounterTempo.Kind;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -32,10 +30,7 @@ public final class ShadowTraceEvents {
                 ||!s.inCorridor(p.blockPosition()))return false;
         var l=p.serverLevel();
         if(!AnnexObservation.intact(l,s)||!ShadowTraceSpace.clear(l,s,q->ListenerEvents.loaded(l,q)))return false;
-        var a=s.at(9,1,4);var b=s.at(11,4,10);
-        var booth=new AABB(Math.min(a.getX(),b.getX()),Math.min(a.getY(),b.getY()),Math.min(a.getZ(),b.getZ()),
-                Math.max(a.getX(),b.getX())+1,Math.max(a.getY(),b.getY())+1,Math.max(a.getZ(),b.getZ())+1);
-        return l.getEntitiesOfClass(LivingEntity.class,booth).isEmpty()
+        return ShadowTraceSpace.unoccupied(l,s)
                 &&l.getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),m->m.getTarget()==p).isEmpty();
     }
     public static boolean read(ServerPlayer p,ItemStack book,AnnexObservation.Site s,BlockPos clicked){

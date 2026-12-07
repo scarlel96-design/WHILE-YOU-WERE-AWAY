@@ -42,6 +42,7 @@ public final class AnnexNotebook {
             entry.putInt("Flags",flags&AnnexLogic.MASK);
             if(offered&&AnnexLogic.completed(flags))entry.putBoolean("EchoOffered",true);
             if(trace&&AnnexLogic.completed(flags))entry.putBoolean("WallTrace",true);
+            else tag.remove("whileawayShadowComparison");
             tag.put(KEY,entry);
         });
     }

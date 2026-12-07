@@ -359,5 +359,13 @@
   "story.whileaway.viewpoint.hint": "두 좌표는 관측소 중앙의 같은 수직선에 있다. 조사 수첩으로 중앙 통로 바로 위 천장을 확인하자.",
   "story.whileaway.viewpoint.plates": "V-07의 두 기록판을 먼저 읽자.",
   "story.whileaway.viewpoint.changed": "현재 천장 또는 기록 좌표의 구조가 일치하지 않는다. 대조 결과를 기록하지 않았다.",
-  "story.whileaway.viewpoint.record": "V-07: 기록상 관찰 시점은 단단한 구리 지붕 내부에 있다. 목재 천장도 아래쪽 시야를 차단한다. 현재 구조와 모순되지만 기록 날짜, 당시 구조 및 기록의 출처는 알 수 없다."
+  "story.whileaway.viewpoint.record": "V-07: 기록상 관찰 시점은 단단한 구리 지붕 내부에 있다. 목재 천장도 아래쪽 시야를 차단한다. 현재 구조와 모순되지만 기록 날짜, 당시 구조 및 기록의 출처는 알 수 없다.",
+  "story.whileaway.shadow_comparison.annex_hint": "관측실 03(%s)으로 돌아가자. 두 표시등이 켜져 있고 공실이 비어 있을 때, 웅크리고 조사 수첩으로 공실 기록을 다시 확인하자.",
+  "story.whileaway.shadow_comparison.weather_hint": "기상 관측소 V-07(%s)으로 돌아가자. 웅크리고 조사 수첩으로 중앙 천장을 다시 확인하자.",
+  "story.whileaway.shadow_comparison.changed": "현재 자료 또는 구조가 재확인 조건과 일치하지 않는다. 기존 기록은 변경하지 않았다.",
+  "story.whileaway.shadow_comparison.repeat": "이미 재확인한 현장이다.",
+  "story.whileaway.shadow_comparison.annex_check": "관측실 03: 두 표시등이 켜진 밀폐된 공실은 여전히 비어 있다. 현재 공간을 확인했을 뿐 그림자가 다시 나타난 것은 아니다.",
+  "story.whileaway.shadow_comparison.weather_check": "V-07: 현재 구조에서도 기록상 시점과 아래 방향의 관찰 경로가 차단되어 있다.",
+  "story.whileaway.shadow_comparison.limit": "두 관찰은 보이는 근원의 부재와 차단된 기록상 시점에 관한 것이다. 날짜, 작성자, 당시 구조는 서로 대조할 수 없다.",
+  "story.whileaway.shadow_comparison.question": "남은 의문: 이 기록들은 발생한 사건을 묘사한 것일까, 아니면 사건을 관찰한 위치를 묘사한 것일까?"
 }

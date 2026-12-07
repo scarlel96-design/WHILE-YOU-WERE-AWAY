@@ -680,4 +680,6 @@ check(wv[6,2,6][0]['Name']=='minecraft:air','target volume')
 check(wp['elements'][0]['element']['location']=='whileaway:weather_station_v2','new starts use revision')
 for suffix in ('source','eye','target','hint','plates','changed','record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.viewpoint.'+suffix,'')),'viewpoint text')
+for suffix in ('annex_hint','weather_hint','changed','repeat','annex_check','weather_check','limit','question'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.shadow_comparison.'+suffix,'')),'shadow comparison text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
