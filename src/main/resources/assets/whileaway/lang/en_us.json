@@ -334,5 +334,9 @@
   "story.whileaway.woodland_trace.limit": "These are observed responses, not proof of the creature's origin or a universal weakness.",
   "subtitles.whileaway.thicket_warning": "Twigs snap irregularly",
   "subtitles.whileaway.thicket_windup": "Dry jaw and joints rattle",
-  "subtitles.whileaway.thicket_withdraw": "Branches crack farther away"
+  "subtitles.whileaway.thicket_withdraw": "Branches crack farther away",
+  "story.whileaway.threshold.arrival": "Footsteps approach the closed doorway.",
+  "story.whileaway.threshold.knock": "A quiet knock comes from the door.",
+  "story.whileaway.threshold.inside": "A single step sounds on the inside. The door is still closed.",
+  "story.whileaway.threshold.end": "Nothing else happens."
 }

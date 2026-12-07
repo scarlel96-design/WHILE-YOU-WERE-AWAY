@@ -659,4 +659,6 @@ for k in ('entity.whileaway.thicket','story.whileaway.thicket.warning','story.wh
     for lang in (ko,en):check(bool(lang.get(k,'')),'thicket localization')
 for suffix in ('hint','recorded','repeat','quiet','cover','limit'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.woodland_trace.'+suffix,'')),'woodland trace text')
+for suffix in ('arrival','knock','inside','end'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.threshold.'+suffix,'')),'threshold text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

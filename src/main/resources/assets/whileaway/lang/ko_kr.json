@@ -334,5 +334,9 @@
   "story.whileaway.woodland_trace.limit": "관찰한 반응일 뿐, 개체의 기원이나 모든 상황에 적용되는 약점은 확인하지 못했다.",
   "subtitles.whileaway.thicket_warning": "나뭇가지가 불규칙하게 꺾인다",
   "subtitles.whileaway.thicket_windup": "마른 턱과 관절이 떨린다",
-  "subtitles.whileaway.thicket_withdraw": "나뭇가지가 멀어지며 부러진다"
+  "subtitles.whileaway.thicket_withdraw": "나뭇가지가 멀어지며 부러진다",
+  "story.whileaway.threshold.arrival": "닫힌 문 쪽으로 발소리가 다가온다.",
+  "story.whileaway.threshold.knock": "문에서 조용한 노크 소리가 난다.",
+  "story.whileaway.threshold.inside": "문 안쪽에서 발소리가 한 번 난다. 문은 여전히 닫혀 있다.",
+  "story.whileaway.threshold.end": "더는 아무 일도 일어나지 않는다."
 }

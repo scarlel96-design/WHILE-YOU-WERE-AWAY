@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO, UNCLAIMED, BACKFLOW, FOREST_ECHO, THICKET;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO, UNCLAIMED, BACKFLOW, FOREST_ECHO, THICKET, THRESHOLD;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -28,6 +28,7 @@ public final class StoryConfig {
         BACKFLOW=b.comment("Allow the optional private waterworks reverse-flow anomaly. No changes to water or terrain.").define("waterworksBackflow",true);
         FOREST_ECHO=b.comment("Allow the optional dusk woodland echo. No physical entity or terrain changes.").define("forestEcho",true);
         THICKET=b.comment("Allow the optional bounded woodland pursuer after a completed forest echo.").define("thicketEncounter",true);
+        THRESHOLD=b.comment("Allow rare nonhostile sounds at a familiar closed doorway. No changes to home, bed, door or inventory.").define("homeThreshold",true);
         SPEC = b.build();
     }
     private StoryConfig() {}
