@@ -103,7 +103,7 @@ public final class FishingEchoEvents {
                     p.displayClientMessage(Component.translatable("story.whileaway.fishing_echo.fade"),true);
                 }
                 case COMPLETE -> {
-                    visits.remove(p);p.displayClientMessage(Component.translatable("story.whileaway.fishing_echo.end"),true);return;
+                    visits.remove(p);SiltjawEvents.arm(p,v.line());p.displayClientMessage(Component.translatable("story.whileaway.fishing_echo.end"),true);return;
                 }
                 case NONE -> {}
             }

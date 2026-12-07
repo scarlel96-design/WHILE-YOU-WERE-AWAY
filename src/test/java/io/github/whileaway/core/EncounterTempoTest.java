@@ -56,5 +56,6 @@ class EncounterTempoTest {
         assertTrue(Kind.MUSTER.duration>MusterEchoLogic.TOTAL);
         assertTrue(Kind.TRANSFER.duration>TransferEchoLogic.TOTAL);
         assertTrue(Kind.FISHING.duration>FishingEchoLogic.TOTAL);
+        assertTrue(Kind.SILTJAW.duration>SiltjawLogic.LIFE);
     }
 }
