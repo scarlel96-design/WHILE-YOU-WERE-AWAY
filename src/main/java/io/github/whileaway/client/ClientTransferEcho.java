@@ -65,14 +65,14 @@ public final class ClientTransferEcho {
             try{
                 pose.translate(at.getX()+.5-cam.x,at.getY()+1.003-cam.y,at.getZ()+.5-cam.z);
                 pose.mulPose(Axis.YP.rotationDegrees(-90f*site.turns()+(z-4)*8f));
+                // Pivot at the near edge. No part of the rising sheet enters the counter.
+                pose.translate(-.27,0,-.35);
                 if(z==4){
                     float t=Math.min(1f,phaseAge/20f);
                     float angle=phase==2?78f*t:phase==3?78f*(1-t):0;
                     pose.mulPose(Axis.XP.rotationDegrees(-angle));
                 }
-                pose.translate(-.27,0,0);
                 pose.scale(.54f,.012f,.70f);
-                pose.translate(0,0,-.5);
                 mc.getBlockRenderer().renderSingleBlock(Blocks.WHITE_CONCRETE.defaultBlockState(),
                         pose,buffers,LightTexture.pack(8,8),OverlayTexture.NO_OVERLAY);
             }finally{pose.popPose();}
