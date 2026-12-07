@@ -276,6 +276,54 @@
         "docs/work/V2-04-R68.md",
         "docs/work/V2-04-R69.md"
       ]
+    },
+    {
+      "id": "B_K04_UNACCOUNTED_PORTIONS",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "K-04 communal kitchen: 07:00 breakfast places, D4 supper preparation and distribution closure",
+      "likely_initial_interpretation": "An ordinary twelve-place meal service was interrupted or closed after seven portions were issued",
+      "actual_meaning": "The D4 preparation and issue counts differ by five portions. The present twelve seats are observable. The closure cause, date, disposition of remaining portions and resident identities remain unknown.",
+      "reinforcement": "Physical seating, table and serving-counter comparison; later independent evacuation/service records planned",
+      "related_npcs": [],
+      "related_places": [
+        "communal_kitchen"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "kitchen_meal_record_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Planned World Mystery investigation",
+      "payoff_method": "Compare independent closure and evacuation records. Do not treat portion counts as resident headcounts or identify casualties.",
+      "post_payoff_change": "planned; ordinary life context and later re-evaluation",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R70.md"
+      ]
     }
   ]
 }

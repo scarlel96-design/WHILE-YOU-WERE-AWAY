@@ -243,3 +243,6 @@ R67 Linux/Windows 209/209, 73,007 assets/31 silent decodes, stage PASS; survey 3
 
 ## 69. 2026-12-07 V2-04 Two viewpoints
 R68 Linux/Windows 210/210, 76,079 assets/31 silent decodes, stage PASS; survey 360 candidates/45 starts/42 signatures, ordinary weather signatures 10/10, specific V-07 natural checks not measured. R69 adds optional cross-check of distinct completed R67/R68 sources through live loaded booth and roof rechecks, exact-source typed notes, source reset and bounded epistemic conclusion. Both foreshadows remain PARTIAL. No world writes, hidden clue count or common historical cause. Integrated CI and connected human investigation pending. [R69](work/V2-04-R69.md).
+
+## 70. 2026-12-07 V2-04 K-04 communal kitchen
+R69 initial compile FAIL corrected by F01; Linux 212/212, 76,099 assets/31 silent decodes, stage PASS, Windows/survey in progress at inspection. R70 adds independent 15x9x15 communal kitchen with 12 seats, ordinary breakfast and D4 interrupted distribution records, physical counter/furniture comparison, source-local notebook, protected generation and 396-candidate survey. Five unaccounted portions, not five missing residents. B_K04_UNACCOUNTED_PORTIONS PARTIAL. CI, actual discovery and human quality pending. [R70](work/V2-04-R70.md).
