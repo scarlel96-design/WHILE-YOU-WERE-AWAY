@@ -1,0 +1,29 @@
+name: R55 postal audio synthesis
+on:
+  push:
+    branches: ['work/gpt/v2-04-r55-post-audio']
+permissions:
+  contents: read
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 soundfile==0.13.1
+      - run: python tools/generate-r55-audio.py "${{ runner.temp }}/postal-audio"
+      - name: Export verified encoded assets
+        shell: python
+        env:
+          OUTPUT: ${{ runner.temp }}/postal-audio
+        run: |
+          import os, json, base64
+          from pathlib import Path
+          p=Path(os.environ['OUTPUT'])
+          print('POST_MANIFEST '+json.dumps(json.loads((p/'manifest.json').read_text()),separators=(',',':')))
+          for file in sorted(p.glob('*.ogg')):
+              raw=base64.b64encode(file.read_bytes()).decode()
+              for i in range(0,len(raw),3000):
+                  print(f'POST_OGG {file.stem} {i//3000} {raw[i:i+3000]}')
