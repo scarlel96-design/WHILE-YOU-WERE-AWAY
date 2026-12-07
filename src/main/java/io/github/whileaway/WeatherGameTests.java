@@ -14,6 +14,46 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class WeatherGameTests {
     @GameTest(template="empty")
+    public static void shadowComparisonWeatherRecheckRequiresCurrentRoof(GameTestHelper h){
+        var l=h.getLevel();var o=h.absolutePos(new BlockPos(15,1,2));
+        var template=l.getStructureManager().get(WhileAway.id("weather_station_v2")).orElseThrow();
+        h.assertTrue(template.placeInWorld(l,o,o,new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),l.getRandom(),Block.UPDATE_ALL),"station");
+        var w=new WeatherObservation.Site(o,1);
+        var s=new AnnexObservation.Site(o.offset(128,0,0),3);
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        WeatherNotebook.record(book,w,1);WeatherNotebook.record(book,w,2);
+        ViewpointTrace.record(book,w,1);ViewpointTrace.record(book,w,2);
+        h.assertTrue(ViewpointTrace.compare(l,book,w),"live source observation");
+        h.assertTrue(!ShadowComparison.recheckWeather(l,book,w),"annex source required");
+        // Synthetic remote source for this isolated weather fixture.
+        AnnexNotebook.store(book,s,7);ShadowTraceNotebook.record(book,s);
+        var ceiling=ViewpointTrace.ceiling(w);
+        l.setBlock(ceiling,Blocks.GLASS.defaultBlockState(),3);
+        h.assertTrue(!ShadowComparison.recheckWeather(l,book,w)&&l.getBlockState(ceiling).is(Blocks.GLASS),"changed ceiling retained");
+        l.setBlock(ceiling,Blocks.DARK_OAK_PLANKS.defaultBlockState(),3);
+        h.assertTrue(!ShadowComparison.recheckWeather(l,book,new WeatherObservation.Site(o,0)),"wrong rotation rejected");
+        h.assertTrue(ShadowComparison.recheckWeather(l,book,w)&&ShadowComparison.checks(book.copy())==2,"live weather recheck");
+        h.assertTrue(!ShadowComparison.recheckWeather(l,book,w),"idempotent");
+        // Fixture models a prior annex recheck, not a second live visit.
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound("whileawayShadowComparison");t.putInt("Checks",3);tag.put("whileawayShadowComparison",t);
+        });
+        h.assertTrue(ShadowComparison.checks(book.copy())==3,"combined typed state");
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound("whileawayShadowComparison");t.putString("Checks","3");tag.put("whileawayShadowComparison",t);
+        });
+        h.assertTrue(ShadowComparison.checks(book)==0,"malformed check mask rejected");
+        h.assertTrue(ShadowComparison.recheckWeather(l,book,w),"fresh valid recheck");
+        WeatherNotebook.recordAnomaly(book,w,7,0);
+        h.assertTrue(ShadowComparison.checks(book)==2,"independent instrument observation preserves recheck");
+        WeatherNotebook.record(book,new WeatherObservation.Site(o.offset(256,0,0),0),1);
+        WeatherNotebook.record(book,w,1);WeatherNotebook.record(book,w,2);
+        ViewpointTrace.record(book,w,1);ViewpointTrace.record(book,w,2);ViewpointTrace.compare(l,book,w);
+        h.assertTrue(ShadowComparison.checks(book)==0&&ShadowTraceNotebook.recorded(book,s),"source replacement clears only comparison");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void viewpointRevisionRequiresActualRoofAndIndependentPlates(GameTestHelper h){
         var l=h.getLevel();var o=h.absolutePos(new BlockPos(15,1,2));
         var settings=new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90);

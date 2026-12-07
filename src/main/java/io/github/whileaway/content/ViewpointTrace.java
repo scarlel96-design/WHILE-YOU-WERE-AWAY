@@ -61,6 +61,7 @@ public final class ViewpointTrace {
     public static boolean compare(ServerLevel l,ItemStack book,WeatherObservation.Site s){
         if(flags(book,s)!=3||!obstructed(l,s))return false;
         CustomData.update(DataComponents.CUSTOM_DATA,book,tag->{
+            tag.remove("whileawayShadowComparison");
             var t=tag.getCompound(KEY);t.putInt(FIELD,7);tag.put(KEY,t);
         });return true;
     }

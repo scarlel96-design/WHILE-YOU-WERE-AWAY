@@ -44,6 +44,45 @@ public final class AnnexGameTests {
     }
 
     @GameTest(template="empty")
+    public static void shadowComparisonAnnexRecheckUsesLiveBooth(GameTestHelper h){
+        var s=place(h,true,true);var l=h.getLevel();
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        var w=new io.github.whileaway.content.WeatherObservation.Site(s.origin().offset(128,0,0),2);
+        AnnexNotebook.store(book,s,7);
+        io.github.whileaway.content.ShadowTraceNotebook.record(book,s);
+        h.assertTrue(io.github.whileaway.content.ShadowComparison.pair(book)==null,"second source required");
+        // Synthetic remote source for this isolated annex fixture.
+        io.github.whileaway.content.WeatherNotebook.record(book,w,1);
+        io.github.whileaway.content.WeatherNotebook.record(book,w,2);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound("whileawayWeatherStation");t.putInt("Viewpoint",7);tag.put("whileawayWeatherStation",t);
+        });
+        h.assertTrue(io.github.whileaway.content.ShadowComparison.pair(book)!=null,"both independent sources");
+        h.assertTrue(!io.github.whileaway.content.ShadowComparison.recheckAnnex(l,book,s),"mismatched lamps rejected");
+        var lever=s.at(7,1,7);
+        ((LeverBlock)Blocks.LEVER).pull(l.getBlockState(lever),l,lever,null);
+        var p=s.at(10,1,8);
+        var pig=net.minecraft.world.entity.EntityType.PIG.create(l);
+        h.assertTrue(pig!=null,"occupancy fixture created");
+        pig.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);
+        h.assertTrue(l.addFreshEntity(pig),"occupancy fixture placed");
+        h.assertTrue(!io.github.whileaway.content.ShadowComparison.recheckAnnex(l,book,s),"occupied booth refused");
+        pig.discard();
+        var wall=s.at(12,3,8);l.setBlock(wall,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!io.github.whileaway.content.ShadowComparison.recheckAnnex(l,book,s)&&l.getBlockState(wall).is(Blocks.BRICKS),"altered wall retained");
+        l.setBlock(wall,Blocks.WHITE_CONCRETE.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(io.github.whileaway.content.ShadowComparison.recheckAnnex(l,book,s)
+                &&io.github.whileaway.content.ShadowComparison.checks(book.copy())==1,"live annex recheck");
+        h.assertTrue(!io.github.whileaway.content.ShadowComparison.recheckAnnex(l,book,s),"idempotent");
+        AnnexNotebook.store(book,s,7);
+        h.assertTrue(io.github.whileaway.content.ShadowComparison.checks(book)==1,"same source preserves recheck");
+        AnnexNotebook.store(book,new AnnexObservation.Site(s.origin().offset(256,0,0),0),7);
+        AnnexNotebook.store(book,s,7);io.github.whileaway.content.ShadowTraceNotebook.record(book,s);
+        h.assertTrue(io.github.whileaway.content.ShadowComparison.checks(book)==0,"source replacement cannot revive recheck");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void fixedWallTraceUsesSealedLitBoothAndTypedSource(GameTestHelper h){
         var s=place(h,true,true);var l=h.getLevel();
         var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());

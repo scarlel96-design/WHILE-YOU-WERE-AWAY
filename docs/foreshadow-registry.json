@@ -186,7 +186,7 @@
       "first_exposure": "R67: same completed observation annex, deliberately recheck EMPTY record, both lamps lit, sustained view through intact window",
       "likely_initial_interpretation": "A shadow-like shape on an empty booth wall without a visible corresponding figure",
       "actual_meaning": "A wall-local visual inconsistency is presented. Neither the existence of an observer nor its nature, relationship to Continuity or cause is established.",
-      "reinforcement": "Optional exact-site notebook note on another deliberate recheck; later independent viewpoint evidence planned",
+      "reinforcement": "Optional exact-site notebook note on another deliberate recheck; later independent viewpoint evidence planned R69 adds optional exact-source physical rechecks after both notes, with an unresolved question about what was recorded versus from where.",
       "related_npcs": [],
       "related_places": [
         "observation_annex"
@@ -224,7 +224,8 @@
         "aftermath"
       ],
       "evidence": [
-        "docs/work/V2-04-R67.md"
+        "docs/work/V2-04-R67.md",
+        "docs/work/V2-04-R69.md"
       ]
     },
     {
@@ -234,7 +235,7 @@
       "first_exposure": "R68: two V-07 plates in weather_station_v2, eye and target in local coordinates",
       "likely_initial_interpretation": "An ordinary observation record that locates its viewpoint inside the roof",
       "actual_meaning": "The claimed eye point is occupied by solid copper, and the wooden ceiling obstructs the downward line in the current authored layout. Date, historical geometry, authenticity and origin remain open.",
-      "reinforcement": "Physically inspect the central ceiling after reading both plates; optional independent evidence for later Shadow investigation.",
+      "reinforcement": "Physically inspect the central ceiling after reading both plates; optional independent evidence for later Shadow investigation. R69 adds optional exact-source physical rechecks after both notes, with an unresolved question about what was recorded versus from where.",
       "related_npcs": [],
       "related_places": [
         "weather_station"
@@ -272,7 +273,8 @@
         "aftermath"
       ],
       "evidence": [
-        "docs/work/V2-04-R68.md"
+        "docs/work/V2-04-R68.md",
+        "docs/work/V2-04-R69.md"
       ]
     }
   ]

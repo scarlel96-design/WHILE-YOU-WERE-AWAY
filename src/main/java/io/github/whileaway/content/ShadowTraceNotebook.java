@@ -27,6 +27,7 @@ public final class ShadowTraceNotebook {
     public static boolean record(ItemStack book,AnnexObservation.Site s){
         if(!completeSource(book,s)||recorded(book,s))return false;
         CustomData.update(DataComponents.CUSTOM_DATA,book,tag->{
+            tag.remove("whileawayShadowComparison");
             var t=tag.getCompound(KEY);t.putBoolean("WallTrace",true);tag.put(KEY,t);
         });return true;
     }
