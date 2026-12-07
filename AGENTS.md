@@ -94,3 +94,6 @@
 - 업로드 대상은 코드, 문서, 테스트 결과, 검증 보고서, 변경 내역, 패키지 산출물 및 관련 상태 기록이다.
 - 각 작업 보고서와 관련 문서에는 업로드 여부, 브랜치, 커밋 SHA, 업로드 대상 경로를 구체적으로 기록한다.
 - 로컬 작업만 완료된 상태는 원격 업로드 완료로 표시하지 않는다.
+
+## User quality direction — 2026-12-07
+- Apply [docs/ART_AUDIO_QUALITY_GATE.md](docs/ART_AUDIO_QUALITY_GATE.md) to every new structure, creature and sound. Existing assets need final review too. High-quality building-team craftsmanship, grotesque original monsters and frightening audio are mandatory targets. Machine tests do not certify human quality. Keep all existing silent-client and world safety gates.
