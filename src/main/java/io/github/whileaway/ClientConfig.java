@@ -2,10 +2,16 @@ package io.github.whileaway;
 import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CINEMATIC_OVERLAY;
+    public static final ModConfigSpec.BooleanValue CINEMATIC_OVERLAY, HALL_SPATIAL_EFFECTS, ANNEX_SPATIAL_EFFECTS, HORIZON_SPATIAL_EFFECTS, DEEP_ECHO_SPATIAL_EFFECTS, EXCAVATION_SPATIAL_EFFECTS, COLLAPSE_SPATIAL_EFFECTS;
     static {
         var b=new ModConfigSpec.Builder();
         CINEMATIC_OVERLAY=b.comment("Subtle scene edge shading/captions. No forced camera, strobe or control lock.").define("cinematicOverlay",true);
+        HALL_SPATIAL_EFFECTS=b.comment("Draw the optional waiting hall ceiling illusion. Never changes blocks or collision.").define("hallSpatialEffects",true);
+        ANNEX_SPATIAL_EFFECTS=b.comment("Draw the optional observation annex silhouette. No block changes, camera control or collision.").define("annexSpatialEffects",true);
+        HORIZON_SPATIAL_EFFECTS=b.comment("Draw the optional distant railway. No flash, forced camera, world changes or collision.").define("horizonSpatialEffects",true);
+        DEEP_ECHO_SPATIAL_EFFECTS=b.comment("Draw nonphysical rising rock fragments in deep caves.").define("deepEchoSpatialEffects",true);
+        EXCAVATION_SPATIAL_EFFECTS=b.comment("Draw the optional workerless cart in the excavation chamber.").define("excavationSpatialEffects",true);
+        COLLAPSE_SPATIAL_EFFECTS=b.comment("Draw the distant collapsing facility. No flash, collision or camera lock.").define("collapseSpatialEffects",true);
         SPEC=b.build();
     }
     private ClientConfig() {}
