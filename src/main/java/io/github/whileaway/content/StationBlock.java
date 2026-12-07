@@ -28,8 +28,13 @@ public final class StationBlock extends BaseEntityBlock {
         if (!entry.progress.encounterComplete() || !pos.equals(entry.station)) return InteractionResult.PASS;
         var actor=NarrativeData.get(serverPlayer.getServer()).actors.get(StoryActors.chaseId(serverPlayer.getUUID()));
         boolean observed=actor!=null&&actor.facts.contains(StoryActors.CHASE_OBSERVED);
-        serverPlayer.displayClientMessage(Component.translatable(observed
-            ?"story.whileaway.station_revisit":"story.whileaway.station_revisit_unseen"), false);
+        if (player.isShiftKeyDown()) {
+            serverPlayer.displayClientMessage(
+                Component.translatable("story.whileaway.rail_survey.station_trail"), false);
+        } else {
+            serverPlayer.displayClientMessage(Component.translatable(observed
+                ?"story.whileaway.station_revisit":"story.whileaway.station_revisit_unseen"), false);
+        }
         return InteractionResult.SUCCESS;
     }
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
