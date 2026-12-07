@@ -44,6 +44,10 @@ public final class RailWorldgenBatch {
         // Consume the marker before generating any survey chunks.
         Files.delete(expected.resolve(".rail-batch"));
         try {
+            if("1".equals(System.getenv("WHILEAWAY_EXCAVATION_STAGE_PROBE"))){
+                ExcavationStageProbe.run(server.overworld());
+                return;
+            }
             survey(server.overworld());
             System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (4*REGIONS.length+4*ANNEX_REGIONS.length));
         } finally {
