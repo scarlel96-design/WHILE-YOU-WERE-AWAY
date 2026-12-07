@@ -2,7 +2,7 @@
 
 # WHILE YOU WERE AWAY — 미래 작업지시서·인수인계 규약
 
-적용: **현재 V2-03 완료 이후 신규 작업지시서부터**. 메인 구현 담당: GPT-6.1 SOL / Codex. 이 문서는 새 기능 구현이나 진행률 승격 증거가 아니다.
+적용: **현재 V2-03 완료 이후 신규 작업지시서부터**. 메인 구현 담당: GPT와 Codex를 적절히 병행 (2026-12-07 사용자 갱신). 사용량 소진 통보 시 GPT 직접 작업을 지속한다. 위임과 실제 실행 증거를 구분한다. 이 문서는 새 기능 구현이나 진행률 승격 증거가 아니다.
 
 > **전체 대화 감사 반영:** [HISTORICAL_SESSION_AUDIT_20260909_0916.md](HISTORICAL_SESSION_AUDIT_20260909_0916.md)의 T001–T086 및 55개 WWA-ID를 확인한다. 해당하는 ID와 실제 구현/검증 증거, 범위 밖 DEFERRED, 미해결 GAP를 인수인계에 연결한다. V2-03에는 소급하지 않는다.
 
@@ -53,7 +53,7 @@
 
 ## 5. 미래 작업지시서 시작 문구(템플릿)
 
-> PROJECT: WHILE YOU WERE AWAY / MAIN GPT-6.1 SOL  
+> PROJECT: WHILE YOU WERE AWAY / COORDINATED GPT + CODEX  
 > SOURCE OF TRUTH: repository at verified current branch/HEAD  
 > CONTINUITY: read AGENTS.md, PROJECT_CONTINUITY.md, DECISION_LOG.md, CONTENT_ROADMAP.md, DESIGN_V05.md  
 > PRIORITY: playable content first; strong fear + deep mystery + Minecraft life; user owns first major human playtest at roughly 50–60% implemented content  
