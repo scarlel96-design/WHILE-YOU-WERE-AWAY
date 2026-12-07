@@ -228,3 +228,6 @@ R62 Linux/Windows 204/204, 72,924 assets, 28 silent decodes, stage PASS; natural
 
 ## 64. 2026-12-07 V2-04 Familiar Threshold
 R63 Linux/Windows 205/205, 72,952 assets/31 silent decodes, stage PASS; survey incomplete at inspection, seed81057 old depot failure. R64 adds a nonhostile private doorway sound sequence after two sampled departures/returns to a sheltered actual respawn bed. Strict loaded closed-door checks, cancellation, shared exclusion, session-local retry and no physical home or inventory changes. Current CI and human experience pending. [R64](work/V2-04-R64.md).
+
+## 65. 2026-12-07 V2-04 Displaced doorway
+R64 Linux/Windows 206/206, 72,964 assets/31 silent decodes, stage PASS. R63 survey 360 candidates/45 starts/42 signatures; previous defects remain. R65 adds a nonhostile follow-up after R64 and a fresh return to the same sheltered respawn bed/door. Private displaced real door model, bounded loaded space, cancellation and optional typed notebook evidence. B_DISPLACED_HOME_DOOR PARTIAL, historical interpretation unresolved. CI and actual client/human quality pending. [R65](work/V2-04-R65.md).

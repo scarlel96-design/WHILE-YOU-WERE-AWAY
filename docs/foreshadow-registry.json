@@ -83,6 +83,53 @@
         "reinterpretation",
         "aftermath"
       ]
+    },
+    {
+      "id": "B_DISPLACED_HOME_DOOR",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "R64 Familiar Threshold private door sounds, then R65 Home Echo after a fresh return",
+      "likely_initial_interpretation": "A familiar doorway occupies an impossible position; possible memory or spatial anomaly",
+      "actual_meaning": "Only the resemblance to the current doorway is established. Historical cause, continuity correction and memory interpretation remain open.",
+      "reinforcement": "Optional notebook record after R65; later comparison with independently authored past-memory evidence planned",
+      "related_npcs": [],
+      "related_places": [
+        "player_current_home_candidate"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [],
+      "related_endings": [],
+      "payoff_timing": "planned, later Player Past investigation",
+      "payoff_method": "Compare independently supported memory evidence; do not establish current-home historical identity from this apparition",
+      "post_payoff_change": "planned",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R64.md",
+        "docs/work/V2-04-R65.md"
+      ]
     }
   ]
 }

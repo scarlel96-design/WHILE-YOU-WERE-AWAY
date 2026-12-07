@@ -1,7 +1,5 @@
 package io.github.whileaway.client;
 
-import com.mojang.math.Axis;
-import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.whileaway.ClientConfig;
 import io.github.whileaway.HomeEchoPayload;
 import io.github.whileaway.WhileAway;
@@ -14,12 +12,9 @@ import io.github.whileaway.core.HomeEchoLogic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -58,14 +53,6 @@ public final class ClientHomeEcho {
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post e){
         if(world!=null&&(!eligible(Minecraft.getInstance())||++age>=(HomeEchoLogic.HIDE-HomeEchoLogic.APPEAR)))clear();
-    }
-    private static void part(Minecraft mc,PoseStack p,MultiBufferSource b,Block block,
-            double x,double y,double z,float w,float h,float d){
-        p.pushPose();
-        try{
-            p.translate(x,y,z);p.scale(w,h,d);
-            mc.getBlockRenderer().renderSingleBlock(block.defaultBlockState(),p,b,LightTexture.pack(6,6),OverlayTexture.NO_OVERLAY);
-        }finally{p.popPose();}
     }
     @SubscribeEvent public static void render(RenderLevelStageEvent e){
         if(world==null||e.getStage()!=RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES)return;

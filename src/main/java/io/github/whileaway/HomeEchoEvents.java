@@ -47,6 +47,7 @@ public final class HomeEchoEvents {
         PacketDistributor.sendToPlayer(p,new HomeEchoPayload(d.lower(),d.inside().get2DDataValue(),v.start(),show));
     }
     public static void collect(ServerPlayer p,ItemStack stack){
+        if(!stack.is(WhileAway.RAIL_SURVEY_KIT.get()))return;
         var r=PENDING.get(p);if(r==null)return;
         if(!StoryConfig.HOME_ECHO.get()||!identity(p,r.site())
                 ||!HomeEchoLogic.recordWindow(p.serverLevel().getGameTime(),r.at(),r.site().bed().distSqr(p.blockPosition()))){
