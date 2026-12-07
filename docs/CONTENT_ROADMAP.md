@@ -213,3 +213,6 @@ R57 Linux/Windows 198/198, Linux 70,646 assets and 28 silent decodes; stage PASS
 
 ## 59. 2026-12-07 V2-04 waterworks physical puzzle
 R58 Linux/Windows 199/199, 70,671 assets and 28 silent decodes; survey 324 candidates/42 starts/39 signatures, three depot log obstructions and prior excavation blockage. R59 adds isolated protected-log fixture without loosening protection. Independent 11x8x11 W-03 waterworks with two authored records and real simultaneous cauldron-level reproduction, dedicated open-land biome tag, loaded-only discovery, 360 candidate survey and preserved safety. CI, natural discovery and actual player/art quality pending. [R59](work/V2-04-R59.md).
+
+## 60. 2026-12-07 V2-04 Backflow waterworks anomaly
+R59 Linux 201/201, 72,780 assets, 28 silent decodes and stage PASS; Windows/survey in progress at inspection. R60 adds a private stationary observation, three staggered reverse-flow particle arcs, live 3/1 water-level gate, loaded clear volume, typed notebook result and cancellation. No fluid or terrain writes. R60 CI and human quality pending; existing natural-generation defects not waived. [R60](work/V2-04-R60.md).

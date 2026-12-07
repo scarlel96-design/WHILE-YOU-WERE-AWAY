@@ -315,7 +315,7 @@
   "story.whileaway.waterworks.backflow_unavailable": "The waterworks is not ready for another observation.",
   "story.whileaway.waterworks.backflow_wait": "Stand still in the central aisle for a moment.",
   "story.whileaway.waterworks.backflow_begin": "The surface of the outlet trembles.",
-  "story.whileaway.waterworks.backflow_reverse": "Droplets rise toward the inlet, against the slope.",
+  "story.whileaway.waterworks.backflow_reverse": "Droplets rise toward the inlet, against gravity.",
   "story.whileaway.waterworks.backflow_settle": "The last drops disappear. The water levels have not changed.",
   "story.whileaway.waterworks.backflow_record": "W-03: a reverse-flow presentation occurred with the reproduced levels unchanged. No physical water transfer was established."
 }
