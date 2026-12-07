@@ -1,0 +1,194 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.afterimage.warning": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              -18
+            ],
+            "1.2": [
+              0,
+              0,
+              -18
+            ],
+            "1.35": [
+              7,
+              0,
+              12
+            ],
+            "2.0": [
+              0,
+              0,
+              -18
+            ]
+          }
+        },
+        "left_forearm": {
+          "rotation": [
+            -12,
+            0,
+            6
+          ]
+        },
+        "right_forearm": {
+          "rotation": [
+            -27,
+            0,
+            -4
+          ]
+        }
+      }
+    },
+    "animation.afterimage.still": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "head": {
+          "rotation": [
+            0,
+            0,
+            -12
+          ]
+        },
+        "spine": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            0,
+            0,
+            3
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            0,
+            0,
+            -3
+          ]
+        }
+      }
+    },
+    "animation.afterimage.approach": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "spine": {
+          "rotation": [
+            12,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -8,
+            0,
+            -12
+          ]
+        },
+        "left_leg": {
+          "rotation": [
+            "math.sin(query.anim_time*300)*27",
+            0,
+            0
+          ]
+        },
+        "right_leg": {
+          "rotation": [
+            "-math.sin(query.anim_time*300)*27",
+            0,
+            0
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            "-math.sin(query.anim_time*300)*16",
+            0,
+            9
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            "math.sin(query.anim_time*300)*16",
+            0,
+            -5
+          ]
+        }
+      }
+    },
+    "animation.afterimage.windup": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "spine": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.0": [
+              18,
+              0,
+              0
+            ],
+            "1.2": [
+              18,
+              0,
+              0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.0": [
+              -68,
+              0,
+              12
+            ],
+            "1.2": [
+              -68,
+              0,
+              12
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.0": [
+              -47,
+              0,
+              -9
+            ],
+            "1.2": [
+              -47,
+              0,
+              -9
+            ]
+          }
+        }
+      }
+    }
+  }
+}
