@@ -292,5 +292,15 @@
   "story.whileaway.lost.unclaimed_begin": "The holding area is empty. Turn toward the exit, then look back.",
   "story.whileaway.lost.unclaimed_behind": "Something has settled in the center of the aisle.",
   "story.whileaway.lost.unclaimed_vanish": "The shape is gone.",
-  "story.whileaway.lost.unclaimed_record": "L-12: an unexplained case-shaped presence appeared and vanished in the aisle. No physical item was recovered."
+  "story.whileaway.lost.unclaimed_record": "L-12: an unexplained case-shaped presence appeared and vanished in the aisle. No physical item was recovered.",
+  "story.whileaway.ledger.counts": "Ledger audit: B-08 records 3 accepted and 2 receipts. L-12 records 4 received, 4 released and 1 held. Could the unmatched quantities refer to the same object?",
+  "story.whileaway.ledger.post_hint": "Recheck the B-08 receipt sign with the notebook while sneaking.",
+  "story.whileaway.ledger.hold_hint": "Recheck the L-12 holding label with the notebook while sneaking.",
+  "story.whileaway.ledger.post_check": "B-08 receipt sign confirmed: 2 entries, 20:15. No item identifier or date is shown.",
+  "story.whileaway.ledger.hold_check": "L-12 holding label confirmed: 1 entry, DATE UNKNOWN. No item identifier is shown.",
+  "story.whileaway.ledger.repeat": "This source has already been rechecked.",
+  "story.whileaway.ledger.limit": "Audit complete: the numerical difference equals the holding count, but no shared item identifier or date establishes a link. Keep the two records separate; the hypothesis remains open.",
+  "story.whileaway.rail_survey.site.weather_station": "Weather station",
+  "story.whileaway.rail_survey.site.post_sorting_office": "Postal sorting office",
+  "story.whileaway.rail_survey.site.lost_property_depot": "Lost property depot"
 }

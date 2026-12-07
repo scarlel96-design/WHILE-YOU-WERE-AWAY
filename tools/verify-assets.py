@@ -608,4 +608,8 @@ for suffix in ('intake','release','hold','repeat','incomplete','compare'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.lost.'+suffix,'')),'lost localization')
 for suffix in ('unclaimed_hint','unclaimed_unavailable','unclaimed_begin','unclaimed_behind','unclaimed_vanish','unclaimed_record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.lost.'+suffix,'')),'unclaimed localization')
+for suffix in ('counts','post_hint','hold_hint','post_check','hold_check','repeat','limit'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.ledger.'+suffix,'')),'ledger audit localization')
+for name in ('weather_station','post_sorting_office','lost_property_depot'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.'+name,'')),'survey localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
