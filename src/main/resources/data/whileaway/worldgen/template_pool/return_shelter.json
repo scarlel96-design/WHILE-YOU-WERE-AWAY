@@ -1,0 +1,15 @@
+{
+  "name": "whileaway:return_shelter",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "whileaway:return_shelter_v2",
+        "processors": "whileaway:rail_sites",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
