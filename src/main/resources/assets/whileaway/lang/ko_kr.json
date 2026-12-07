@@ -345,5 +345,11 @@
   "story.whileaway.home_echo.hint": "1분 이내에 침대 근처에서 웅크리고 조사 수첩을 사용해 기록하자.",
   "story.whileaway.home_echo.recorded": "어긋난 문을 기록했다.",
   "story.whileaway.home_echo.repeat": "이미 기록한 관찰이다.",
-  "story.whileaway.home_echo.record": "현재의 문과 닮은 문이 실제 위치와 다른 곳에 나타났다. 이 집이 과거에도 존재했다는 증거는 아니다."
+  "story.whileaway.home_echo.record": "현재의 문과 닮은 문이 실제 위치와 다른 곳에 나타났다. 이 집이 과거에도 존재했다는 증거는 아니다.",
+  "story.whileaway.memory_fragment.hint": "완료한 운행 기록소의 출발 표지판을 웅크린 상태에서 조사 수첩으로 다시 확인하자. 기존 신호 상태를 유지하자.",
+  "story.whileaway.memory_fragment.unavailable": "지금은 기억을 다시 확인할 수 없다. 출발 기록 근처에 머물고 중앙 통로를 비워 두자.",
+  "story.whileaway.memory_fragment.begin": "익숙한 신호음이다. 처음 지나온 길의 기억 일부가 떠오른다.",
+  "story.whileaway.memory_fragment.recover": "기록소는 변하지 않았다. 기억만으로 도착 누락의 원인은 알 수 없다.",
+  "story.whileaway.memory_fragment.record": "기억 파편: 철로, 봉쇄된 통로, 기억에 없는 걸음, 계속 가라는 경고. 정체와 날짜, 이 기록소와의 연관성은 확인되지 않았다.",
+  "story.whileaway.memory_fragment.home_compare": "대조: 집에서 나타난 어긋난 문과 기억 속 봉쇄 통로에는 불확실한 이동이라는 공통점이 있다. 두 관찰은 별개이며 동일 장소나 원인의 증거는 아니다."
 }

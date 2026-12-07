@@ -663,4 +663,6 @@ for suffix in ('arrival','knock','inside','end'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.threshold.'+suffix,'')),'threshold text')
 for suffix in ('begin','appear','gone','hint','recorded','repeat','record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.home_echo.'+suffix,'')),'home echo text')
+for suffix in ('hint','unavailable','begin','recover','record','home_compare'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.memory_fragment.'+suffix,'')),'memory fragment text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

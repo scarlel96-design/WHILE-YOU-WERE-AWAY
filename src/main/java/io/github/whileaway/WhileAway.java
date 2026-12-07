@@ -127,6 +127,8 @@ public final class WhileAway {
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientAnnexEcho.receive(payload)));
             registrar.playToClient(HorizonPayload.TYPE,HorizonPayload.CODEC,
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHorizonEvent.receive(payload)));
+            registrar.playToClient(MemoryFragmentPayload.TYPE,MemoryFragmentPayload.CODEC,
+                (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientMemoryFragment.receive(payload)));
             registrar.playToClient(HomeEchoPayload.TYPE,HomeEchoPayload.CODEC,
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHomeEcho.receive(payload)));
             registrar.playToClient(ForestEchoPayload.TYPE,ForestEchoPayload.CODEC,
@@ -160,6 +162,7 @@ public final class WhileAway {
         NeoForge.EVENT_BUS.register(new ThicketEvents());
         NeoForge.EVENT_BUS.register(new ThresholdEvents());
         NeoForge.EVENT_BUS.register(new HomeEchoEvents());
+        NeoForge.EVENT_BUS.register(new MemoryFragmentEvents());
         NeoForge.EVENT_BUS.register(new HallEchoEvents());
         NeoForge.EVENT_BUS.register(new HorizonEvents());
         NeoForge.EVENT_BUS.register(new CollapseEvents());

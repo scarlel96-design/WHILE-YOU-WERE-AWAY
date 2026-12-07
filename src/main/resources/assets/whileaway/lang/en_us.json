@@ -345,5 +345,11 @@
   "story.whileaway.home_echo.hint": "Use the survey kit while sneaking near your bed to note this event within one minute.",
   "story.whileaway.home_echo.recorded": "The displaced doorway has been noted.",
   "story.whileaway.home_echo.repeat": "This observation is already recorded.",
-  "story.whileaway.home_echo.record": "A doorway resembling the current one appeared away from its real position. It is not evidence that this home existed in the past."
+  "story.whileaway.home_echo.record": "A doorway resembling the current one appeared away from its real position. It is not evidence that this home existed in the past.",
+  "story.whileaway.memory_fragment.hint": "Recheck the completed archive departure sign with the notebook while sneaking. Keep the original lamp arrangement.",
+  "story.whileaway.memory_fragment.unavailable": "The archive is not ready for a recollection. Remain near the departure desk with a clear central aisle.",
+  "story.whileaway.memory_fragment.begin": "The signal sounds familiar. A fragment of the opening route returns.",
+  "story.whileaway.memory_fragment.recover": "The archive is unchanged. The recollection does not explain the missing arrival.",
+  "story.whileaway.memory_fragment.record": "Recollection: rails, a sealed passage, missing steps and a warning to continue. No identity, date or connection to this archive was established.",
+  "story.whileaway.memory_fragment.home_compare": "Comparison: the displaced home doorway and the remembered sealed passage both concern uncertain transitions. They are separate observations, not proof of one place or one cause."
 }

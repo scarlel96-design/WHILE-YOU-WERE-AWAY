@@ -29,6 +29,7 @@ public final class DispatchNotebook {
     private static void store(ItemStack stack,DispatchObservation.Site s,int flags){
         if(s.turns()<0||s.turns()>3)throw new IllegalArgumentException("Invalid rotation");
         CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            tag.remove("whileawayOpeningFragment");
             var t=new CompoundTag();t.putLong("Origin",s.origin().asLong());
             t.putInt("Rotation",s.turns());t.putInt("Flags",flags);tag.put(KEY,t);
         });
@@ -148,6 +149,7 @@ public final class DispatchNotebook {
         if(!p.isAlive()||p.isSpectator())return false;
         var site=DispatchObservation.locate(p.serverLevel(),clicked);
         if(site==null)return false;
+        if(io.github.whileaway.MemoryFragmentEvents.read(p,stack,site,clicked))return true;
         int fact=DispatchObservation.fact(site,clicked);
         if(fact!=0){
             record(stack,site,fact);

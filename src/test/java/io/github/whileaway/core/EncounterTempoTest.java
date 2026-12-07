@@ -50,5 +50,6 @@ class EncounterTempoTest {
         assertTrue(Kind.THICKET.duration>ThicketLogic.LIFE);
         assertTrue(Kind.THRESHOLD.duration>ThresholdLogic.TOTAL);
         assertTrue(Kind.HOME_ECHO.duration>HomeEchoLogic.TOTAL);
+        assertTrue(Kind.MEMORY_FRAGMENT.duration>MemoryFragmentLogic.TOTAL);
     }
 }
