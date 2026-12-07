@@ -84,3 +84,5 @@
 The user explicitly requires building-team showcase quality for architecture, grotesque detailed monsters and maximum atmospheric horror through audio. Apply [ART_AUDIO_QUALITY_GATE.md](ART_AUDIO_QUALITY_GATE.md) to new and existing assets. This strengthens the existing content-first policy; it does not authorize world damage, asset copying, audible automated testing or unsupported quality claims.
 
 - **AI reuse (2026-12-07):** NPC/monster autonomy may reuse suitable open-source solutions at GPT/Codex discretion, not mandatory. Verify exact compatible versions, license/notices, supply chain, measurable benefits and unchanged actor/world/recovery contracts before adoption. Record evaluation and integration evidence. See [R41 initial screening](research/AI_REUSE_R41.md).
+
+- **Codex 전달 방식 (2026-12-07, R42):** GPT가 저장소 작업지시서와 전달용 프롬프트를 작성하고, 사용자가 Codex에 직접 전달한다. 발행·전달·실행·GPT 독립 검수를 분리한다. 실행 증거 없이 위임 완료를 주장하지 않는다. 동일 범위를 중복 구현하지 않는다. 사용량 소진 통보 시 GPT 직접 작업을 지속한다.

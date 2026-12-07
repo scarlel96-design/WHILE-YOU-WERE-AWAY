@@ -41,3 +41,5 @@
 새로운 사용자 결정이 나오면 날짜, 정확한 요구 요지, 적용 시점, 대체/유지 관계, 관련 문서 경로를 한 행 추가한다. 앞선 원문을 지워서 변경 이력을 감추지 않는다. 가능하면 반대되는 과거 지침을 명시적으로 superseded로 표시한다. 모델의 개인 제안을 사용자가 확정한 결정으로 기록하지 않는다.
 
 | 2026-12-07 | NPC/monster autonomous logic may use high-quality open-source alternatives when justified. | User authorization; optional, no forced dependency. Screen license, compatibility, safety and measurable benefit. | [R41 screening](research/AI_REUSE_R41.md) |
+
+| 2026-12-07 | Codex 작업의 전달은 GPT가 작업지시서를 제공하고 사용자가 Codex에 제출하는 방식으로 진행한다. | 기존 GPT/Codex 협업 정책의 전달 절차 확정. 직접 구현 가능, 실행·독립 검수 분리, 소진 시 GPT 지속. | [R42](work/V2-04-R42.md) |

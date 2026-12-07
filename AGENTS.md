@@ -99,3 +99,5 @@
 - Apply [docs/ART_AUDIO_QUALITY_GATE.md](docs/ART_AUDIO_QUALITY_GATE.md) to every new structure, creature and sound. Existing assets need final review too. High-quality building-team craftsmanship, grotesque original monsters and frightening audio are mandatory targets. Machine tests do not certify human quality. Keep all existing silent-client and world safety gates.
 
 - User authorization 2026-12-07: optionally adopt suitable open-source autonomous NPC/monster logic. Verify exact release/license and notices, dependency integrity, measured benefit, world and canonical actor preservation before incorporation; document decision. Do not import by default. See docs/research/AI_REUSE_R41.md.
+
+- User decision 2026-12-07 (R42): GPT writes repository-backed Codex work orders and provides a copyable instruction to the user. The user submits it to Codex. Treat issuance, user submission, Codex implementation and independent GPT acceptance as distinct states. Do not claim dispatch or execution until evidence exists. Keep parallel work disjoint; resume feasible direct GPT work if the user reports Codex exhaustion.

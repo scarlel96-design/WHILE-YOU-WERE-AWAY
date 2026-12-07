@@ -63,3 +63,7 @@
 ## 6. 외부 채팅 기록과 프라이버시
 
 이 문서는 사용자가 제공한 긴 대화의 **핵심 결정만** 정리한 것이다. 대화 원본 1.25MB 파일은 저장소에 업로드하지 않는다. 개인 경로·사용량·개인 정보·비공개 대화는 설계 문서에 복사하지 않는다. 필요한 정보가 문서에 없으면 최신 코드와 사용자의 새 지시에서 확인하고, 추측해 과거의 합의로 꾸미지 않는다.
+
+## 7. Codex user-mediated handoff (2026-12-07)
+GPT writes repository-backed Codex work orders and provides a copyable instruction to the user. The user submits it to Codex. Treat issuance, user submission, Codex implementation and independent GPT acceptance as distinct states. Do not claim dispatch or execution until evidence exists. Keep parallel work disjoint; resume feasible direct GPT work if the user reports Codex exhaustion.
+Use an immutable input SHA, separate implementation branch, draft PR, exact test evidence and blockers. Do not merge until GPT independently reviews the submitted head and the required approval is present. The user receives a short prompt that points to the complete work order. A work order is not implementation evidence.

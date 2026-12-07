@@ -192,3 +192,6 @@ R39 Linux 186/186, 19 decodes, build PASS but asset FAIL from concatenated local
 
 ## 41. 2026-12-07 V2-04 resident AI boundary
 R40 Linux 186/186, 19 decodes, build PASS but asset FAIL from a second concatenated return key; R41 fixes source, retains verifier. User authorizes optional open-source AI reuse; [screening](research/AI_REUSE_R41.md) identifies SmartBrainLib 1.16.7 as candidate, no import. New shared pure priority selector used by Yeoul, loaded-only standing guard and more accurate dialogue. Doyun/Miru independent five-slot candidate routines, no actor creation. New tests pending exact CI; GAP-006/010 OPEN. [R41](work/V2-04-R41.md).
+
+## 42. 2026-12-07 V2-04 canonical resident implementation order
+R41 Linux 188/188, 59,545 assets, 19 decodes, build and localization PASS. Windows/survey pending at start. User confirms user-mediated Codex handoff. R42 GPT inspected current actor identity, storage, checkpoint, Yeoul-specific witness/dependency and Return Network boundaries. Issue [CODEX-R42](work/V2-04-R42-CODEX.md) for independent Doyun then Miru resident integration, with staged lifecycle and preservation gates. No production source changes in GPT order; CODEX NOT RUN, NPC runtime not implemented. GAP-006/010 OPEN. [R42](work/V2-04-R42.md).
