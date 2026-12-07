@@ -27,3 +27,6 @@ Record DESIGN, IMPLEMENTED, AUTOMATED VERIFIED, CLIENT CAPTURED and HUMAN VERIFI
 
 ## Staged quality direction — user update, R56
 Treat current audio assets as prototypes, including technically verified assets. Prioritize playable content and functional encounter hooks now. During the later comprehensive Codex review, improve building detail, monster design, animation and audio across all existing and new content. Preserve the mandatory quality target above, automated safety checks, immutable world/save contracts and user-led perceptual acceptance. No final quality acceptance or Codex execution is implied.
+
+### R57 user clarification
+Apply the highest achievable craftsmanship to each GPT or Codex implementation, including prototypes. Prototype identifies an unaccepted quality state, not a reduced target. The later comprehensive review further refines and audits building, creature, animation and sound quality. Never substitute a promised future polish for reasonable present quality work or safety validation.

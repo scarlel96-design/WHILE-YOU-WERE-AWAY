@@ -204,3 +204,6 @@ R54 Linux 197/197, 67,716 assets, 25 audio decodes; Windows/stage success. Seed2
 
 ## 56. 2026-12-07 V2-04 lost property depot
 R55 Linux/Windows 197/197, Linux 67,729 assets/28 silent decodes; survey 288 candidates/36 starts/36 signatures, prior postal signature now PASS; excavation BLOCKED remains. User classifies audio as prototype, later comprehensive Codex art/monster/audio review; playable content first. R56 adds independent 13x8x13 depot, three same-site records, loaded-only notebook and strict survey expansion. New CI, natural discovery, encounter and human quality pending. [R56](work/V2-04-R56.md).
+
+## 57. 2026-12-07 V2-04 Unclaimed depot apparition
+R56 Linux/Windows 198/198, 70,627 assets/28 silent decodes, 324 candidates/42 starts/39 signatures; three depot signature failures and existing excavation blockage. R57 adds exact failed-depot diagnostics, gaze-triggered nonphysical case apparition with private client render, bounded state/cleanup and typed site-local record. User clarifies highest quality now, later Codex refinement not a lower target. New CI and client quality pending; no speculative repair. [R57](work/V2-04-R57.md).

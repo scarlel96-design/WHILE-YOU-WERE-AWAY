@@ -88,3 +88,5 @@ The user explicitly requires building-team showcase quality for architecture, gr
 - **Codex 전달 방식 (2026-12-07, R42):** GPT가 저장소 작업지시서와 전달용 프롬프트를 작성하고, 사용자가 Codex에 직접 전달한다. 발행·전달·실행·GPT 독립 검수를 분리한다. 실행 증거 없이 위임 완료를 주장하지 않는다. 동일 범위를 중복 구현하지 않는다. 사용량 소진 통보 시 GPT 직접 작업을 지속한다.
 
 - **2026-12-07 R56 품질 단계:** 현재 음향은 프로토타입으로 분류한다. 현 단계는 건축·위협·음향의 플레이 가능한 기능과 콘텐츠 확장을 우선한다. 후속 Codex 전체 검수에서 기존 및 신규 건축·몬스터 디자인·음향을 고도화한다. 최종 품질 목표 및 필수 기술 검증, 사용자 인간 플레이 검증은 유지한다. 실제 Codex 검수 완료를 선행 주장하지 않는다.
+
+- **2026-12-07 R57 clarification:** GPT and Codex both target the highest achievable quality during their own implementation work. Prototype is an acceptance/status distinction, not permission to lower craftsmanship. Later comprehensive Codex review further improves and audits the delivered work; it does not replace current quality effort or required technical validation.
