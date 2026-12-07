@@ -2,6 +2,8 @@ package io.github.whileaway.content;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.whileaway.WhileAway;
 import net.minecraft.core.QuartPos;
 import io.github.whileaway.core.RailTerrainPolicy;
@@ -13,13 +15,18 @@ import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
 /** Skip wet or steep rail-site candidates before any block placement. */
 public final class RailSiteStructure extends Structure {
-    public static final MapCodec<RailSiteStructure> CODEC=JigsawStructure.CODEC.codec()
-        .fieldOf("layout").xmap(RailSiteStructure::new,site->site.layout);
+    public static final MapCodec<RailSiteStructure> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
+            JigsawStructure.CODEC.codec().fieldOf("layout").forGetter(s->s.layout),
+            Codec.BOOL.optionalFieldOf("search_nearby",false).forGetter(s->s.searchNearby)
+    ).apply(i,RailSiteStructure::new));
     private final JigsawStructure layout;
+    private final boolean searchNearby;
 
-    public RailSiteStructure(JigsawStructure layout){
+    public RailSiteStructure(JigsawStructure layout){this(layout,false);}
+    public RailSiteStructure(JigsawStructure layout,boolean searchNearby){
         super(layout.getModifiedStructureSettings());
         this.layout=layout;
+        this.searchNearby=searchNearby;
     }
 
     private record Evaluation(Optional<GenerationStub> point, String outcome) {}
@@ -47,12 +54,32 @@ public final class RailSiteStructure extends Structure {
         // These two sites use one bounded template, not an expanding rail network.
         if(pieces.size()!=1)return new Evaluation(Optional.empty(),"PIECE_COUNT");
         var box=pieces.getFirst().getBoundingBox();
-        var assessment=terrainAssessment(box,
-            (x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState()),
-            (x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState()));
-        if(!assessment.accepted())return new Evaluation(Optional.empty(),assessment.outcome().name());
-        // Reuse the chosen rotation and pieces. Do not consume the layout RNG twice.
-        return new Evaluation(Optional.of(new GenerationStub(candidate.orElseThrow().position(),Either.right(builder))),"ACCEPTED");
+        IntBinaryOperator surface=(x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.WORLD_SURFACE_WG,context.heightAccessor(),context.randomState());
+        IntBinaryOperator floor=(x,z)->context.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState());
+        var anchor=candidate.orElseThrow().position();
+        var assessment=terrainAssessment(box,surface,floor);
+        if(!searchNearby){
+            if(!assessment.accepted())return new Evaluation(Optional.empty(),assessment.outcome().name());
+            return new Evaluation(Optional.of(new GenerationStub(anchor,Either.right(builder))),"ACCEPTED");
+        }
+        // Keep all original protection checks. Do not move a valid original.
+        int cx=box.getCenter().getX(),cz=box.getCenter().getZ();
+        int originalHeight=surface.applyAsInt(cx,cz);
+        var choice=RailTerrainPolicy.search(box.minX(),box.minZ(),box.getXSpan(),box.getZSpan(),
+                surface,floor,(dx,dz)->{
+                    int dy=surface.applyAsInt(cx+dx,cz+dz)-originalHeight;
+                    if(Math.abs(dy)>8||box.minY()+dy<context.heightAccessor().getMinBuildHeight()
+                            ||box.maxY()+dy>=context.heightAccessor().getMaxBuildHeight())return false;
+                    var p=anchor.offset(dx,dy,dz);
+                    if((p.getX()>>4)!=(anchor.getX()>>4)||(p.getZ()>>4)!=(anchor.getZ()>>4))return false;
+                    var biome=context.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(p.getX()),
+                            QuartPos.fromBlock(p.getY()),QuartPos.fromBlock(p.getZ()),context.randomState().sampler());
+                    return context.validBiome().test(biome);
+                });
+        if(choice==null)return new Evaluation(Optional.empty(),assessment.accepted()?"BIOME_REJECTED":assessment.outcome().name());
+        int dx=choice.dx(),dz=choice.dz(),dy=surface.applyAsInt(cx+dx,cz+dz)-originalHeight;
+        if(dx!=0||dy!=0||dz!=0)pieces.getFirst().move(dx,dy,dz);
+        return new Evaluation(Optional.of(new GenerationStub(anchor.offset(dx,dy,dz),Either.right(builder))),"ACCEPTED");
     }
 
     public static RailTerrainPolicy.Assessment terrainAssessment(

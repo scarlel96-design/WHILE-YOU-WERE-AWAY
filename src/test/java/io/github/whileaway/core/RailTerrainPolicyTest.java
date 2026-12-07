@@ -58,6 +58,22 @@ class RailTerrainPolicyTest {
     }
 
     @Test
+    void boundedSearchPreservesOriginalAndFindsDryOffset(){
+        assertEquals(new RailTerrainPolicy.Offset(0,0),RailTerrainPolicy.search(0,0,9,9,(x,z)->70,(x,z)->70,(x,z)->true));
+        var selected=RailTerrainPolicy.search(0,0,9,9,(x,z)->70,(x,z)->z<4?69:70,(x,z)->true);
+        assertEquals(new RailTerrainPolicy.Offset(0,4),selected);
+    }
+
+    @Test
+    void boundedSearchNeverBypassesSafetyOrCallerGate(){
+        int[] calls={0};
+        assertNull(RailTerrainPolicy.search(0,0,9,9,(x,z)->70,(x,z)->70,(x,z)->{calls[0]++;return false;}));
+        assertEquals(25,calls[0]);
+        assertNull(RailTerrainPolicy.search(0,0,9,9,(x,z)->70,(x,z)->69,(x,z)->true));
+        assertNull(RailTerrainPolicy.search(0,0,33,9,(x,z)->70,(x,z)->70,(x,z)->true));
+    }
+
+    @Test
     void preservesSurfaceThenFloorQueryOrderAndShortCircuit() {
         StringBuilder order = new StringBuilder();
         var result = RailTerrainPolicy.assess(0, 0, 19, 17,

@@ -79,3 +79,6 @@
 - 저장 계약·외부 파일·OS 볼륨·개인 Minecraft 프로필을 공포 장치로 사용하지 않는다.
 - 구현 진척률은 [CONTENT_ROADMAP.md](CONTENT_ROADMAP.md)에서 장별·콘텐츠별 분모를 정의한 뒤 계산한다.
 - 모든 작업 종료 시 [WORK_ORDER_PROTOCOL.md](WORK_ORDER_PROTOCOL.md)의 인수인계 절차를 수행한다.
+
+## 8. Quality direction — 2026-12-07
+The user explicitly requires building-team showcase quality for architecture, grotesque detailed monsters and maximum atmospheric horror through audio. Apply [ART_AUDIO_QUALITY_GATE.md](ART_AUDIO_QUALITY_GATE.md) to new and existing assets. This strengthens the existing content-first policy; it does not authorize world damage, asset copying, audible automated testing or unsupported quality claims.

@@ -21,6 +21,21 @@ public final class RailTerrainPolicy {
         RELIEF_REJECTED
     }
 
+    public record Offset(int dx,int dz){}
+    @FunctionalInterface public interface OffsetGate { boolean allows(int dx,int dz); }
+
+    /** Search at most 25 offsets. The caller checks height, biome and anchor bounds. */
+    public static Offset search(int x,int z,int width,int depth,IntBinaryOperator surface,
+            IntBinaryOperator floor,OffsetGate gate){
+        if(width<1||depth<1||width>MAX_SPAN||depth>MAX_SPAN)return null;
+        int[] offsets={0,4,-4,8,-8};
+        for(int dx:offsets)for(int dz:offsets){
+            if(assess(x+dx,z+dz,width,depth,surface,floor).accepted()&&gate.allows(dx,dz))
+                return new Offset(dx,dz);
+        }
+        return null;
+    }
+
     /** A sample is one paired surface and ocean-floor height query. */
     public record Assessment(Outcome outcome, int samplesChecked) {
         public boolean accepted() {
