@@ -2,7 +2,7 @@ package io.github.whileaway.core;
 
 /** Repeated departures and returns, followed by a bounded nonhostile event. */
 public final class ThresholdLogic {
-    public static final int SAMPLE=20, DWELL=6, RETURNS=2, FIRST=24, SECOND=64, TOTAL=104, RETRY=18000;
+    public static final int SAMPLE=20, DWELL=6, RETURNS=2, FIRST=32, SECOND=68, TOTAL=104, RETRY=18000;
     public record Habit(int returns,int dwell,boolean departed){}
     public enum Cue { NONE, KNOCK, INSIDE, COMPLETE, CANCEL }
     private ThresholdLogic(){}

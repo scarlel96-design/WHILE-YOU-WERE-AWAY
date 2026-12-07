@@ -39,7 +39,7 @@ public final class ThresholdEvents {
                 &&ThresholdSpace.roof(p.serverLevel(),p.blockPosition(),q->loaded(p,q));
     }
     private static boolean valid(ServerPlayer p,Visit v){
-        return context(p)&&home(p,v.bed())&&EncounterCoordinator.active(p,Kind.THRESHOLD)
+        return context(p)&&ThresholdLogic.night(p.serverLevel().getDayTime())&&home(p,v.bed())&&EncounterCoordinator.active(p,Kind.THRESHOLD)
                 &&v.door().lower().distSqr(p.blockPosition())<=25
                 &&v.door().equals(ThresholdSpace.inspect(p.serverLevel(),v.door().lower(),p.blockPosition(),q->loaded(p,q)));
     }

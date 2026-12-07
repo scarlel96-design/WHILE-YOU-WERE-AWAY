@@ -225,3 +225,6 @@ R61 Linux/Windows 202/202, 72,814 assets and 28 silent decodes, stage PASS; R60 
 
 ## 63. 2026-12-07 V2-04 Thicket audio and woodland escape record
 R62 Linux/Windows 204/204, 72,924 assets, 28 silent decodes, stage PASS; natural survey FAIL. R63 adds three original dedicated audio cues (silent synthesis PASS, integrated hash/decode pending), bounded optional quiet/cover escape observation with typed notebook evidence. No world changes or canonical cause. CI and actual client/human quality pending. [R63](work/V2-04-R63.md).
+
+## 64. 2026-12-07 V2-04 Familiar Threshold
+R63 Linux/Windows 205/205, 72,952 assets/31 silent decodes, stage PASS; survey incomplete at inspection, seed81057 old depot failure. R64 adds a nonhostile private doorway sound sequence after two sampled departures/returns to a sheltered actual respawn bed. Strict loaded closed-door checks, cancellation, shared exclusion, session-local retry and no physical home or inventory changes. Current CI and human experience pending. [R64](work/V2-04-R64.md).
