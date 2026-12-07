@@ -412,5 +412,13 @@
   "story.whileaway.transfer.hint": "Inspect the two blue route markers beside the aisle.",
   "story.whileaway.transfer.limit": "The current passage and both markers are intact. The intake and hold fields do not establish a common population, date or destination.",
   "story.whileaway.transfer.compare": "E-02 and T-05 both mention route B. E2 and T5 are distinct record identifiers. No transfer link or destination is authenticated.",
-  "story.whileaway.rail_survey.site.transfer_station": "Transfer office"
+  "story.whileaway.rail_survey.site.transfer_station": "Transfer office",
+  "story.whileaway.transfer_echo.hint": "Crouch and use the survey kit on the original unset destination sign to observe the office.",
+  "story.whileaway.transfer_echo.unavailable": "The office is not ready for a safe observation.",
+  "story.whileaway.transfer_echo.begin": "A dry mechanical click comes from the empty desk.",
+  "story.whileaway.transfer_echo.appear": "Three blank slips lie on the counter. Nothing has placed them there.",
+  "story.whileaway.transfer_echo.rise": "The middle slip lifts against the still air. Its surface is blank.",
+  "story.whileaway.transfer_echo.reply": "A reply comes from the empty map desk.",
+  "story.whileaway.transfer_echo.vanish": "The slips are gone. The destination is still unset.",
+  "story.whileaway.transfer_echo.record": "T-05: a nonphysical blank docket anomaly was observed. No destination, transfer, person or historical sequence was authenticated."
 }

@@ -29,7 +29,17 @@ public final class TransferGameTests {
         l.setBlock(marker,Blocks.BLUE_TERRACOTTA.defaultBlockState(),Block.UPDATE_ALL);
         h.assertTrue(TransferNotebook.recheck(l,b,s,1)&&TransferNotebook.completed(b.copy()).equals(s),"both markers");
         h.assertTrue(!TransferNotebook.recheck(l,b,s,1)&&!TransferNotebook.independent(b),"no duplicate or false cross-link");
+        h.assertTrue(TransferNotebook.mayEcho(b,s)&&TransferEchoSpace.clear(l,s,q->true),"clear counter");
+        h.assertTrue(TransferEchoSpace.inRoom(s,s.at(7,1,6))&&!TransferEchoSpace.inRoom(s,s.at(7,1,13)),"rotated bounds");
+        var counter=s.at(11,1,4);
+        h.assertTrue(!TransferEchoSpace.clear(l,s,q->!q.equals(counter.above())),"unloaded volume refused");
+        l.setBlock(counter.above(),Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!TransferNotebook.recordEcho(l,b,s)&&l.getBlockState(counter.above()).is(Blocks.BRICKS),"obstruction preserved");
+        l.setBlock(counter.above(),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(TransferNotebook.recordEcho(l,b,s)&&TransferNotebook.echoed(b.copy(),s),"typed receipt");
+        h.assertTrue(!TransferNotebook.recordEcho(l,b,s),"no replay");
         TransferNotebook.record(b,new TransferObservation.Site(o.offset(256,0,0),0),1);
+        h.assertTrue(!TransferNotebook.echoed(b,s),"old echo removed");
         h.assertTrue(TransferNotebook.completed(b)==null,"source replacement");h.succeed();
     }
 }

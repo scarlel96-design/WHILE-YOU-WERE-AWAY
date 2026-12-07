@@ -47,6 +47,20 @@ public final class TransferNotebook {
         var s=new TransferObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
         return checks(b,s)==3?s:null;
     }
+    public static boolean mayEcho(ItemStack b,TransferObservation.Site s){
+        return checks(b,s)==3&&!entry(b).contains("BlankDocket");
+    }
+    public static boolean echoed(ItemStack b,TransferObservation.Site s){
+        var t=entry(b);
+        return checks(b,s)==3&&t.contains("BlankDocket",Tag.TAG_BYTE)&&t.getByte("BlankDocket")==1;
+    }
+    public static boolean recordEcho(ServerLevel l,ItemStack b,TransferObservation.Site s){
+        if(!mayEcho(b,s)||!TransferObservation.intact(l,s)||!TransferObservation.markers(l,s)
+                ||!TransferEchoSpace.clear(l,s,q->l.getChunkSource().getChunkNow(q.getX()>>4,q.getZ()>>4)!=null))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("BlankDocket",true);tag.put(KEY,t);
+        });return true;
+    }
     public static boolean independent(ItemStack b){
         var t=completed(b);var p=EvacuationAudit.pair(b);
         return t!=null&&p!=null&&EvacuationAudit.checks(b)==3&&!t.origin().equals(p.kitchen().origin())&&!t.origin().equals(p.muster().origin());
@@ -59,11 +73,18 @@ public final class TransferNotebook {
         if((n&4)!=0)p.displayClientMessage(Component.translatable("story.whileaway.transfer.destination"),false);
         p.displayClientMessage(Component.translatable(n!=7?"story.whileaway.transfer.more":checks(b,s)==3?"story.whileaway.transfer.limit":"story.whileaway.transfer.hint"),false);
         if(independent(b))p.displayClientMessage(Component.translatable("story.whileaway.transfer.compare"),false);
+        if(echoed(b,s))p.displayClientMessage(Component.translatable("story.whileaway.transfer_echo.record"),false);
+        else if(mayEcho(b,s))p.displayClientMessage(Component.translatable("story.whileaway.transfer_echo.hint"),false);
     }
     public static boolean read(ServerPlayer p,ItemStack b,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
         var l=p.serverLevel();var s=TransferObservation.locate(l,pos);if(s==null)return false;
         int fact=TransferObservation.fact(s,pos);
+        if(pos.equals(s.third())&&p.isShiftKeyDown()&&mayEcho(b,s)){
+            if(!io.github.whileaway.TransferEchoEvents.offer(p,b,s))
+                p.displayClientMessage(Component.translatable("story.whileaway.transfer_echo.unavailable"),false);
+            return true;
+        }
         if(fact!=0)record(b,s,fact);else recheck(l,b,s,pos.equals(s.entry())?1:2);
         summary(p,b);return true;
     }

@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO, UNCLAIMED, BACKFLOW, FOREST_ECHO, THICKET, THRESHOLD, HOME_ECHO, MEMORY_FRAGMENT, WALL_TRACE, SUPPER_ECHO, MUSTER_ECHO;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT, EMPTY_TRAIN, WEATHER_ANOMALY, POST_ECHO, UNCLAIMED, BACKFLOW, FOREST_ECHO, THICKET, THRESHOLD, HOME_ECHO, MEMORY_FRAGMENT, WALL_TRACE, SUPPER_ECHO, MUSTER_ECHO, TRANSFER_ECHO;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -34,6 +34,7 @@ public final class StoryConfig {
         WALL_TRACE=b.comment("Allow the fixed optional wall anomaly at an intact observation annex.").define("wallTrace",true);
         SUPPER_ECHO=b.comment("Allow the optional private communal kitchen service echo. No physical items or world changes.").define("supperEcho",true);
         MUSTER_ECHO=b.comment("Allow the optional private muster route echo. No actors or world changes.").define("musterEcho",true);
+        TRANSFER_ECHO=b.comment("Allow the optional private blank docket anomaly. No physical records or world changes.").define("transferEcho",true);
         SPEC = b.build();
     }
     private StoryConfig() {}

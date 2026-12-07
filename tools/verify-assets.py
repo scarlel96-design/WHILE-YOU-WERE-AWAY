@@ -744,4 +744,11 @@ check(pool['elements'][0]['element']['processors']=='whileaway:rail_sites','tran
 for suffix in ('intake','hold','destination','more','hint','limit','compare'):
     for data in (ko,en):check(bool(data.get('story.whileaway.transfer.'+suffix,'')),'transfer text')
 for data in (ko,en):check(bool(data.get('story.whileaway.rail_survey.site.transfer_station','')),'transfer discovery')
+for suffix in ('hint','unavailable','begin','appear','rise','reply','vanish','record'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.transfer_echo.'+suffix,'')),'transfer echo text')
+for z in (3,4,5):
+    check(tcells[11,1,z][0]['Name']=='minecraft:smooth_stone','transfer counter')
+    for y in (2,3):check(tcells[11,y,z][0]['Name']=='minecraft:air','transfer presentation volume')
+check(tcells[4,1,3][0]['Name']=='minecraft:cartography_table','transfer map desk')
+check(tcells[4,1,4][0]['Name']=='minecraft:lectern','transfer lectern')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
