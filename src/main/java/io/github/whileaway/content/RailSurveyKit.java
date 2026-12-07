@@ -185,9 +185,11 @@ public final class RailSurveyKit extends Item {
                     Component.translatable("story.whileaway.rail_survey.overworld"), false);
             return InteractionResultHolder.success(stack);
         }
-        if(ShelterNotebook.horizonRecorded(stack))io.github.whileaway.HorizonEvents.offerTrace(server,stack);
-        else if(!io.github.whileaway.HorizonEvents.offer(server,stack))
-            io.github.whileaway.ListenerEvents.offer(server,stack);
+        if(!io.github.whileaway.CollapseEvents.offer(server,stack)){
+            if(ShelterNotebook.horizonRecorded(stack))io.github.whileaway.HorizonEvents.offerTrace(server,stack);
+            else if(!io.github.whileaway.HorizonEvents.offer(server,stack))
+                io.github.whileaway.ListenerEvents.offer(server,stack);
+        }
         var hits = closestLoadedStarts(server.serverLevel(), server.blockPosition());
         if (hits.isEmpty()) {
             server.displayClientMessage(

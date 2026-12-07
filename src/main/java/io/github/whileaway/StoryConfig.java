@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class StoryConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO;
+    public static final ModConfigSpec.BooleanValue ENCOUNTERS, MUSIC, HALL_PRESSURE, HALL_FIGURE, HORIZON_EVENT, LISTENER, DEEP_ECHO, UMBRA, DISPATCH_ECHO, COLLAPSE_EVENT;
     public static final ModConfigSpec.DoubleValue SOUND_GAIN;
     public static final ModConfigSpec.IntValue COOLDOWN_SECONDS;
     static {
@@ -20,6 +20,7 @@ public final class StoryConfig {
         DEEP_ECHO=b.comment("Allow the optional deep mining rhythm anomaly. No physical block changes.").define("deepEcho",true);
         UMBRA=b.comment("Allow the optional light-sensitive cave creature after the deep echo.").define("umbraEncounter",true);
         DISPATCH_ECHO=b.comment("Allow the optional private dispatch archive echo. Disable without changing records or world data.").define("dispatchEcho",true);
+        COLLAPSE_EVENT=b.comment("Allow the optional distant collapse after archive research. No physical world changes.").define("collapseEvent",true);
         SPEC = b.build();
     }
     private StoryConfig() {}

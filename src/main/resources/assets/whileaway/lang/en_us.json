@@ -215,5 +215,12 @@
   "story.whileaway.dispatch.echo_record": "Notebook: zero arrivals recorded. A reply was heard; no arrival was confirmed.",
   "subtitles.whileaway.dispatch_departure": "Departure signal vibrates",
   "subtitles.whileaway.dispatch_reply": "Empty arrival desk replies",
-  "subtitles.whileaway.dispatch_absent": "Metal scrapes inside the signal"
+  "subtitles.whileaway.dispatch_absent": "Metal scrapes inside the signal",
+  "story.whileaway.collapse.hint": "Leave the archive and use the notebook where the sky is open.",
+  "story.whileaway.collapse.warning": "Metal resonates in the distance. You can leave.",
+  "story.whileaway.collapse.appear": "An impossible platform appears below the sky.",
+  "story.whileaway.collapse.fracture": "Sections of the platform separate and fall.",
+  "story.whileaway.collapse.recovery": "Nothing remains there.",
+  "story.whileaway.collapse.record": "The notebook records the location of the collapse event. No actual train arrival was confirmed.",
+  "story.whileaway.collapse.record_location": "Collapse event observation position: %s, %s, %s"
 }

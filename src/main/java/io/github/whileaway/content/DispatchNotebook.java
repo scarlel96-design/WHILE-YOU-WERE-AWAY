@@ -54,10 +54,38 @@ public final class DispatchNotebook {
         });
         return true;
     }
+    public static DispatchObservation.Site completedSite(ItemStack stack){
+        var t=entry(stack);
+        if(!valid(t)||t.getInt("Flags")!=7||!t.contains("EchoCompleted",Tag.TAG_BYTE)
+                ||!t.getBoolean("EchoCompleted"))return null;
+        return new DispatchObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+    }
+    public static boolean collapseRecorded(ItemStack stack,DispatchObservation.Site s){
+        if(s==null||!s.equals(completedSite(stack)))return false;
+        var t=entry(stack);
+        return t.contains("CollapseOrigin",Tag.TAG_LONG)&&t.contains("CollapseTurns",Tag.TAG_INT)
+                &&t.getInt("CollapseTurns")>=0&&t.getInt("CollapseTurns")<4;
+    }
+    public static boolean recordCollapse(ItemStack stack,DispatchObservation.Site s,BlockPos origin,int turns){
+        if(s==null||!s.equals(completedSite(stack))||collapseRecorded(stack,s)
+                ||origin==null||turns<0||turns>3)return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var t=tag.getCompound(KEY);
+            t.putLong("CollapseOrigin",origin.asLong());t.putInt("CollapseTurns",turns);tag.put(KEY,t);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);
         if(valid(t))p.displayClientMessage(Component.translatable("story.whileaway.dispatch.summary",
                 Component.translatable(t.getInt("Flags")==7?"story.whileaway.dispatch.complete":"story.whileaway.dispatch.incomplete")),false);
+        var site=completedSite(stack);
+        if(site!=null){
+            if(collapseRecorded(stack,site)){
+                var origin=BlockPos.of(t.getLong("CollapseOrigin"));
+                p.displayClientMessage(Component.translatable("story.whileaway.collapse.record_location",origin.getX(),origin.getY(),origin.getZ()),false);
+            }else p.displayClientMessage(Component.translatable("story.whileaway.collapse.hint"),false);
+        }
     }
     public static boolean read(ServerPlayer p,ItemStack stack,BlockPos clicked){
         if(!p.isAlive()||p.isSpectator())return false;

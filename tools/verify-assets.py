@@ -516,3 +516,6 @@ if len(sys.argv)>1:
         check('io/github/whileaway/WhileAway.class' in archive.namelist(),'compiled entry point')
         check(not any('/minecraft/' in n and n.endswith('.ogg') for n in archive.namelist()),'no bundled original soundtrack')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
+
+for suffix in ('hint','warning','appear','fracture','recovery','record','record_location'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.collapse.'+suffix,'').strip()),'collapse text')

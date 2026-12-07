@@ -215,5 +215,12 @@
   "story.whileaway.dispatch.echo_record": "수첩: 도착 기록 0편. 응답음은 있었으나 도착 여부는 확인되지 않았다.",
   "subtitles.whileaway.dispatch_departure": "출발 신호기의 금속 진동",
   "subtitles.whileaway.dispatch_reply": "빈 도착 설비의 응답음",
-  "subtitles.whileaway.dispatch_absent": "신호기 내부의 마찰음"
+  "subtitles.whileaway.dispatch_absent": "신호기 내부의 마찰음",
+  "story.whileaway.collapse.hint": "운행 기록 보관소를 떠나 하늘이 열린 곳에서 조사 수첩을 사용해 보자.",
+  "story.whileaway.collapse.warning": "멀리서 금속이 울린다. 돌아가도 좋다.",
+  "story.whileaway.collapse.appear": "하늘 아래 있어서는 안 될 승강장이 모습을 드러낸다.",
+  "story.whileaway.collapse.fracture": "승강장의 일부가 분리되어 아래로 떨어진다.",
+  "story.whileaway.collapse.recovery": "그 자리에 아무것도 남아 있지 않다.",
+  "story.whileaway.collapse.record": "수첩에 붕괴 잔상 사건의 위치를 기록했다. 실제 열차의 도착은 확인되지 않았다.",
+  "story.whileaway.collapse.record_location": "붕괴 잔상 사건의 관측 위치: %s, %s, %s"
 }

@@ -40,5 +40,6 @@ class EncounterTempoTest {
         assertTrue(Kind.EXCAVATION.duration>=ExcavationCartLogic.LIMIT);
         assertTrue(Kind.UMBRA.duration>=UmbraLogic.LIFE);
         assertTrue(Kind.DISPATCH.duration>DispatchEchoLogic.TOTAL);
+        assertTrue(Kind.COLLAPSE.duration>CollapseLogic.TOTAL);
     }
 }

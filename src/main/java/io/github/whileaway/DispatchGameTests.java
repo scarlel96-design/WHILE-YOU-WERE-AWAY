@@ -56,6 +56,26 @@ public final class DispatchGameTests {
         h.succeed();
     }
     @GameTest(template="empty")
+    public static void collapseRecordRequiresCompletedEchoAndIsSiteLocal(GameTestHelper h){
+        var o=h.absolutePos(BlockPos.ZERO);
+        var s=new DispatchObservation.Site(o,0);var other=new DispatchObservation.Site(o.offset(100,0,0),1);
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        RailSurveyKit.remember(book,RailSurveyLogic.Observation.SIGNAL_OFFICE);
+        DispatchNotebook.record(book,s,1);DispatchNotebook.record(book,s,2);DispatchNotebook.compare(book,s,true);
+        h.assertTrue(!DispatchNotebook.recordCollapse(book,s,o.offset(64,0,0),0),"echo required");
+        DispatchNotebook.completeEcho(book,s);
+        h.assertTrue(s.equals(DispatchNotebook.completedSite(book)),"completed site");
+        h.assertTrue(!DispatchNotebook.recordCollapse(book,other,o.offset(64,0,0),0),"other site refused");
+        h.assertTrue(!DispatchNotebook.recordCollapse(book,s,o.offset(64,0,0),4),"rotation refused");
+        h.assertTrue(DispatchNotebook.recordCollapse(book,s,o.offset(64,0,0),1),"recorded");
+        h.assertTrue(!DispatchNotebook.recordCollapse(book,s,o.offset(80,0,0),2),"no overwrite");
+        h.assertTrue(DispatchNotebook.collapseRecorded(book.copy(),s),"copy");
+        h.assertTrue(DispatchNotebook.echoCompleted(book,s)&&RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,"previous facts retained");
+        DispatchNotebook.record(book,other,1);
+        h.assertTrue(!DispatchNotebook.collapseRecorded(book,other),"replacement has no collapse");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void archiveNotebookIsSiteLocalAndRetainsPriorRecords(GameTestHelper h){
         var o=h.absolutePos(BlockPos.ZERO);
         var s=new DispatchObservation.Site(o,0);var other=new DispatchObservation.Site(o.offset(100,0,0),0);

@@ -112,6 +112,8 @@ public final class WhileAway {
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientAnnexEcho.receive(payload)));
             registrar.playToClient(HorizonPayload.TYPE,HorizonPayload.CODEC,
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHorizonEvent.receive(payload)));
+            registrar.playToClient(CollapsePayload.TYPE,CollapsePayload.CODEC,
+                (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientCollapseEvent.receive(payload)));
             registrar.playToClient(HorizonTracePayload.TYPE,HorizonTracePayload.CODEC,
                 (payload,context)->context.enqueueWork(()->io.github.whileaway.client.ClientHorizonEvent.receiveTrace(payload)));
             registrar.playToClient(DeepEchoPayload.TYPE,DeepEchoPayload.CODEC,
@@ -127,6 +129,7 @@ public final class WhileAway {
         NeoForge.EVENT_BUS.register(new DispatchEchoEvents());
         NeoForge.EVENT_BUS.register(new HallEchoEvents());
         NeoForge.EVENT_BUS.register(new HorizonEvents());
+        NeoForge.EVENT_BUS.register(new CollapseEvents());
         NeoForge.EVENT_BUS.register(new DeepEchoEvents());
         NeoForge.EVENT_BUS.register(new UmbraEvents());
         if (System.getProperty("whileaway.railBatchDir") != null) {
