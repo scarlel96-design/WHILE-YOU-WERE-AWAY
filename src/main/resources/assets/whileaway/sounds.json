@@ -88,5 +88,194 @@
         "stream": false
       }
     ]
+  },
+  "figure_unfold": {
+    "subtitle": "subtitles.whileaway.figure_unfold",
+    "sounds": [
+      {
+        "name": "whileaway:figure_unfold",
+        "stream": false
+      }
+    ]
+  },
+  "listener_call": {
+    "subtitle": "subtitles.whileaway.listener_call",
+    "sounds": [
+      {
+        "name": "whileaway:listener_call",
+        "stream": false
+      }
+    ]
+  },
+  "horizon_tension": {
+    "subtitle": "subtitles.whileaway.horizon_tension",
+    "sounds": [
+      {
+        "name": "whileaway:horizon_tension",
+        "stream": false
+      }
+    ]
+  },
+  "umbra_warning": {
+    "subtitle": "subtitles.whileaway.umbra_warning",
+    "sounds": [
+      {
+        "name": "whileaway:umbra_warning",
+        "stream": false
+      }
+    ]
+  },
+  "umbra_windup": {
+    "subtitle": "subtitles.whileaway.umbra_windup",
+    "sounds": [
+      {
+        "name": "whileaway:umbra_windup",
+        "stream": false
+      }
+    ]
+  },
+  "excavation_cart": {
+    "subtitle": "subtitles.whileaway.excavation_cart",
+    "sounds": [
+      {
+        "name": "whileaway:excavation_cart",
+        "stream": false
+      }
+    ]
+  },
+  "dispatch_departure": {
+    "subtitle": "subtitles.whileaway.dispatch_departure",
+    "sounds": [
+      {
+        "name": "whileaway:dispatch_departure",
+        "stream": false
+      }
+    ]
+  },
+  "dispatch_reply": {
+    "subtitle": "subtitles.whileaway.dispatch_reply",
+    "sounds": [
+      {
+        "name": "whileaway:dispatch_reply",
+        "stream": false
+      }
+    ]
+  },
+  "dispatch_absent": {
+    "subtitle": "subtitles.whileaway.dispatch_absent",
+    "sounds": [
+      {
+        "name": "whileaway:dispatch_absent",
+        "stream": false
+      }
+    ]
+  },
+  "afterimage_warning": {
+    "subtitle": "subtitles.whileaway.afterimage_warning",
+    "sounds": [
+      {
+        "name": "whileaway:afterimage_warning",
+        "stream": false
+      }
+    ]
+  },
+  "afterimage_windup": {
+    "subtitle": "subtitles.whileaway.afterimage_windup",
+    "sounds": [
+      {
+        "name": "whileaway:afterimage_windup",
+        "stream": false
+      }
+    ]
+  },
+  "afterimage_withdraw": {
+    "subtitle": "subtitles.whileaway.afterimage_withdraw",
+    "sounds": [
+      {
+        "name": "whileaway:afterimage_withdraw",
+        "stream": false
+      }
+    ]
+  },
+  "weather_instrument": {
+    "subtitle": "subtitles.whileaway.weather_instrument",
+    "sounds": [
+      {
+        "name": "whileaway:weather_instrument",
+        "stream": false
+      }
+    ]
+  },
+  "weather_reverse": {
+    "subtitle": "subtitles.whileaway.weather_reverse",
+    "sounds": [
+      {
+        "name": "whileaway:weather_reverse",
+        "stream": false
+      }
+    ]
+  },
+  "weather_hush": {
+    "subtitle": "subtitles.whileaway.weather_hush",
+    "sounds": [
+      {
+        "name": "whileaway:weather_hush",
+        "stream": false
+      }
+    ]
+  },
+  "post_wood_knock": {
+    "subtitle": "subtitles.whileaway.post_wood_knock",
+    "sounds": [
+      {
+        "name": "whileaway:post_wood_knock",
+        "stream": false
+      }
+    ]
+  },
+  "post_shelf_reply": {
+    "subtitle": "subtitles.whileaway.post_shelf_reply",
+    "sounds": [
+      {
+        "name": "whileaway:post_shelf_reply",
+        "stream": false
+      }
+    ]
+  },
+  "post_aisle_step": {
+    "subtitle": "subtitles.whileaway.post_aisle_step",
+    "sounds": [
+      {
+        "name": "whileaway:post_aisle_step",
+        "stream": false
+      }
+    ]
+  },
+  "thicket_warning": {
+    "subtitle": "subtitles.whileaway.thicket_warning",
+    "sounds": [
+      {
+        "name": "whileaway:thicket_warning",
+        "stream": false
+      }
+    ]
+  },
+  "thicket_windup": {
+    "subtitle": "subtitles.whileaway.thicket_windup",
+    "sounds": [
+      {
+        "name": "whileaway:thicket_windup",
+        "stream": false
+      }
+    ]
+  },
+  "thicket_withdraw": {
+    "subtitle": "subtitles.whileaway.thicket_withdraw",
+    "sounds": [
+      {
+        "name": "whileaway:thicket_withdraw",
+        "stream": false
+      }
+    ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "name": "whileaway:muster_point",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "whileaway:muster_point",
+        "processors": "whileaway:rail_sites",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
