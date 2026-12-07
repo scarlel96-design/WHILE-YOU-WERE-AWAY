@@ -543,4 +543,20 @@ for k in ["entity.whileaway.afterimage","story.whileaway.afterimage.warning","st
     for data in (ko,en):check(bool(data.get(k,'')), 'afterimage language '+k)
 for suffix in ('hint','warning','appear','silence','record'):
     for data in (ko,en):check(bool(data.get('story.whileaway.empty_train.'+suffix,'').strip()),'empty train text')
+weather=readnbt(R/'data/whileaway/structure/weather_station.nbt')
+check(weather['size']==[13,9,13] and not weather['entities'],'weather extent')
+wc=station_cells(weather)
+check(len(wc)==1521,'weather complete volume')
+for x in (5,6,7):
+    for z in range(13):
+        check(wc[x,0,z][0]['Name']=='minecraft:polished_andesite','weather route floor')
+        for y in (1,2,3):
+            check(wc[x,y,z][0]['Name']=='minecraft:air','weather route clear')
+for p,lines in (((1,2,5),['07','18:10','SKY CLEAR','맑음']),((11,2,8),['07','18:10','NO READING','관측 없음']),((3,2,1),['07','기상 관측소','WEATHER','STATION'])):
+    check(wc[p][0]['Name']=='minecraft:oak_wall_sign','weather sign')
+    check([json.loads(t)['text'] for t in wc[p][1]['front_text']['messages']]==lines,'weather exact record')
+wp=json.loads((R/'data/whileaway/worldgen/template_pool/weather_station.json').read_text())
+check(wp['elements'][0]['element']['processors']=='whileaway:rail_sites','weather protected processor')
+for suffix in ('clear','absent','repeat','compare','incomplete'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.weather.'+suffix,'')), 'weather localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

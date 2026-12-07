@@ -249,5 +249,10 @@
   "story.whileaway.empty_train.warning": "선로가 없는 하늘에서 차륜 마찰음이 들린다.",
   "story.whileaway.empty_train.appear": "창문이 비어 있는 세 칸의 열차가 지나간다.",
   "story.whileaway.empty_train.silence": "마지막 차량이 사라졌다. 아무도 내리지 않았다.",
-  "story.whileaway.empty_train.record": "수첩: 붕괴 지점에서 열차의 잔상이 통과했다. 실제 열차나 승객의 존재는 확인되지 않았다."
+  "story.whileaway.empty_train.record": "수첩: 붕괴 지점에서 열차의 잔상이 통과했다. 실제 열차나 승객의 존재는 확인되지 않았다.",
+  "story.whileaway.weather.clear": "관측 일지: 18시 10분, 맑음.",
+  "story.whileaway.weather.absent": "별도 일지: 18시 10분, 관측 없음.",
+  "story.whileaway.weather.repeat": "이미 기록한 관측 자료다.",
+  "story.whileaway.weather.compare": "같은 시각의 두 기록 중 하나는 날씨를 기록했고 다른 하나는 관측값이 없다. 이유는 확인되지 않았다.",
+  "story.whileaway.weather.incomplete": "기상 관측소 기록 하나가 남아 있다. 다른 일지를 찾아보자."
 }
