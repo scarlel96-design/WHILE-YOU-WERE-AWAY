@@ -3,9 +3,11 @@ package io.github.whileaway.client;
 import com.mojang.math.Axis;
 import io.github.whileaway.ClientConfig;
 import io.github.whileaway.CollapsePayload;
+import io.github.whileaway.CollapseReturnPayload;
 import io.github.whileaway.WhileAway;
 import io.github.whileaway.content.CollapseGeometry;
 import io.github.whileaway.core.CollapseLogic;
+import io.github.whileaway.core.CollapseReturnLogic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -28,16 +30,28 @@ public final class ClientCollapseEvent {
     private static ClientLevel world;
     private static BlockPos origin;
     private static int turns,age;
-    private static void clear(){world=null;origin=null;age=0;}
+    private static boolean returning;
+    private static void clear(){world=null;origin=null;age=0;returning=false;}
     public static void receive(CollapsePayload p){
         if(!p.active()){
-            if(origin!=null&&origin.equals(p.origin())&&turns==p.turns())clear();
+            if(!returning&&origin!=null&&origin.equals(p.origin())&&turns==p.turns())clear();
             return;
         }
         var mc=Minecraft.getInstance();
         if(world!=null||mc.level==null||mc.player==null||p.turns()<0||p.turns()>3
                 ||!ClientConfig.COLLAPSE_SPATIAL_EFFECTS.get())return;
-        world=mc.level;origin=p.origin();turns=p.turns();age=0;
+        world=mc.level;origin=p.origin();turns=p.turns();age=0;returning=false;
+        if(!eligible(mc)||!volumeClear())clear();
+    }
+    public static void receiveReturn(CollapseReturnPayload p){
+        if(!p.active()){
+            if(returning&&origin!=null&&origin.equals(p.origin())&&turns==p.turns())clear();
+            return;
+        }
+        var mc=Minecraft.getInstance();
+        if(world!=null||mc.level==null||mc.player==null||p.turns()<0||p.turns()>3
+                ||!ClientConfig.COLLAPSE_SPATIAL_EFFECTS.get())return;
+        world=mc.level;origin=p.origin();turns=p.turns();age=0;returning=true;
         if(!eligible(mc)||!volumeClear())clear();
     }
     private static boolean eligible(Minecraft mc){
@@ -46,13 +60,13 @@ public final class ClientCollapseEvent {
                 &&!mc.player.isCreative()&&!mc.player.isSpectator()&&!mc.player.isSleeping()
                 &&mc.screen==null&&!mc.isPaused()&&!ClientScene.active()
                 &&ClientConfig.COLLAPSE_SPATIAL_EFFECTS.get()
-                &&CollapseGeometry.within(origin,mc.player.blockPosition())
+                &&(returning?CollapseReturnLogic.near(origin.distSqr(mc.player.blockPosition())):CollapseGeometry.within(origin,mc.player.blockPosition()))
                 &&world.hasChunkAt(mc.player.blockPosition())
                 &&world.canSeeSky(mc.player.blockPosition().above());
     }
     private static boolean volumeClear(){return CollapseGeometry.clear(world,origin,turns,world::hasChunkAt);}
     @SubscribeEvent public static void tick(ClientTickEvent.Post e){
-        if(world!=null&&(!eligible(Minecraft.getInstance())||++age>=CollapseLogic.ACTIVE
+        if(world!=null&&(!eligible(Minecraft.getInstance())||++age>=(returning?CollapseReturnLogic.VISIBLE:CollapseLogic.ACTIVE)
                 ||(age%10==0&&!volumeClear())))clear();
     }
     private static void part(Minecraft mc,PoseStack p,MultiBufferSource b,BlockState s,
@@ -73,8 +87,15 @@ public final class ClientCollapseEvent {
             p.translate(origin.getX()+.5-camera.x,origin.getY()-camera.y,origin.getZ()+.5-camera.z);
             p.mulPose(Axis.YP.rotationDegrees(-90f*turns));
             for(int i=0;i<CollapseLogic.SECTIONS;i++){
-                if(!CollapseLogic.visible(age,i))continue;
-                double x=-24.5+7*i,y=CollapseLogic.BASE-CollapseLogic.drop(age,i),z=CollapseLogic.DISTANCE;
+                if(returning?!CollapseReturnLogic.fragmentVisible(age,i):!CollapseLogic.visible(age,i))continue;
+                double x=-24.5+7*i,y=returning?CollapseLogic.MIN_Y+CollapseReturnLogic.fragmentRise(age,i):CollapseLogic.BASE-CollapseLogic.drop(age,i),z=CollapseLogic.DISTANCE;
+                if(returning){
+                    // Three broken deck fragments only. No complete facility or collision.
+                    part(mc,p,b,Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState(),x+.5,y,z-2,5,1.1f,4);
+                    part(mc,p,b,Blocks.IRON_BLOCK.defaultBlockState(),x+.7,y+1.1,z+.6,4,.12f,.16f);
+                    part(mc,p,b,Blocks.WEATHERED_COPPER.defaultBlockState(),x+2.1,y+1.1,z-1,.6f,2,.6f);
+                    continue;
+                }
                 part(mc,p,b,Blocks.DEEPSLATE_BRICKS.defaultBlockState(),x,y,z-5,7,1,10);
                 part(mc,p,b,Blocks.STONE_BRICKS.defaultBlockState(),x,y+1,z-4.8,7,.5f,3);
                 for(double rail:new double[]{1.5,3.1})

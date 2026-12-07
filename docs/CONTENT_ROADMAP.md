@@ -183,3 +183,6 @@ R36 exact-head Linux/Windows/survey FAIL at compileJava, missing BlockPos import
 
 ## 38. 2026-12-07 V2-04 distant collapse candidate
 R37 Linux/Windows 184/184, 59,510 assets, 19 decodes; 216 candidates/19 starts/19 signatures including archive 4/36 across all three seeds. Excavation 3 OPEN/1 BLOCKED; survey FAIL. R38 adds separate 49-block-wide seven-bay distant platform collapse, 240 ticks, guarded loaded sky volume and client opt-out. Trigger after completed dispatch echo and departure >=64, item-local completed server event record. No terrain/actor/collision changes or canonical answers; safe physical world scar remains OUT/DEFERRED. Existing cues reused; client/CI and human QA pending. WWA-WORLD-05 PARTIAL, GAP-006/010 OPEN. [R38](work/V2-04-R38.md).
+
+## 39. 2026-12-07 V2-04 collapse return investigation
+R38 Linux 185/185, 59,513 assets, 19 decodes; other CI pending at start. R39 adds departure >=48 and return <=12 notebook interaction, separate 100-tick sequence, three guarded nonphysical fragments and additive examined record. Retain original collapse and archive evidence, same-site replay guard, server/client opt-out, no world mutation. New packet and tests; actual client and CI pending. WWA-WORLD-05 PARTIAL; physical scar still deferred, GAP-006/010 OPEN. [R39](work/V2-04-R39.md).

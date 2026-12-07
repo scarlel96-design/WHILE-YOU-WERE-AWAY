@@ -41,5 +41,6 @@ class EncounterTempoTest {
         assertTrue(Kind.UMBRA.duration>=UmbraLogic.LIFE);
         assertTrue(Kind.DISPATCH.duration>DispatchEchoLogic.TOTAL);
         assertTrue(Kind.COLLAPSE.duration>CollapseLogic.TOTAL);
+        assertTrue(Kind.COLLAPSE_RETURN.duration>CollapseReturnLogic.TOTAL);
     }
 }

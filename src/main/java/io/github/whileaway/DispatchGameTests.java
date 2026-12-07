@@ -76,6 +76,30 @@ public final class DispatchGameTests {
         h.succeed();
     }
     @GameTest(template="empty")
+    public static void collapseReturnRequiresDepartureAndPreservesLegacyRecord(GameTestHelper h){
+        var o=h.absolutePos(BlockPos.ZERO);
+        var s=new DispatchObservation.Site(o,0);
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        RailSurveyKit.remember(book,RailSurveyLogic.Observation.SIGNAL_OFFICE);
+        DispatchNotebook.record(book,s,1);DispatchNotebook.record(book,s,2);DispatchNotebook.compare(book,s,true);
+        DispatchNotebook.completeEcho(book,s);DispatchNotebook.recordCollapse(book,s,o,2);
+        var legacy=DispatchNotebook.collapseTrace(book);
+        h.assertTrue(legacy!=null&&!legacy.departed()&&!legacy.examined(),"legacy defaults");
+        h.assertTrue(!DispatchNotebook.examineCollapse(book,legacy),"no departure");
+        h.assertTrue(!DispatchNotebook.noteCollapseDeparture(book,o.offset(47,0,0)),"too close");
+        h.assertTrue(DispatchNotebook.noteCollapseDeparture(book,o.offset(48,0,0)),"departure recorded");
+        var departed=DispatchNotebook.collapseTrace(book);
+        h.assertTrue(departed.departed()&&!departed.examined()&&departed.turns()==2,"location retained");
+        h.assertTrue(!DispatchNotebook.examineCollapse(book,legacy),"stale snapshot rejected");
+        h.assertTrue(DispatchNotebook.examineCollapse(book,departed),"examined");
+        h.assertTrue(!DispatchNotebook.examineCollapse(book,departed),"no repeated write");
+        h.assertTrue(DispatchNotebook.collapseTrace(book.copy()).examined(),"copy retains investigation");
+        h.assertTrue(DispatchNotebook.echoCompleted(book,s)&&RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,"original evidence preserved");
+        DispatchNotebook.record(book,new DispatchObservation.Site(o.offset(100,0,0),0),1);
+        h.assertTrue(DispatchNotebook.collapseTrace(book)==null,"site replacement");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void archiveNotebookIsSiteLocalAndRetainsPriorRecords(GameTestHelper h){
         var o=h.absolutePos(BlockPos.ZERO);
         var s=new DispatchObservation.Site(o,0);var other=new DispatchObservation.Site(o.offset(100,0,0),0);

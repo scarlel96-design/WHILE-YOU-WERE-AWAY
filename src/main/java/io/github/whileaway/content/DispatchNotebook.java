@@ -75,6 +75,33 @@ public final class DispatchNotebook {
         });
         return true;
     }
+    public record CollapseTrace(BlockPos origin,int turns,boolean departed,boolean examined){}
+    public static CollapseTrace collapseTrace(ItemStack stack){
+        var site=completedSite(stack);
+        if(!collapseRecorded(stack,site))return null;
+        var t=entry(stack);
+        if((t.contains("CollapseDeparted")&&!t.contains("CollapseDeparted",Tag.TAG_BYTE))
+                ||(t.contains("CollapseExamined")&&!t.contains("CollapseExamined",Tag.TAG_BYTE)))return null;
+        boolean departed=t.getBoolean("CollapseDeparted"),examined=t.getBoolean("CollapseExamined");
+        if(examined&&!departed)return null;
+        return new CollapseTrace(BlockPos.of(t.getLong("CollapseOrigin")),t.getInt("CollapseTurns"),departed,examined);
+    }
+    public static boolean noteCollapseDeparture(ItemStack stack,BlockPos pos){
+        var t=collapseTrace(stack);
+        if(t==null||t.departed()||!io.github.whileaway.core.CollapseReturnLogic.departed(t.origin().distSqr(pos)))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var e=tag.getCompound(KEY);e.putBoolean("CollapseDeparted",true);tag.put(KEY,e);
+        });
+        return true;
+    }
+    public static boolean examineCollapse(ItemStack stack,CollapseTrace expected){
+        var t=collapseTrace(stack);
+        if(t==null||!t.equals(expected)||!t.departed()||t.examined())return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var e=tag.getCompound(KEY);e.putBoolean("CollapseExamined",true);tag.put(KEY,e);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);
         if(valid(t))p.displayClientMessage(Component.translatable("story.whileaway.dispatch.summary",
@@ -84,6 +111,9 @@ public final class DispatchNotebook {
             if(collapseRecorded(stack,site)){
                 var origin=BlockPos.of(t.getLong("CollapseOrigin"));
                 p.displayClientMessage(Component.translatable("story.whileaway.collapse.record_location",origin.getX(),origin.getY(),origin.getZ()),false);
+                var trace=collapseTrace(stack);
+                if(trace!=null)p.displayClientMessage(Component.translatable("story.whileaway.collapse.return_"+
+                        (trace.examined()?"examined":trace.departed()?"hint":"depart_hint")),false);
             }else p.displayClientMessage(Component.translatable("story.whileaway.collapse.hint"),false);
         }
     }

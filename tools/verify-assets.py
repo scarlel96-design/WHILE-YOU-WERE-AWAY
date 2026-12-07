@@ -519,3 +519,6 @@ print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/J
 
 for suffix in ('hint','warning','appear','fracture','recovery','record','record_location'):
     for data in (ko,en):check(bool(data.get('story.whileaway.collapse.'+suffix,'').strip()),'collapse text')
+
+for suffix in ('depart_hint','hint','departed','warning','appear','recovery','record','examined'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.collapse.return_'+suffix,'').strip()),'collapse return text')

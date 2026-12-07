@@ -222,5 +222,13 @@
   "story.whileaway.collapse.fracture": "Sections of the platform separate and fall.",
   "story.whileaway.collapse.recovery": "Nothing remains there.",
   "story.whileaway.collapse.record": "The notebook records the location of the collapse event. No actual train arrival was confirmed.",
-  "story.whileaway.collapse.record_location": "Collapse event observation position: %s, %s, %s"
+  "story.whileaway.collapse.record_location": "Collapse event observation position: %s, %s, %s",
+  "story.whileaway.collapse.return_depart_hint": "Move at least 48 blocks from the observation point and use the notebook.",
+  "story.whileaway.collapse.return_hint": "Return within 12 blocks of the observation point and use the notebook.",
+  "story.whileaway.collapse.return_departed": "The notebook records departure from the observation point.",
+  "story.whileaway.collapse.return_warning": "A faint metallic scrape returns from the same direction.",
+  "story.whileaway.collapse.return_appear": "Three fragments of the fallen platform briefly appear.",
+  "story.whileaway.collapse.return_recovery": "The remnants disappear. The physical terrain is unchanged.",
+  "story.whileaway.collapse.return_record": "Notebook: fragments reappeared after the collapse. Their physical nature remains unconfirmed.",
+  "story.whileaway.collapse.return_examined": "Collapse observation site re-examination complete."
 }

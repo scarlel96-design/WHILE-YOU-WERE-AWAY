@@ -222,5 +222,13 @@
   "story.whileaway.collapse.fracture": "승강장의 일부가 분리되어 아래로 떨어진다.",
   "story.whileaway.collapse.recovery": "그 자리에 아무것도 남아 있지 않다.",
   "story.whileaway.collapse.record": "수첩에 붕괴 잔상 사건의 위치를 기록했다. 실제 열차의 도착은 확인되지 않았다.",
-  "story.whileaway.collapse.record_location": "붕괴 잔상 사건의 관측 위치: %s, %s, %s"
+  "story.whileaway.collapse.record_location": "붕괴 잔상 사건의 관측 위치: %s, %s, %s",
+  "story.whileaway.collapse.return_depart_hint": "관측 장소에서 48블록 이상 떨어진 뒤 수첩을 사용하자.",
+  "story.whileaway.collapse.return_hint": "관측 장소 12블록 이내로 돌아와 수첩을 사용하자.",
+  "story.whileaway.collapse.return_departed": "수첩에 관측 장소를 떠난 사실을 기록했다.",
+  "story.whileaway.collapse.return_warning": "같은 방향에서 희미한 금속 마찰음이 돌아온다.",
+  "story.whileaway.collapse.return_appear": "떨어진 승강장의 조각 세 개가 잠시 나타난다.",
+  "story.whileaway.collapse.return_recovery": "잔상이 사라졌다. 실제 지형에는 변화가 없다.",
+  "story.whileaway.collapse.return_record": "수첩: 붕괴 이후 조각의 잔상이 다시 나타났다. 실제 물질이었는지는 확인되지 않았다.",
+  "story.whileaway.collapse.return_examined": "붕괴 관측 장소 재조사 기록 완료."
 }
