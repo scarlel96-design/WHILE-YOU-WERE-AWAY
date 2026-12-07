@@ -1,6 +1,7 @@
 package io.github.whileaway.content;
 
 import io.github.whileaway.DispatchEchoEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
