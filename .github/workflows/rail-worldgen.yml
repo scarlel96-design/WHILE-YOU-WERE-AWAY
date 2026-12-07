@@ -1,0 +1,52 @@
+name: Rail Natural Worldgen Survey
+on:
+  pull_request:
+    branches: [work/v2-playable-core]
+    paths:
+      - 'src/main/java/io/github/whileaway/RailWorldgenBatch.java'
+      - 'src/main/java/io/github/whileaway/RailWorldgenProbe.java'
+      - 'src/main/resources/data/whileaway/worldgen/**'
+      - 'build.gradle'
+      - 'tools/ci/verify-rail-batch.py'
+      - '.github/workflows/rail-worldgen.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [203, 1482, 81057]
+    env:
+      SEED: ${{ matrix.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Parser self-test
+        run: python3 tools/ci/verify-rail-batch.py --self-test
+      - name: Generate and inspect real Overworld chunks
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p evidence/rail-batch
+          git rev-parse HEAD > evidence/rail-batch/checkout.txt
+          chmod +x gradlew
+          timeout 30m ./gradlew runRailBatch -PrailBatchSeed="$SEED" -PrailBatchAcceptEula=true --no-daemon --console=plain 2>&1 | tee evidence/rail-batch/server.log
+      - name: Validate exact sample set and physical signatures
+        run: python3 tools/ci/verify-rail-batch.py --seed "$SEED" --log evidence/rail-batch/server.log --output evidence/rail-batch/report.json
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rail-natural-seed-${{ matrix.seed }}-${{ github.run_id }}
+          path: |
+            evidence/rail-batch/**
+            build/rail-batch/*/logs/latest.log
+          if-no-files-found: warn

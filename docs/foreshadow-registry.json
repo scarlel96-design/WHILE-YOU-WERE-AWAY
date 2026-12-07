@@ -83,6 +83,248 @@
         "reinterpretation",
         "aftermath"
       ]
+    },
+    {
+      "id": "B_DISPLACED_HOME_DOOR",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "R64 Familiar Threshold private door sounds, then R65 Home Echo after a fresh return",
+      "likely_initial_interpretation": "A familiar doorway occupies an impossible position; possible memory or spatial anomaly",
+      "actual_meaning": "Only the resemblance to the current doorway is established. Historical cause, continuity correction and memory interpretation remain open.",
+      "reinforcement": "R65 optional notebook record; R66 comparison with recollected opening gate, kept distinct from historical evidence.",
+      "related_npcs": [],
+      "related_places": [
+        "player_current_home_candidate"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [],
+      "related_endings": [],
+      "payoff_timing": "planned, later Player Past investigation",
+      "payoff_method": "Compare independently supported memory evidence; do not establish current-home historical identity from this apparition",
+      "post_payoff_change": "planned",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R64.md",
+        "docs/work/V2-04-R65.md",
+        "docs/work/V2-04-R66.md"
+      ]
+    },
+    {
+      "id": "B_OPENING_GATE_GAP",
+      "tier": "B",
+      "first_chapter": "opening",
+      "first_exposure": "OpeningEvents: rail, sealed iron-bar passage, missing interval, distant warning",
+      "likely_initial_interpretation": "Interrupted memory of passing a closed route",
+      "actual_meaning": "A gap in presented memory and a warning to continue are established; chronology, identity and historical cause remain open.",
+      "reinforcement": "R66 private recollection at completed dispatch archive; optional R65 doorway comparison",
+      "related_npcs": [],
+      "related_places": [
+        "memory_route",
+        "dispatch_archive"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [],
+      "related_endings": [],
+      "payoff_timing": "planned later Player Past investigation",
+      "payoff_method": "Compare independent historical evidence; do not infer occupation, identity or single cause from the recollection",
+      "post_payoff_change": "planned",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R66.md"
+      ]
+    },
+    {
+      "id": "B_EMPTY_BOOTH_WALL_TRACE",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "R67: same completed observation annex, deliberately recheck EMPTY record, both lamps lit, sustained view through intact window",
+      "likely_initial_interpretation": "A shadow-like shape on an empty booth wall without a visible corresponding figure",
+      "actual_meaning": "A wall-local visual inconsistency is presented. Neither the existence of an observer nor its nature, relationship to Continuity or cause is established.",
+      "reinforcement": "Optional exact-site notebook note on another deliberate recheck; later independent viewpoint evidence planned R69 adds optional exact-source physical rechecks after both notes, with an unresolved question about what was recorded versus from where.",
+      "related_npcs": [],
+      "related_places": [
+        "observation_annex"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "annex_lamp_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Parallel Shadow Mystery; later independent evidence planned",
+      "payoff_method": "Compare evidence of viewpoint inconsistencies without revealing a universal cause or requiring a combat encounter",
+      "post_payoff_change": "planned further questions; no mandatory main ending gate",
+      "intentionally_unresolved": true,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R67.md",
+        "docs/work/V2-04-R69.md"
+      ]
+    },
+    {
+      "id": "B_V07_BLOCKED_VIEWPOINT",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "R68: two V-07 plates in weather_station_v2, eye and target in local coordinates",
+      "likely_initial_interpretation": "An ordinary observation record that locates its viewpoint inside the roof",
+      "actual_meaning": "The claimed eye point is occupied by solid copper, and the wooden ceiling obstructs the downward line in the current authored layout. Date, historical geometry, authenticity and origin remain open.",
+      "reinforcement": "Physically inspect the central ceiling after reading both plates; optional independent evidence for later Shadow investigation. R69 adds optional exact-source physical rechecks after both notes, with an unresolved question about what was recorded versus from where.",
+      "related_npcs": [],
+      "related_places": [
+        "weather_station"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "viewpoint_roof_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Parallel Shadow Mystery, later viewpoint evidence planned",
+      "payoff_method": "Compare independent viewpoint records; distinguish present obstruction from historical impossibility. Do not infer a universal cause or identify Observer.",
+      "post_payoff_change": "planned further questions; no mandatory main ending gate",
+      "intentionally_unresolved": true,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R68.md",
+        "docs/work/V2-04-R69.md"
+      ]
+    },
+    {
+      "id": "B_K04_UNACCOUNTED_PORTIONS",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "K-04 communal kitchen: 07:00 breakfast places, D4 supper preparation and distribution closure",
+      "likely_initial_interpretation": "An ordinary twelve-place meal service was interrupted or closed after seven portions were issued",
+      "actual_meaning": "The D4 preparation and issue counts differ by five portions. The present twelve seats are observable. The closure cause, date, disposition of remaining portions and resident identities remain unknown.",
+      "reinforcement": "Physical seating, table and serving-counter comparison; later independent evacuation/service records planned R71 optional service echo: twelve nonphysical ceramic place-setting proxies, interrupted sound sequence and disappearance; not an authenticated historical reconstruction.",
+      "related_npcs": [],
+      "related_places": [
+        "communal_kitchen"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "kitchen_meal_record_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Planned World Mystery investigation",
+      "payoff_method": "Compare independent closure and evacuation records. Do not treat portion counts as resident headcounts or identify casualties.",
+      "post_payoff_change": "planned; ordinary life context and later re-evaluation",
+      "intentionally_unresolved": false,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R70.md",
+        "docs/work/V2-04-R71.md"
+      ]
     }
   ]
 }
