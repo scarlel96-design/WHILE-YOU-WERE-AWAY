@@ -41,6 +41,9 @@ public final class PostGameTests {
         l.setBlock(obstruction,Blocks.BRICKS.defaultBlockState(),3);
         h.assertTrue(PostObservation.inspect(l,box)==null,"obstructed aisle rejected");
         h.assertTrue(l.getBlockState(obstruction).is(Blocks.BRICKS),"obstruction retained");
+        l.setBlock(obstruction,Blocks.SPRUCE_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT,true),3);
+        h.assertTrue(PostObservation.inspect(l,box)==null,"foliage obstruction is still rejected");
+        h.assertTrue(l.getBlockState(obstruction).is(Blocks.SPRUCE_LEAVES),"foliage is never repaired at runtime");
         h.assertTrue(s.equals(PostNotebook.completed(book)),"prior record retained");
         var other=new PostObservation.Site(o.offset(100,0,0),0);
         PostNotebook.record(book,other,1);

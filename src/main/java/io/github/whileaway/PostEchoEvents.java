@@ -57,11 +57,11 @@ public final class PostEchoEvents {
                     p.displayClientMessage(Component.translatable("story.whileaway.post.echo_record"),false);
                 return;
             }
-            case LEFT -> StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,v.site().leftBarrel(),.23f);
-            case RIGHT -> StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,v.site().rightBarrel(),.33f);
+            case LEFT -> StoryEvents.sound(p,WhileAway.POST_WOOD_KNOCK.get(),SoundSource.BLOCKS,v.site().leftBarrel(),.27f);
+            case RIGHT -> StoryEvents.sound(p,WhileAway.POST_SHELF_REPLY.get(),SoundSource.BLOCKS,v.site().rightBarrel(),.33f);
             case CENTER -> {
                 var at=v.site().at(7,1,8);
-                StoryEvents.sound(p,WhileAway.STEPS.get(),SoundSource.AMBIENT,at,.30f);
+                StoryEvents.sound(p,WhileAway.POST_AISLE_STEP.get(),SoundSource.AMBIENT,at,.30f);
                 p.serverLevel().sendParticles(p,ParticleTypes.SMOKE,false,at.getX()+.5,at.getY()+.35,at.getZ()+.5,8,.25,.12,.25,.01);
                 p.displayClientMessage(Component.translatable("story.whileaway.post.echo_center"),true);
             }

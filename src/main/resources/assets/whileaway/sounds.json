@@ -223,5 +223,32 @@
         "stream": false
       }
     ]
+  },
+  "post_wood_knock": {
+    "subtitle": "subtitles.whileaway.post_wood_knock",
+    "sounds": [
+      {
+        "name": "whileaway:post_wood_knock",
+        "stream": false
+      }
+    ]
+  },
+  "post_shelf_reply": {
+    "subtitle": "subtitles.whileaway.post_shelf_reply",
+    "sounds": [
+      {
+        "name": "whileaway:post_shelf_reply",
+        "stream": false
+      }
+    ]
+  },
+  "post_aisle_step": {
+    "subtitle": "subtitles.whileaway.post_aisle_step",
+    "sounds": [
+      {
+        "name": "whileaway:post_aisle_step",
+        "stream": false
+      }
+    ]
   }
 }

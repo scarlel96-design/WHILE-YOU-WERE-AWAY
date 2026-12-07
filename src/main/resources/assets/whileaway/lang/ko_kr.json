@@ -277,5 +277,8 @@
   "story.whileaway.post.echo_unavailable": "지금은 분류실을 관찰할 수 없다.",
   "story.whileaway.post.echo_begin": "분류실에 정적이 내려앉는다.",
   "story.whileaway.post.echo_center": "텅 빈 통로에서 발소리가 들린다.",
-  "story.whileaway.post.echo_record": "B-08: 맞은편 선반에서 각각 노크 소리, 통로에서 발소리. 원인 불명."
+  "story.whileaway.post.echo_record": "B-08: 맞은편 선반에서 각각 노크 소리, 통로에서 발소리. 원인 불명.",
+  "subtitles.whileaway.post_wood_knock": "속이 빈 나무를 두드리는 소리",
+  "subtitles.whileaway.post_shelf_reply": "분류 선반에서 되돌아오는 노크",
+  "subtitles.whileaway.post_aisle_step": "텅 빈 통로의 발소리"
 }

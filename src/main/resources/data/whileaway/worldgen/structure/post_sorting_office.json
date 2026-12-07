@@ -2,7 +2,7 @@
   "type": "whileaway:rail_site",
   "layout": {
     "biomes": "#whileaway:has_rail_site",
-    "step": "surface_structures",
+    "step": "top_layer_modification",
     "spawn_overrides": {},
     "terrain_adaptation": "beard_thin",
     "start_pool": "whileaway:post_sorting_office",

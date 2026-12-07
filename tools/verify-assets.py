@@ -587,6 +587,8 @@ for x in (1,13):
         check(pc[x,1,z][0]['Name']=='minecraft:barrel' and pc[x,2,z][0]['Name']=='minecraft:bookshelf','post sorting shelves')
 pp=json.loads((R/'data/whileaway/worldgen/template_pool/post_sorting_office.json').read_text())
 check(pp['elements'][0]['element']['processors']=='whileaway:rail_sites','post protected processor')
+post_structure=json.loads((R/'data/whileaway/worldgen/structure/post_sorting_office.json').read_text())
+check(post_structure['layout']['step']=='top_layer_modification','post late decoration candidate')
 for suffix in ('accepted','receipts','repeat','compare','incomplete'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.post.'+suffix,'')), 'post localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

@@ -184,5 +184,32 @@
     "bytes": 9664,
     "sha256": "1f4f22cde148615fb16673157955c79398fa03651f9520e8fdd3e063c7cad702",
     "source": "Original deterministic PCM synthesis; tools/generate-r52-audio.py; direct Vorbis; staging run 47803640924"
+  },
+  "post_wood_knock": {
+    "seconds": 1.28,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.4298468232154846,
+    "rms": 0.036014018999796234,
+    "bytes": 10585,
+    "sha256": "85de6279c4cdc2e9ec983429549e1cd32815a5fc7c62f41b73e89385b05b7178"
+  },
+  "post_shelf_reply": {
+    "seconds": 1.48,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.4311332702636719,
+    "rms": 0.05524513421484165,
+    "bytes": 14343,
+    "sha256": "3058900d0505d1ddf81fce734d13979a89305e5a48974a0f7c64baf4b88da7f9"
+  },
+  "post_aisle_step": {
+    "seconds": 1.42,
+    "channels": 1,
+    "rate": 44100,
+    "peak": 0.43524274230003357,
+    "rms": 0.06062674108540462,
+    "bytes": 16444,
+    "sha256": "0ad76ca26c384c5ec9d3dec7d85086062950ba43e56584579a7b2e64c69a1aec"
   }
 }
