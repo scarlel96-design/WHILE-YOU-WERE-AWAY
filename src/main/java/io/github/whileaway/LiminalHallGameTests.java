@@ -24,6 +24,31 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class LiminalHallGameTests {
     @GameTest(template="empty")
+    public static void revisedHallPreservesRotatedHazardAndEchoPath(GameTestHelper h) {
+        var level=h.getLevel();
+        var origin=h.absolutePos(new BlockPos(20,1,2));
+        var template=level.getStructureManager().get(WhileAway.id("repeated_waiting_hall_v2")).orElseThrow();
+        h.assertTrue(template.placeInWorld(level,origin,origin,
+                new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),
+                level.getRandom(),Block.UPDATE_ALL),"revised rotated hall placed");
+        var box=new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                origin.getX()-18,origin.getY(),origin.getZ(),
+                origin.getX(),origin.getY()+8,origin.getZ()+14);
+        var site=HallEchoEvents.inspect(level,box);
+        h.assertTrue(site!=null&&!site.longZ(),"revised hall recognized");
+        h.assertTrue(HallEchoEvents.pressureBoundaryIntact(level,site),"original warning perimeter");
+        h.assertTrue(level.getBlockState(origin.offset(-9,8,7)).is(Blocks.DEEPSLATE_TILES),"roof monitor");
+        h.assertTrue(level.getBlockState(origin.offset(-2,1,1)).is(Blocks.DARK_OAK_STAIRS),"seating");
+        for(int x:new int[]{2,3,11,12})for(int z=1;z<18;z++)
+            h.assertTrue(level.getBlockState(origin.offset(-z,1,x)).isAir(),"safe aisle");
+        var changed=origin.offset(-9,4,7);
+        level.setBlock(changed,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(HallEchoEvents.inspect(level,box)==null,"occupied visual path rejected");
+        h.assertTrue(level.getBlockState(changed).is(Blocks.BRICKS),"player change preserved");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void repeatedHallHasVisibleHazardAndIndependentSafeRoutes(GameTestHelper h) {
         var level = h.getLevel();
         var origin = h.absolutePos(new BlockPos(1,1,1));

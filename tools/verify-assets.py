@@ -118,6 +118,40 @@ for b in hall['blocks']:
         check(hall_blocks[tuple(b['pos'])]=='minecraft:oak_wall_sign','hall sign data only')
         check(len(b['nbt']['front_text']['messages'])==4,'four sign lines')
 check(sum('nbt' in b for b in hall['blocks'])==8,'eight hall signs')
+hall_rev=readnbt(R/'data/whileaway/structure/repeated_waiting_hall_v2.nbt')
+check(hall_rev['size']==[15,9,19] and not hall_rev['entities'],'hall revision extent')
+hr={}
+for b in hall_rev['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<hall_rev['size'][i] for i in range(3)),'hall revision bounds')
+    check(p not in hr and 0<=b['state']<len(hall_rev['palette']),'hall revision unique cell')
+    hr[p]=(hall_rev['palette'][b['state']],b.get('nbt'))
+check(len(hr)==2565,'hall revision complete volume')
+check({p for p,(s,n) in hr.items() if s['Name']=='minecraft:magma_block'}==hazard,'hall revision exact magma')
+for x in range(15):
+    for z in range(19):
+        check(hr[x,0,z][0]['Name']==hall_blocks[x,0,z],'hall revision unchanged floor')
+for x in (2,3,11,12):
+    for z in range(1,18):
+        for y in (1,2,3):
+            check(hr[x,y,z][0]['Name']=='minecraft:air','hall revision safe aisle')
+for x in (6,7,8):
+    for z in (0,18):
+        for y in (1,2,3):
+            check(hr[x,y,z][0]['Name']=='minecraft:air','hall revision exits')
+    for y in (4,5):
+        check(hr[x,y,9][0]['Name']=='minecraft:air','hall revision visual clearance')
+for z in (6,12):
+    for y in (1,2,3):
+        check(hr[7,y,z][0]['Name']=='minecraft:air','hall revision apparition slot')
+old_signs={tuple(b['pos']):(hall['palette'][b['state']],b['nbt']) for b in hall['blocks'] if 'nbt' in b}
+check({p:v for p,v in hr.items() if v[1] is not None}==old_signs,'hall revision eight exact signs')
+for x in range(5,10):
+    for z in range(1,18):
+        check(hr[x,8,z][0]['Name']!='minecraft:air','hall revision roof monitor')
+hp=json.loads((R/'data/whileaway/worldgen/template_pool/repeated_waiting_hall.json').read_text())
+check(hp['elements'][0]['element']['location']=='whileaway:repeated_waiting_hall_v2','hall revision new starts')
+check(hp['elements'][0]['element']['processors']=='whileaway:rail_sites','hall revision protection')
 annex=readnbt(R/'data/whileaway/structure/observation_annex.nbt')
 check(annex['size']==[13,6,15],'annex extent')
 check(not annex['entities'],'annex has no preplaced entities')

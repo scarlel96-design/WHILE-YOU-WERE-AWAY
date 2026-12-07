@@ -25,6 +25,8 @@
 
 | 2026-12-07 | 건축팀 유튜브 작품급 건축 완성도, 기괴하고 무서운 몬스터 세부 디자인, 공포 분위기를 극대화하는 음향을 필수 품질 목표로 지정. | R25부터 신규 콘텐츠에 적용. 기존 자산도 최종 품질 검수 대상. 자동 PASS와 실제 체감은 분리. | ART_AUDIO_QUALITY_GATE.md |
 
+| 2026-12-07 | GPT와 Codex를 적절히 병행. Codex 사용량 소진은 사용자가 통보하며 GPT는 가능한 작업을 계속. | R29부터 적용. Codex 미사용 일괄 방침 대체. 고정 40% 분담 부활 아님. 실제 위임·검증 구분. | AGENTS.md, PROJECT_CONTINUITY.md, WORK_ORDER_PROTOCOL.md |
+
 ## 영구적인 경고
 
 1. **Historical ≠ current.** 예전 AGENTS.md, README, 완료 보고서의 「다음 작업」 지시는 해당 당시의 상태를 나타낼 뿐이다.

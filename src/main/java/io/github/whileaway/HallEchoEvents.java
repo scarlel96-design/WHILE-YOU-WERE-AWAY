@@ -45,7 +45,7 @@ public final class HallEchoEvents {
     public static Site inspect(ServerLevel level, BoundingBox box) {
         boolean longZ = box.getXSpan() == 15 && box.getZSpan() == 19;
         if ((!longZ && (box.getXSpan() != 19 || box.getZSpan() != 15))
-                || box.getYSpan() != 7) return null;
+                || (box.getYSpan() != 7 && box.getYSpan() != 9)) return null;
         var site = new Site(new BlockPos((box.minX()+box.maxX())/2,box.minY(),
                 (box.minZ()+box.maxZ())/2),longZ);
         // Require the actual central hazard, both exits and a pair of original room signs.
