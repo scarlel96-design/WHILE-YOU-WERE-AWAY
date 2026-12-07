@@ -58,7 +58,13 @@ public final class CollapseReturnEvents {
         cue(p,"warning");return true;
     }
     private static void cue(ServerPlayer p,String suffix){
-        p.displayClientMessage(Component.translatable("story.whileaway.collapse.return_"+suffix),true);
+        String key=switch(suffix){
+            case "warning" -> "story.whileaway.collapse.return_warning";
+            case "appear" -> "story.whileaway.collapse.return_appear";
+            case "recovery" -> "story.whileaway.collapse.return_recovery";
+            default -> throw new IllegalArgumentException("Unknown collapse return cue");
+        };
+        p.displayClientMessage(Component.translatable(key),true);
     }
     private static void send(ServerPlayer p,Visit v,boolean active){
         PacketDistributor.sendToPlayer(p,new CollapseReturnPayload(v.trace().origin(),v.trace().turns(),active));

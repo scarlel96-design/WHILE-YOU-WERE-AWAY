@@ -235,5 +235,7 @@
   "story.whileaway.life.yeoul_approach": "I'm checking the approach for anything in the way.",
   "story.whileaway.life.yeoul_evening": "I want to look around the street once more before night.",
   "story.whileaway.life.yeoul_route_blocked": "That route is blocked today. I won't force my way through.",
-  "story.whileaway.life.yeoul_walking": "I'm still on my way. Let's talk when I'm done."
+  "story.whileaway.life.yeoul_walking": "I'm still on my way. Let's talk when I'm done.",
+  "story.whileaway.life.yeoul_route_unknown": "I can't check that area right now. I'll move when I know the way is clear.",
+  "story.whileaway.life.yeoul_bench_changed": "The workbench has changed. I can't do that work right now."
 }

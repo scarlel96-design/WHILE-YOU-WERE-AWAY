@@ -235,5 +235,7 @@
   "story.whileaway.life.yeoul_approach": "돌아오는 길에 걸리는 것이 없는지 살펴보고 있어.",
   "story.whileaway.life.yeoul_evening": "해가 지기 전에 한 번 더 거리를 둘러보려고.",
   "story.whileaway.life.yeoul_route_blocked": "오늘은 그쪽 길이 막혀 있어. 무리해서 지나가지는 않을 거야.",
-  "story.whileaway.life.yeoul_walking": "아직 가는 중이야. 할 일을 마치고 이야기하자."
+  "story.whileaway.life.yeoul_walking": "아직 가는 중이야. 할 일을 마치고 이야기하자.",
+  "story.whileaway.life.yeoul_route_unknown": "그쪽은 지금 상태를 확인할 수 없어. 길을 확인한 다음 움직일게.",
+  "story.whileaway.life.yeoul_bench_changed": "작업대가 달라졌어. 지금은 그 작업을 할 수 없어."
 }

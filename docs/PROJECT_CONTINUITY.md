@@ -82,3 +82,5 @@
 
 ## 8. Quality direction — 2026-12-07
 The user explicitly requires building-team showcase quality for architecture, grotesque detailed monsters and maximum atmospheric horror through audio. Apply [ART_AUDIO_QUALITY_GATE.md](ART_AUDIO_QUALITY_GATE.md) to new and existing assets. This strengthens the existing content-first policy; it does not authorize world damage, asset copying, audible automated testing or unsupported quality claims.
+
+- **AI reuse (2026-12-07):** NPC/monster autonomy may reuse suitable open-source solutions at GPT/Codex discretion, not mandatory. Verify exact compatible versions, license/notices, supply chain, measurable benefits and unchanged actor/world/recovery contracts before adoption. Record evaluation and integration evidence. See [R41 initial screening](research/AI_REUSE_R41.md).

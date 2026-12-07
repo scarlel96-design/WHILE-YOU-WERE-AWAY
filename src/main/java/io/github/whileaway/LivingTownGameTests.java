@@ -54,6 +54,34 @@ public final class LivingTownGameTests {
         }
         h.succeed();
     }
+    @GameTest(template="empty") public static void futureResidentRouteCandidatesFitAuthoredDistrict(GameTestHelper h) {
+        var finalCells=new HashMap<BlockPos,CityLayout.Kind>();
+        for(var c:CityLivingLayout.CELLS)finalCells.put(new BlockPos(c.x(),64+c.y(),c.z()),c.kind());
+        for(var person:ResidentPlans.Person.values()){
+            for(var task:ResidentPlans.tasks(person)){
+                var p=new BlockPos(task.x(),65,task.z());
+                h.assertTrue(finalCells.getOrDefault(p,CityLayout.Kind.AIR)==CityLayout.Kind.AIR
+                        &&finalCells.getOrDefault(p.above(),CityLayout.Kind.AIR)==CityLayout.Kind.AIR,
+                        "candidate clear "+person+" "+task);
+                h.assertTrue(finalCells.getOrDefault(p.below(),CityLayout.Kind.AIR)!=CityLayout.Kind.AIR,
+                        "candidate floor "+person+" "+task);
+            }
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void ordinaryStandingRefusesBlockedOrWetCellsWithoutRepair(GameTestHelper h){
+        var p=h.absolutePos(new BlockPos(2,2,2));var l=h.getLevel();
+        l.setBlock(p.below(),Blocks.STONE.defaultBlockState(),3);
+        l.setBlock(p,Blocks.AIR.defaultBlockState(),3);l.setBlock(p.above(),Blocks.AIR.defaultBlockState(),3);
+        h.assertTrue(NpcEvents.standing(l,p)==ResidentDecision.Cell.CLEAR,"safe standing");
+        l.setBlock(p.above(),Blocks.WATER.defaultBlockState(),3);
+        h.assertTrue(NpcEvents.standing(l,p)==ResidentDecision.Cell.BLOCKED,"wet headroom refused");
+        h.assertTrue(l.getBlockState(p.above()).is(Blocks.WATER),"no repair");
+        l.setBlock(p.above(),Blocks.BRICKS.defaultBlockState(),3);
+        h.assertTrue(NpcEvents.standing(l,p)==ResidentDecision.Cell.BLOCKED,"blocked headroom refused");
+        h.assertTrue(l.getBlockState(p.above()).is(Blocks.BRICKS),"player block retained");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void workshopObservationRequiresActualEquipmentState(GameTestHelper h) {
         var off=Blocks.LEVER.defaultBlockState();var lamp=Blocks.REDSTONE_LAMP.defaultBlockState();
         h.assertTrue(LifeObservationBlock.maintenanceKey(off,lamp).endsWith("maintenance_record"),"record alone never invents a response");
