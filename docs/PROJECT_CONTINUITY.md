@@ -63,7 +63,7 @@
 
 ## 6. 현재 제작 운영 정책 (2026-11-02)
 
-- **메인 작업자:** GPT-6.1 SOL / Codex 단일 구현 작업선. 예전 40% 보조 GPT 독립 작업선은 폐지한다. 기존 보조 산출물은 메인 검증 후 필요할 때만 채택한다.
+- **메인 작업자 (2026-12-07 갱신):** GPT와 Codex를 작업 성격에 따라 적절히 병행한다. Codex 일괄 금지나 고정 분담률은 두지 않는다. 사용자가 Codex 사용량 소진을 알리면 GPT가 가능한 작업을 계속한다. Codex 산출물은 독립 검수하고 실제 실행 여부를 기록한다. 기존 40% 독립 보조 작업선은 부활시키지 않는다.
 - **콘텐츠 우선:** 새 기능·NPC 생활·발견 루프·공포 장면을 플레이 가능하게 통합한다. 일반 게임을 처음부터 반복 자동 플레이하는 장시간 Computer Use 탐사는 중단한다.
 - **사용자 테스트:** 계획 전체의 약 **50–60% 콘텐츠 구현 시점**에 사용자가 첫 대규모 수동 Minecraft 생존·공포·청각·미적 품질 테스트를 한다. 50–60%는 테스트 수·코드 행 수·일개 작업 단위의 진행률이 아니다. 현재 전체 콘텐츠 분모 미확정이므로 **전체 구현률 UNKNOWN**.
 - **계속할 기계 검증:** 컴파일·빌드·타깃 GameTest·필수 통합 경계·저장/Actor identity/checkpoint/transaction/마이그레이션·월드 보호·JAR 필수 자산 검사. 자동 통과와 인간 체감 합격은 다른 상태다.
@@ -79,3 +79,10 @@
 - 저장 계약·외부 파일·OS 볼륨·개인 Minecraft 프로필을 공포 장치로 사용하지 않는다.
 - 구현 진척률은 [CONTENT_ROADMAP.md](CONTENT_ROADMAP.md)에서 장별·콘텐츠별 분모를 정의한 뒤 계산한다.
 - 모든 작업 종료 시 [WORK_ORDER_PROTOCOL.md](WORK_ORDER_PROTOCOL.md)의 인수인계 절차를 수행한다.
+
+## 8. Quality direction — 2026-12-07
+The user explicitly requires building-team showcase quality for architecture, grotesque detailed monsters and maximum atmospheric horror through audio. Apply [ART_AUDIO_QUALITY_GATE.md](ART_AUDIO_QUALITY_GATE.md) to new and existing assets. This strengthens the existing content-first policy; it does not authorize world damage, asset copying, audible automated testing or unsupported quality claims.
+
+- **AI reuse (2026-12-07):** NPC/monster autonomy may reuse suitable open-source solutions at GPT/Codex discretion, not mandatory. Verify exact compatible versions, license/notices, supply chain, measurable benefits and unchanged actor/world/recovery contracts before adoption. Record evaluation and integration evidence. See [R41 initial screening](research/AI_REUSE_R41.md).
+
+- **Codex 전달 방식 (2026-12-07, R42):** GPT가 저장소 작업지시서와 전달용 프롬프트를 작성하고, 사용자가 Codex에 직접 전달한다. 발행·전달·실행·GPT 독립 검수를 분리한다. 실행 증거 없이 위임 완료를 주장하지 않는다. 동일 범위를 중복 구현하지 않는다. 사용량 소진 통보 시 GPT 직접 작업을 지속한다.
