@@ -54,7 +54,9 @@ public final class MusterNotebook {
     public static void summary(ServerPlayer p,ItemStack b){
         var t=entry(b);if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return;
         var s=new MusterObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));int n=flags(b,s);if(n==0)return;
-        for(int i=0;i<3;i++)if((n&(1<<i))!=0)p.displayClientMessage(Component.translatable("story.whileaway.muster.fact"+i),false);
+        if((n&1)!=0)p.displayClientMessage(Component.translatable("story.whileaway.muster.fact0"),false);
+        if((n&2)!=0)p.displayClientMessage(Component.translatable("story.whileaway.muster.fact1"),false);
+        if((n&4)!=0)p.displayClientMessage(Component.translatable("story.whileaway.muster.fact2"),false);
         int checks=checks(b,s);
         p.displayClientMessage(Component.translatable(n!=7?"story.whileaway.muster.more":checks==3?"story.whileaway.muster.limit":"story.whileaway.muster.hint"),false);
         if(hasIndependentKitchen(b))p.displayClientMessage(Component.translatable("story.whileaway.muster.kitchen_compare"),false);
