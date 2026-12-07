@@ -284,7 +284,7 @@
       "first_exposure": "K-04 communal kitchen: 07:00 breakfast places, D4 supper preparation and distribution closure",
       "likely_initial_interpretation": "An ordinary twelve-place meal service was interrupted or closed after seven portions were issued",
       "actual_meaning": "The D4 preparation and issue counts differ by five portions. The present twelve seats are observable. The closure cause, date, disposition of remaining portions and resident identities remain unknown.",
-      "reinforcement": "Physical seating, table and serving-counter comparison; later independent evacuation/service records planned",
+      "reinforcement": "Physical seating, table and serving-counter comparison; later independent evacuation/service records planned R71 optional service echo: twelve nonphysical ceramic place-setting proxies, interrupted sound sequence and disappearance; not an authenticated historical reconstruction.",
       "related_npcs": [],
       "related_places": [
         "communal_kitchen"
@@ -322,7 +322,8 @@
         "aftermath"
       ],
       "evidence": [
-        "docs/work/V2-04-R70.md"
+        "docs/work/V2-04-R70.md",
+        "docs/work/V2-04-R71.md"
       ]
     }
   ]

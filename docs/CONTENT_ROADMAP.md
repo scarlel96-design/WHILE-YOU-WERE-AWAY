@@ -246,3 +246,6 @@ R68 Linux/Windows 210/210, 76,079 assets/31 silent decodes, stage PASS; survey 3
 
 ## 70. 2026-12-07 V2-04 K-04 communal kitchen
 R69 initial compile FAIL corrected by F01; Linux 212/212, 76,099 assets/31 silent decodes, stage PASS, Windows/survey in progress at inspection. R70 adds independent 15x9x15 communal kitchen with 12 seats, ordinary breakfast and D4 interrupted distribution records, physical counter/furniture comparison, source-local notebook, protected generation and 396-candidate survey. Five unaccounted portions, not five missing residents. B_K04_UNACCOUNTED_PORTIONS PARTIAL. CI, actual discovery and human quality pending. [R70](work/V2-04-R70.md).
+
+## 71. 2026-12-07 V2-04 Interrupted supper
+R69-F01 Windows 212/212, survey 360/45/42. R70 Linux/Windows build PASS but one stale discovery count regression FAIL; corrected on PR75 F01 and carried into R71, no skip. R70 80,390 assets/31 silent decodes and stage PASS, survey in progress. R71 adds private twelve-place tabletop presentation, spatial cue interruption, bounded cleanup and typed same-site receipt after K-04 comparison. No physical changes or historical cause. Existing foreshadow reinforced, PARTIAL. CI, actual client/human quality pending. [R71](work/V2-04-R71.md).
