@@ -2,7 +2,7 @@ package io.github.whileaway;
 import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CINEMATIC_OVERLAY, HALL_SPATIAL_EFFECTS, ANNEX_SPATIAL_EFFECTS, HORIZON_SPATIAL_EFFECTS, DEEP_ECHO_SPATIAL_EFFECTS, EXCAVATION_SPATIAL_EFFECTS, COLLAPSE_SPATIAL_EFFECTS, EMPTY_TRAIN_SPATIAL_EFFECTS, UNCLAIMED_SPATIAL_EFFECTS, FOREST_ECHO_SPATIAL_EFFECTS;
+    public static final ModConfigSpec.BooleanValue CINEMATIC_OVERLAY, HALL_SPATIAL_EFFECTS, ANNEX_SPATIAL_EFFECTS, HORIZON_SPATIAL_EFFECTS, DEEP_ECHO_SPATIAL_EFFECTS, EXCAVATION_SPATIAL_EFFECTS, COLLAPSE_SPATIAL_EFFECTS, EMPTY_TRAIN_SPATIAL_EFFECTS, UNCLAIMED_SPATIAL_EFFECTS, FOREST_ECHO_SPATIAL_EFFECTS, HOME_ECHO_SPATIAL_EFFECTS;
     static {
         var b=new ModConfigSpec.Builder();
         CINEMATIC_OVERLAY=b.comment("Subtle scene edge shading/captions. No forced camera, strobe or control lock.").define("cinematicOverlay",true);
@@ -15,6 +15,7 @@ public final class ClientConfig {
         EMPTY_TRAIN_SPATIAL_EFFECTS=b.comment("Draw the optional empty train illusion. No collision or camera control.").define("emptyTrainSpatialEffects",true);
         UNCLAIMED_SPATIAL_EFFECTS=b.comment("Draw the optional lost-property apparition. No collision or forced camera.").define("unclaimedSpatialEffects",true);
         FOREST_ECHO_SPATIAL_EFFECTS=b.comment("Draw the optional woodland silhouette. No collision or forced camera.").define("forestEchoSpatialEffects",true);
+        HOME_ECHO_SPATIAL_EFFECTS=b.comment("Draw the optional displaced doorway. No physical or camera changes.").define("homeEchoSpatialEffects",true);
         SPEC=b.build();
     }
     private ClientConfig() {}

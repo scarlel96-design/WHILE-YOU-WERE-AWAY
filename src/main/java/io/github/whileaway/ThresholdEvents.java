@@ -22,17 +22,17 @@ public final class ThresholdEvents {
     private final WeakHashMap<ServerPlayer,Home> homes=new WeakHashMap<>();
     private final WeakHashMap<ServerPlayer,Visit> active=new WeakHashMap<>();
     private final WeakHashMap<ServerPlayer,Long> lastOffer=new WeakHashMap<>();
-    private static boolean loaded(ServerPlayer p,BlockPos at){return ListenerEvents.loaded(p.serverLevel(),at);}
-    private static BlockPos bed(ServerPlayer p){
+    static boolean loaded(ServerPlayer p,BlockPos at){return ListenerEvents.loaded(p.serverLevel(),at);}
+    static BlockPos bed(ServerPlayer p){
         return Level.OVERWORLD.equals(p.getRespawnDimension())?p.getRespawnPosition():null;
     }
-    private static boolean context(ServerPlayer p){
+    static boolean context(ServerPlayer p){
         return StoryConfig.THRESHOLD.get()&&EncounterCoordinator.context(p)&&p.onGround()
                 &&!p.isPassenger()&&p.getHealth()>=8
                 &&p.serverLevel().getEntitiesOfClass(Monster.class,p.getBoundingBox().inflate(12),m->m.getTarget()==p).isEmpty()
                 &&p.serverLevel().getEntitiesOfClass(Wayfarer.class,p.getBoundingBox().inflate(24)).isEmpty();
     }
-    private static boolean home(ServerPlayer p,BlockPos b){
+    static boolean home(ServerPlayer p,BlockPos b){
         return b!=null&&b.equals(bed(p))&&b.distSqr(p.blockPosition())<=36
                 &&ThresholdSpace.bed(p.serverLevel(),b,q->loaded(p,q))
                 &&ThresholdSpace.roof(p.serverLevel(),b,q->loaded(p,q))
@@ -74,7 +74,7 @@ public final class ThresholdEvents {
                     StoryEvents.sound(p,WhileAway.POST_AISLE_STEP.get(),SoundSource.BLOCKS,v.door().lower().relative(v.door().inside()),.19f);
                     p.displayClientMessage(Component.translatable("story.whileaway.threshold.inside"),true);
                 }
-                case COMPLETE -> {active.remove(p);p.displayClientMessage(Component.translatable("story.whileaway.threshold.end"),true);return;}
+                case COMPLETE -> {active.remove(p);HomeEchoEvents.arm(p,v.bed(),v.door());p.displayClientMessage(Component.translatable("story.whileaway.threshold.end"),true);return;}
                 case NONE -> {}
             }
             active.put(p,new Visit(v.bed(),v.door(),v.start(),now));return;

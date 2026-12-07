@@ -187,6 +187,8 @@ public final class RailSurveyKit extends Item {
             WaterworksNotebook.summary(server,stack);
             WoodlandTrace.collect(server,stack);
             WoodlandTrace.summary(server,stack);
+            io.github.whileaway.HomeEchoEvents.collect(server,stack);
+            HomeEchoNotebook.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);

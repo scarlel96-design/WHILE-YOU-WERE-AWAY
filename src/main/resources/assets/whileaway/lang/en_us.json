@@ -338,5 +338,12 @@
   "story.whileaway.threshold.arrival": "Footsteps approach the closed doorway.",
   "story.whileaway.threshold.knock": "A quiet knock comes from the door.",
   "story.whileaway.threshold.inside": "A single step sounds on the inside. The door is still closed.",
-  "story.whileaway.threshold.end": "Nothing else happens."
+  "story.whileaway.threshold.end": "Nothing else happens.",
+  "story.whileaway.home_echo.begin": "A quiet knock comes from the empty space inside.",
+  "story.whileaway.home_echo.appear": "A familiar doorway appears where there is no door.",
+  "story.whileaway.home_echo.gone": "The duplicate doorway is gone. The original remains unchanged.",
+  "story.whileaway.home_echo.hint": "Use the survey kit while sneaking near your bed to note this event within one minute.",
+  "story.whileaway.home_echo.recorded": "The displaced doorway has been noted.",
+  "story.whileaway.home_echo.repeat": "This observation is already recorded.",
+  "story.whileaway.home_echo.record": "A doorway resembling the current one appeared away from its real position. It is not evidence that this home existed in the past."
 }

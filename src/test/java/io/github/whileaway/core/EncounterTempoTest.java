@@ -49,5 +49,6 @@ class EncounterTempoTest {
         assertTrue(Kind.FOREST_ECHO.duration>ForestEchoLogic.TOTAL);
         assertTrue(Kind.THICKET.duration>ThicketLogic.LIFE);
         assertTrue(Kind.THRESHOLD.duration>ThresholdLogic.TOTAL);
+        assertTrue(Kind.HOME_ECHO.duration>HomeEchoLogic.TOTAL);
     }
 }

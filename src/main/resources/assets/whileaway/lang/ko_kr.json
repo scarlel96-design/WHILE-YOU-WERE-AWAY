@@ -338,5 +338,12 @@
   "story.whileaway.threshold.arrival": "닫힌 문 쪽으로 발소리가 다가온다.",
   "story.whileaway.threshold.knock": "문에서 조용한 노크 소리가 난다.",
   "story.whileaway.threshold.inside": "문 안쪽에서 발소리가 한 번 난다. 문은 여전히 닫혀 있다.",
-  "story.whileaway.threshold.end": "더는 아무 일도 일어나지 않는다."
+  "story.whileaway.threshold.end": "더는 아무 일도 일어나지 않는다.",
+  "story.whileaway.home_echo.begin": "집 안의 빈 공간에서 조용한 노크 소리가 난다.",
+  "story.whileaway.home_echo.appear": "문이 없는 곳에 익숙한 문이 나타난다.",
+  "story.whileaway.home_echo.gone": "겹쳐진 문이 사라졌다. 원래 문은 변하지 않았다.",
+  "story.whileaway.home_echo.hint": "1분 이내에 침대 근처에서 웅크리고 조사 수첩을 사용해 기록하자.",
+  "story.whileaway.home_echo.recorded": "어긋난 문을 기록했다.",
+  "story.whileaway.home_echo.repeat": "이미 기록한 관찰이다.",
+  "story.whileaway.home_echo.record": "현재의 문과 닮은 문이 실제 위치와 다른 곳에 나타났다. 이 집이 과거에도 존재했다는 증거는 아니다."
 }

@@ -661,4 +661,6 @@ for suffix in ('hint','recorded','repeat','quiet','cover','limit'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.woodland_trace.'+suffix,'')),'woodland trace text')
 for suffix in ('arrival','knock','inside','end'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.threshold.'+suffix,'')),'threshold text')
+for suffix in ('begin','appear','gone','hint','recorded','repeat','record'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.home_echo.'+suffix,'')),'home echo text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
