@@ -13,6 +13,9 @@ public final class ThicketLogic {
         return at>=0&&now>=at&&now-at>=ARM_DELAY&&now-at<=ARM_LIMIT;
     }
     public static boolean expired(long now,long at){return at<0||now<at||now-at>ARM_LIMIT;}
+    public static int escapeMethod(State prior,boolean quiet,boolean sight){
+        return (quiet&&prior.quiet()>=QUIET-1?1:0)|(!sight&&prior.lost()>=LOST-1?2:0);
+    }
     private static Result end(int age,Cue cue){return new Result(new State(Phase.END,age,0,0,age),cue);}
     private static Result phase(Phase p,State s,int age,int quiet,int lost,Cue cue){
         return new Result(new State(p,p==s.phase()?s.since():age,quiet,lost,age),cue);

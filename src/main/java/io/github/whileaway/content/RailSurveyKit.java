@@ -185,6 +185,8 @@ public final class RailSurveyKit extends Item {
             FieldComparison.summary(server,stack);
             LedgerAudit.summary(server,stack);
             WaterworksNotebook.summary(server,stack);
+            WoodlandTrace.collect(server,stack);
+            WoodlandTrace.summary(server,stack);
             if (RailSurveyLogic.lampsCompared(lampObservations(stack))) {
                 server.displayClientMessage(Component.translatable(
                         "story.whileaway.rail_survey.lamp.compare"), false);

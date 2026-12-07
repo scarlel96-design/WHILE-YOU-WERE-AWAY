@@ -325,5 +325,11 @@
   "entity.whileaway.thicket": "덤불귀",
   "story.whileaway.thicket.warning": "앞쪽에 무언가 웅크리고 있다. 멀어지거나 웅크려 조용히 움직이자.",
   "story.whileaway.thicket.windup": "형체가 앞다리를 뒤로 당긴다! 시야를 끊거나 웅크리자.",
-  "story.whileaway.thicket.evaded": "형체가 숲속으로 물러난다."
+  "story.whileaway.thicket.evaded": "형체가 숲속으로 물러난다.",
+  "story.whileaway.woodland_trace.hint": "이 지점 근처에서 웅크리고 조사 수첩을 사용하자. 기록 기회는 1분 동안 유지된다.",
+  "story.whileaway.woodland_trace.recorded": "숲속 추적 회피를 기록했다.",
+  "story.whileaway.woodland_trace.repeat": "이미 기록한 회피 방법이다.",
+  "story.whileaway.woodland_trace.quiet": "정숙 관찰: 웅크려 천천히 움직이자 추적이 중단됐다.",
+  "story.whileaway.woodland_trace.cover": "엄폐 관찰: 시야를 차단하자 추적이 중단됐다.",
+  "story.whileaway.woodland_trace.limit": "관찰한 반응일 뿐, 개체의 기원이나 모든 상황에 적용되는 약점은 확인하지 못했다."
 }

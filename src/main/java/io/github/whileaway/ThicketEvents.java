@@ -66,7 +66,7 @@ public final class ThicketEvents {
         return false;
     }
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent e){
-        if(e.getEntity() instanceof ServerPlayer p)ARMED.remove(p);
+        if(e.getEntity() instanceof ServerPlayer p){ARMED.remove(p);io.github.whileaway.content.WoodlandTrace.forget(p);}
     }
     @SubscribeEvent public void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;

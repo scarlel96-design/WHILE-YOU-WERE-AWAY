@@ -74,6 +74,7 @@ public final class Thicket extends Monster implements GeoEntity {
         boolean sight=hasLineOfSight(p)&&p.hasLineOfSight(this);
         boolean quiet=p.isShiftKeyDown()&&p.onGround()&&previous!=null&&p.position().distanceToSqr(previous)<=.0256;
         previous=p.position();boolean reach=distanceToSqr(p)<=4;
+        var prior=state;
         var result=ThicketLogic.step(state,(int)age,true,sight,quiet,reach);
         state=result.state();entityData.set(POSE,state.phase().ordinal());
         if(state.phase()==Phase.END){
@@ -84,6 +85,8 @@ public final class Thicket extends Monster implements GeoEntity {
             if(result.cue()==Cue.EVADE){
                 StoryEvents.sound(p,WhileAway.AFTERIMAGE_WITHDRAW.get(),SoundSource.HOSTILE,blockPosition(),.38f);
                 p.displayClientMessage(Component.translatable("story.whileaway.thicket.evaded"),true);
+                int method=ThicketLogic.escapeMethod(prior,quiet,sight);
+                io.github.whileaway.content.WoodlandTrace.noteEscape(p,p.blockPosition(),method);
             }
             finish();return;
         }
