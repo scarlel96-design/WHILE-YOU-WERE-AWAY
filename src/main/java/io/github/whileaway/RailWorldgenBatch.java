@@ -48,15 +48,16 @@ public final class RailWorldgenBatch {
                 ExcavationStageProbe.run(server.overworld());
                 return;
             }
-            survey(server.overworld());
-            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + (4*REGIONS.length+8*ANNEX_REGIONS.length));
+            int samples=survey(server.overworld());
+            System.out.println("RAIL_BATCH_DONE seed=" + seed + " samples=" + samples);
         } finally {
             // Request normal shutdown and saving. Never halt the JVM.
             server.halt(false);
         }
     }
 
-    private static void survey(ServerLevel level) {
+    private static int survey(ServerLevel level) {
+        int samples=0;
         var structures = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var sets = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
         for (String type : TYPES) {
@@ -150,7 +151,9 @@ public final class RailWorldgenBatch {
                         + " type=" + type + " region=" + region[0] + "," + region[1]
                         + " placement=" + (placementAllowed ? "ALLOWED" : "REJECTED")
                         + " layout=" + layoutOutcome);
+                samples++;
             }
         }
+        return samples;
     }
 }
