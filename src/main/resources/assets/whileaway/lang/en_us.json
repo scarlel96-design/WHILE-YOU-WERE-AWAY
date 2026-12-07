@@ -196,5 +196,16 @@
   "story.whileaway.umbra.evaded": "The Umbra withdraws from the light.",
   "subtitles.whileaway.umbra_warning": "A distorted breath rises",
   "subtitles.whileaway.umbra_windup": "Something strains in the dark",
-  "subtitles.whileaway.excavation_cart": "Metal wheels grind on stone"
+  "subtitles.whileaway.excavation_cart": "Metal wheels grind on stone",
+  "story.whileaway.rail_survey.site.dispatch_archive": "Dispatch Archive",
+  "story.whileaway.dispatch.departure": "22:40. Departure record: one train.",
+  "story.whileaway.dispatch.arrival": "22:40. Arrival record: zero trains.",
+  "story.whileaway.dispatch.first": "Read both records first.",
+  "story.whileaway.dispatch.instructions": "Light the departure lamp and darken the arrival lamp. Inspect a lamp with the notebook.",
+  "story.whileaway.dispatch.mismatch": "The current signals do not match the records.",
+  "story.whileaway.dispatch.match": "The signals match both records. One departure, zero arrivals. The cause remains unknown.",
+  "story.whileaway.dispatch.repeat": "The records at this site have already been compared.",
+  "story.whileaway.dispatch.summary": "Dispatch comparison: %s",
+  "story.whileaway.dispatch.complete": "Complete",
+  "story.whileaway.dispatch.incomplete": "Incomplete"
 }

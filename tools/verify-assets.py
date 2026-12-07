@@ -74,6 +74,30 @@ for b in station['blocks']:
 for p,name in [((6,1,9),'station_anchor'),((8,1,6),'signal_relay'),((3,1,6),'warning_note'),((3,1,11),'evacuation_note'),((8,1,13),'personal_note')]:
     check(placed[p]=='whileaway:'+name,'story object '+name)
 for p in [(5,1,3),(6,1,3),(5,2,3),(6,2,3)]:check(placed[p]=='minecraft:air','entry is open')
+archive=readnbt(R/'data/whileaway/structure/dispatch_archive.nbt')
+check(archive['size']==[13,8,13] and not archive['entities'],'archive extent')
+ar={}
+for b in archive['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<archive['size'][i] for i in range(3)),'archive bounds')
+    check(p not in ar and 0<=b['state']<len(archive['palette']),'archive unique cell')
+    ar[p]=(archive['palette'][b['state']],b.get('nbt'))
+check(len(ar)==1352,'archive complete volume')
+for x in (5,6,7):
+    for z in range(13):
+        check(ar[x,0,z][0]['Name']=='minecraft:polished_andesite','archive route floor')
+        for y in (1,2,3):
+            check(ar[x,y,z][0]['Name']=='minecraft:air','archive route clear')
+for x in (3,9):
+    check(ar[x,1,9][0]['Name']=='minecraft:weathered_copper_bulb','archive lamp')
+    check(ar[x,1,8][0]['Name']=='minecraft:lever','archive lever')
+for p,lines in (((1,2,5),['06','22:40','DEPARTED 01','출발 1']),((11,2,5),['06','22:40','ARRIVED 00','도착 0']),((3,2,1),['06','운행 기록소','DISPATCH','ARCHIVE'])):
+    check(ar[p][0]['Name']=='minecraft:oak_wall_sign','archive sign')
+    check([json.loads(t)['text'] for t in ar[p][1]['front_text']['messages']]==lines,'archive exact record')
+archive_pool=json.loads((R/'data/whileaway/worldgen/template_pool/dispatch_archive.json').read_text())
+check(archive_pool['elements'][0]['element']['processors']=='whileaway:rail_sites','archive protection')
+for suffix in ('departure','arrival','first','instructions','mismatch','match','repeat','summary'):
+    for data in (ko,en):check(bool(data.get('story.whileaway.dispatch.'+suffix,'').strip()),'archive text')
 station_rev=readnbt(R/'data/whileaway/structure/abandoned_station_v2.nbt')
 check(station_rev['size']==station['size']==[19,10,19] and not station_rev['entities'],'station revision extent')
 def station_cells(root):

@@ -6,7 +6,7 @@ from pathlib import Path
 
 REGIONS = {(0, 0), (1, 0), (0, 1), (-1, -1), (2, -1), (-1, 2)}
 ANNEX_REGIONS = REGIONS | {(2, 0), (0, 2), (1, 1), (-1, 0), (0, -1), (2, 2)}
-TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station"}
+TYPES = {"rail_signal_office", "rail_maintenance_passage", "repeated_waiting_hall", "observation_annex", "return_shelter", "abandoned_excavation", "abandoned_station", "dispatch_archive"}
 SEEDS = {203, 1482, 81057}
 SAMPLE = re.compile(
     r"RAIL_BATCH_SAMPLE seed=(-?\d+) type=(\w+) region=(-?\d+),(-?\d+) "
@@ -114,7 +114,7 @@ def self_test():
             lines.append(f"RAIL_BATCH_EXCAVATION_APPROACH seed=203 region={x},{z} status=NO_START")
     marker = f"RAIL_BATCH_DONE seed=203 samples={len(expected_samples())}"
     full = "\n".join(lines + [marker])
-    assert len(expected_samples()) == 60
+    assert len(expected_samples()) == 66
     assert parse(full, 203)["starts"] == 0
     assert parse(full, 203)["replay_mismatches"] == 0
     positive = full.replace("start=0 physical=0", "start=1 physical=1", 1).replace("status=NO_START", "status=OPEN", 1)

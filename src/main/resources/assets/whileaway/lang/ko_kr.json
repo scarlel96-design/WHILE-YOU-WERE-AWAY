@@ -196,5 +196,16 @@
   "story.whileaway.umbra.evaded": "암영체가 빛을 피해 사라졌다.",
   "subtitles.whileaway.umbra_warning": "일그러진 숨소리가 올라온다",
   "subtitles.whileaway.umbra_windup": "어둠 속에서 무언가 몸을 비튼다",
-  "subtitles.whileaway.excavation_cart": "금속 바퀴가 돌을 긁는다"
+  "subtitles.whileaway.excavation_cart": "금속 바퀴가 돌을 긁는다",
+  "story.whileaway.rail_survey.site.dispatch_archive": "운행 기록 보관소",
+  "story.whileaway.dispatch.departure": "22:40. 출발 기록: 1편.",
+  "story.whileaway.dispatch.arrival": "22:40. 도착 기록: 0편.",
+  "story.whileaway.dispatch.first": "두 기록을 먼저 확인해야 한다.",
+  "story.whileaway.dispatch.instructions": "출발 쪽 신호를 켜고 도착 쪽 신호를 끈 뒤, 조사 수첩으로 신호등을 확인하자.",
+  "story.whileaway.dispatch.mismatch": "현재 신호 상태가 기록과 일치하지 않는다.",
+  "story.whileaway.dispatch.match": "두 기록의 상태를 재현했다. 출발 1편, 도착 0편. 원인은 아직 알 수 없다.",
+  "story.whileaway.dispatch.repeat": "이미 이 장소의 기록을 대조했다.",
+  "story.whileaway.dispatch.summary": "운행 기록 대조: %s",
+  "story.whileaway.dispatch.complete": "완료",
+  "story.whileaway.dispatch.incomplete": "미완료"
 }

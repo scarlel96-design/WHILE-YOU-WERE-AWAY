@@ -198,6 +198,17 @@ public final class RailWorldgenProbe {
         return false;
     }
 
+    static boolean containsDispatchArchive(ServerLevel level,StructureStart start){
+        for(var piece:start.getPieces()){
+            var box=piece.getBoundingBox();
+            if(box.getXSpan()!=13||box.getYSpan()!=8||box.getZSpan()!=13)continue;
+            for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)
+                for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)level.getChunk(x,z);
+            if(io.github.whileaway.content.DispatchObservation.inspect(level,box)!=null)return true;
+        }
+        return false;
+    }
+
     static boolean containsReturnShelter(ServerLevel level,StructureStart start){
         for(var piece:start.getPieces()){
             var box=piece.getBoundingBox();
