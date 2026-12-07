@@ -591,4 +591,19 @@ post_structure=json.loads((R/'data/whileaway/worldgen/structure/post_sorting_off
 check(post_structure['layout']['step']=='top_layer_modification','post late decoration candidate')
 for suffix in ('accepted','receipts','repeat','compare','incomplete'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.post.'+suffix,'')), 'post localization')
+lost=readnbt(R/'data/whileaway/structure/lost_property_depot.nbt')
+check(lost['size']==[13,8,13] and not lost['entities'],'lost property extent')
+lc=station_cells(lost)
+check(len(lc)==1352,'lost property complete volume')
+for x in (5,6,7):
+    for z in range(13):
+        check(lc[x,0,z][0]['Name']=='minecraft:polished_andesite','lost route floor')
+        for y in (1,2,3):check(lc[x,y,z][0]['Name']=='minecraft:air','lost route clear')
+for p,lines in (((3,2,1),['12','유실물 보관소','LOST','PROPERTY']),((1,2,4),['L-12','INTAKE 04','17:35','접수 4']),((11,2,8),['L-12','RELEASE 04','21:05','반환 4']),((1,2,10),['L-12','HOLD 01','DATE UNKNOWN','보관 1'])):
+    check(lc[p][0]['Name']=='minecraft:oak_wall_sign','lost sign')
+    check([json.loads(t)['text'] for t in lc[p][1]['front_text']['messages']]==lines,'lost exact record')
+lp=json.loads((R/'data/whileaway/worldgen/template_pool/lost_property_depot.json').read_text())
+check(lp['elements'][0]['element']['processors']=='whileaway:rail_sites','lost protected processor')
+for suffix in ('intake','release','hold','repeat','incomplete','compare'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.lost.'+suffix,'')),'lost localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

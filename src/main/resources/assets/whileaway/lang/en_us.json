@@ -280,5 +280,11 @@
   "story.whileaway.post.echo_record": "B-08: Two knocks from opposite shelves; a footstep in the aisle. Source unknown.",
   "subtitles.whileaway.post_wood_knock": "A hollow wooden knock",
   "subtitles.whileaway.post_shelf_reply": "A reply from the sorting shelves",
-  "subtitles.whileaway.post_aisle_step": "Footfalls in the vacant aisle"
+  "subtitles.whileaway.post_aisle_step": "Footfalls in the vacant aisle",
+  "story.whileaway.lost.intake": "L-12 intake ledger: 4 entries, 17:35.",
+  "story.whileaway.lost.release": "L-12 release ledger: 4 entries, 21:05.",
+  "story.whileaway.lost.hold": "L-12 holding label: 1 entry, date unknown.",
+  "story.whileaway.lost.repeat": "This record is already in the notebook.",
+  "story.whileaway.lost.incomplete": "Lost property records: %s/3.",
+  "story.whileaway.lost.compare": "L-12: four intake entries, four release entries, one holding entry. The holding date is unknown. Matching labels alone do not establish the same items, day or cause."
 }

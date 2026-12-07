@@ -280,5 +280,11 @@
   "story.whileaway.post.echo_record": "B-08: 맞은편 선반에서 각각 노크 소리, 통로에서 발소리. 원인 불명.",
   "subtitles.whileaway.post_wood_knock": "속이 빈 나무를 두드리는 소리",
   "subtitles.whileaway.post_shelf_reply": "분류 선반에서 되돌아오는 노크",
-  "subtitles.whileaway.post_aisle_step": "텅 빈 통로의 발소리"
+  "subtitles.whileaway.post_aisle_step": "텅 빈 통로의 발소리",
+  "story.whileaway.lost.intake": "L-12 접수 원장: 4건, 17:35.",
+  "story.whileaway.lost.release": "L-12 반환 원장: 4건, 21:05.",
+  "story.whileaway.lost.hold": "L-12 보관 표찰: 1건, 날짜 불명.",
+  "story.whileaway.lost.repeat": "이미 수첩에 기록한 내용이다.",
+  "story.whileaway.lost.incomplete": "유실물 기록: %s/3.",
+  "story.whileaway.lost.compare": "L-12: 접수 4건, 반환 4건, 보관 1건. 보관 날짜는 불명이다. 같은 표기만으로 동일한 물품·날짜·원인이라고 단정할 수 없다."
 }
