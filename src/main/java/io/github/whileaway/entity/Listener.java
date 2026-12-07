@@ -2,6 +2,7 @@ package io.github.whileaway.entity;
 
 import io.github.whileaway.*;
 import io.github.whileaway.core.ListenerLogic;
+import io.github.whileaway.core.ListenerSearch;
 import io.github.whileaway.core.ListenerLogic.*;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -34,6 +35,9 @@ public final class Listener extends Monster implements GeoEntity {
     private Vec3 previous;
     private long born=-1;
     private State state=ListenerLogic.initial();
+    private ListenerSearch.Memory memory;
+    private BlockPos navigationGoal;
+    private long lastPath=-1;
     public Listener(EntityType<? extends Monster> type,Level level){super(type,level);xpReward=0;}
     public static AttributeSupplier.Builder attributes(){
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,18)
@@ -53,13 +57,14 @@ public final class Listener extends Monster implements GeoEntity {
     }
     public Phase phase(){return state.phase();}
     public boolean warningPose(){return entityData.get(POSE)==Phase.WARNING.ordinal();}
-    private void finish(){getNavigation().stop();setTarget(null);discard();}
+    private void stopPath(){getNavigation().stop();navigationGoal=null;}
+    private void finish(){stopPath();memory=null;setTarget(null);discard();}
     private boolean inBounds(BlockPos p){return origin!=null&&origin.distSqr(p)<=16*16;}
     private boolean pathAllowed(ServerLevel l,Path path){
         if(path==null||!path.canReach()||path.getNodeCount()==0||path.getNodeCount()>32)return false;
         for(int i=0;i<path.getNodeCount();i++){
             var n=path.getNode(i);var p=new BlockPos(n.x,n.y,n.z);
-            if(!inBounds(p)||!ListenerEvents.safeFootprint(l,p))return false;
+            if(!inBounds(p)||!ListenerEvents.safeFootprint(l,p)||!l.canSeeSky(p.above()))return false;
         }
         return true;
     }
@@ -67,10 +72,12 @@ public final class Listener extends Monster implements GeoEntity {
         if(!(level() instanceof ServerLevel l)){super.tick();return;}
         long age=l.getGameTime()-born;
         var p=owner==null?null:l.getServer().getPlayerList().getPlayer(owner);
-        if(p==null||p.level()!=l||age<0||age>=ListenerLogic.LIFE||!ListenerEvents.eligible(p,this)||!EncounterCoordinator.active(p,io.github.whileaway.core.EncounterTempo.Kind.LISTENER)
+        if(p==null||p.level()!=l||age<0||age>=ListenerLogic.LIFE
                 ||!inBounds(blockPosition())||!inBounds(p.blockPosition())
                 ||!ListenerEvents.loaded(l,blockPosition())||!ListenerEvents.loaded(l,p.blockPosition())
-                ||!isAlive()||isRemoved()){
+                ||!ListenerEvents.loadedCorridor(l,blockPosition(),p.blockPosition())
+                ||!isAlive()||isRemoved()||!ListenerEvents.eligible(p,this)
+                ||!EncounterCoordinator.active(p,io.github.whileaway.core.EncounterTempo.Kind.LISTENER)){
             finish();return;
         }
         if(age%10==0&&(!HorizonEvents.outsideFacilities(p)||!l.canSeeSky(blockPosition().above()))){finish();return;}
@@ -90,22 +97,37 @@ public final class Listener extends Monster implements GeoEntity {
             if(result.cue()==Cue.EVADE)p.displayClientMessage(Component.translatable("story.whileaway.listener.evaded"),true);
             finish();return;
         }
-        if(state.phase()==Phase.TRACK&&!quiet&&visible){
-            getLookControl().setLookAt(p);
-            if(age%5==0){
-                var path=getNavigation().createPath(p,0);
-                if(pathAllowed(l,path))getNavigation().moveTo(path,1.0);
-                else getNavigation().stop();
-            }
+        var target=p.blockPosition();
+        memory=ListenerSearch.observe(memory,(int)age,visible,quiet,target.getX(),target.getY(),target.getZ());
+        // Hidden players do not supply new coordinates. A remembered point cannot authorize a hit.
+        var goal=ListenerSearch.goal(memory,(int)age,state.phase()==Phase.TRACK,quiet);
+        BlockPos known=goal==null?null:new BlockPos(goal.x(),goal.y(),goal.z());
+        if(visible&&!quiet)getLookControl().setLookAt(p);
+        else if(known!=null)getLookControl().setLookAt(known.getX()+.5,known.getY()+.5,known.getZ()+.5);
+        else if(quiet&&visible)getLookControl().setLookAt(p);
+        if(known==null||!inBounds(known)||!ListenerEvents.safeFootprint(l,known)
+                ||!l.canSeeSky(known.above())||!ListenerEvents.loadedCorridor(l,blockPosition(),known)){
+            stopPath();
+        }else if(!visible&&blockPosition().distSqr(known)<=1){
+            // Investigate once. Do not orbit the last known point.
+            memory=null;stopPath();
         }else{
-            getNavigation().stop();getLookControl().setLookAt(p);
+            if(navigationGoal!=null&&!navigationGoal.equals(known))stopPath();
+            if(ListenerSearch.mayRepath(age,lastPath)){
+                lastPath=age;
+                var path=getNavigation().createPath(known,0);
+                if(pathAllowed(l,path)&&getNavigation().moveTo(path,1.0))navigationGoal=known;
+                else stopPath();
+            }
         }
+        var currentPath=getNavigation().getPath();
+        if(currentPath!=null&&!pathAllowed(l,currentPath))stopPath();
         if(result.cue()==Cue.WINDUP){
             StoryEvents.sound(p,SoundEvents.IRON_TRAPDOOR_CLOSE,SoundSource.HOSTILE,blockPosition(),.6f);
             p.displayClientMessage(Component.translatable("story.whileaway.listener.windup"),true);
         }
         super.tick();
-        if(!inBounds(blockPosition()))finish();
+        if(!inBounds(blockPosition())||!ListenerEvents.loaded(l,blockPosition()))finish();
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar c){
         c.add(new AnimationController<>(this,"body",3,s->s.setAndContinue(switch(entityData.get(POSE)){

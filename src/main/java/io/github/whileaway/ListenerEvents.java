@@ -40,12 +40,24 @@ public final class ListenerEvents {
     public static boolean loaded(ServerLevel l,BlockPos p){
         return l.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null;
     }
+    /** Bound explicit chunk checks before a ray or path request. Never request a missing chunk. */
+    public static boolean loadedCorridor(ServerLevel l,BlockPos a,BlockPos b){
+        if(a.distSqr(b)>32*32)return false;
+        for(int x=(Math.min(a.getX(),b.getX())-1)>>4;x<=(Math.max(a.getX(),b.getX())+1)>>4;x++)
+            for(int z=(Math.min(a.getZ(),b.getZ())-1)>>4;z<=(Math.max(a.getZ(),b.getZ())+1)>>4;z++)
+                if(l.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
+    }
     public static boolean safeGround(ServerLevel l,BlockPos p){
-        return loaded(l,p)&&loaded(l,p.below())
+        return !l.isOutsideBuildHeight(p.below())&&!l.isOutsideBuildHeight(p.above())
+                &&loaded(l,p)&&loaded(l,p.below())
                 &&l.getBlockState(p.below()).isCollisionShapeFullBlock(l,p.below())
                 &&!l.getBlockState(p.below()).is(Blocks.MAGMA_BLOCK)
+                &&!l.getBlockState(p.below()).is(Blocks.CAMPFIRE)
+                &&!l.getBlockState(p.below()).is(Blocks.SOUL_CAMPFIRE)
                 &&l.getBlockState(p).isAir()&&l.getBlockState(p.above()).isAir()
-                &&l.getFluidState(p).isEmpty()&&l.getFluidState(p.below()).isEmpty();
+                &&l.getFluidState(p).isEmpty()&&l.getFluidState(p.above()).isEmpty()
+                &&l.getFluidState(p.below()).isEmpty();
     }
     public static boolean safeFootprint(ServerLevel l,BlockPos p){
         for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)
@@ -68,7 +80,7 @@ public final class ListenerEvents {
             var pos=origin.relative(front,10).relative(front.getClockWise(),side);
             for(int dy:new int[]{0,1,-1}){
                 var at=pos.offset(0,dy,0);
-                if(!safeFootprint(l,at)||!l.canSeeSky(at.above()))continue;
+                if(!safeFootprint(l,at)||!l.canSeeSky(at.above())||!loadedCorridor(l,origin,at))continue;
                 var mob=WhileAway.LISTENER.get().create(l);
                 if(mob==null)return false;
                 mob.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,p.getYRot()+180,0);

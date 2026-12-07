@@ -44,4 +44,22 @@ public final class ListenerGameTests {
         h.assertTrue(!ListenerEvents.safeGround(l,p),"unsupported rejected");
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void listenerPathGuardDoesNotRequestDistantChunksOrRepairWetGround(GameTestHelper h){
+        var l=h.getLevel();var p=h.absolutePos(new BlockPos(2,2,2));
+        var far=p.offset(1000000,0,1000000);
+        h.assertTrue(!ListenerEvents.loaded(l,far),"far chunk absent");
+        h.assertTrue(!ListenerEvents.loadedCorridor(l,p,far),"out of range refused");
+        h.assertTrue(!ListenerEvents.loaded(l,far),"no far chunk requested");
+        l.setBlock(p.below(),Blocks.STONE.defaultBlockState(),3);
+        l.setBlock(p,Blocks.AIR.defaultBlockState(),3);
+        l.setBlock(p.above(),Blocks.WATER.defaultBlockState(),3);
+        h.assertTrue(!ListenerEvents.safeGround(l,p),"wet headroom refused");
+        h.assertTrue(l.getBlockState(p.above()).is(Blocks.WATER),"water retained");
+        l.setBlock(p.above(),Blocks.AIR.defaultBlockState(),3);
+        l.setBlock(p.below(),Blocks.MAGMA_BLOCK.defaultBlockState(),3);
+        h.assertTrue(!ListenerEvents.safeGround(l,p),"unsafe floor refused");
+        h.assertTrue(l.getBlockState(p.below()).is(Blocks.MAGMA_BLOCK),"floor retained");
+        h.succeed();
+    }
 }
