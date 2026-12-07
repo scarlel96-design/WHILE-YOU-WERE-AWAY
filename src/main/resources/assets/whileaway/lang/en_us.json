@@ -375,5 +375,12 @@
   "story.whileaway.kitchen.hint": "Inspect the serving counter with the survey kit to compare the present dining layout and the D4 records.",
   "story.whileaway.kitchen.limit": "Twelve seats remain in the current layout. Batch D4 lists twelve prepared and seven issued: five portions are not accounted for by the issue count. The records do not establish the fate or identity of any resident, the reason for closure, or the date of breakfast.",
   "story.whileaway.kitchen.changed": "The current kitchen layout does not match the comparison conditions.",
-  "story.whileaway.rail_survey.site.communal_kitchen": "Communal kitchen"
+  "story.whileaway.rail_survey.site.communal_kitchen": "Communal kitchen",
+  "story.whileaway.supper.begin": "A small sound comes from the serving counter.",
+  "story.whileaway.supper.setting": "Twelve pale place settings appear on the empty tables.",
+  "story.whileaway.supper.signal": "A signal interrupts the ordinary sounds.",
+  "story.whileaway.supper.close": "All the place settings disappear. The tables remain unchanged.",
+  "story.whileaway.supper.record": "K-04 echo: the image of a prepared meal stopped after a signal. This presentation does not establish the actual sequence, cause of closure or fate of residents.",
+  "story.whileaway.supper.hint": "After the comparison, sneak and use the survey kit on the original serving counter.",
+  "story.whileaway.supper.unavailable": "The service echo is unavailable. Keep the original tables and the room clear."
 }

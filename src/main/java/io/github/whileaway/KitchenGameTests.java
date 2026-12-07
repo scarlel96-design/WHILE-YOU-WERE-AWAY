@@ -36,8 +36,16 @@ public final class KitchenGameTests {
         l.setBlock(seat,original,Block.UPDATE_ALL);
         h.assertTrue(KitchenNotebook.compare(l,b,s)&&KitchenNotebook.compared(b.copy(),s),"source-bound result");
         h.assertTrue(!KitchenNotebook.compare(l,b,s)&&!KitchenNotebook.record(b,s,2),"no replay");
+        h.assertTrue(KitchenNotebook.mayEcho(b,s)&&SupperEchoSpace.clear(l,s,p->true),"clear setting volume");
+        var table=s.at(3,2,8);
+        h.assertTrue(!SupperEchoSpace.clear(l,s,p->!p.equals(table.above())),"unloaded presentation refused");
+        l.setBlock(table.above(),Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!KitchenNotebook.recordEcho(l,b,s)&&l.getBlockState(table.above()).is(Blocks.BRICKS),"obstruction preserved");
+        l.setBlock(table.above(),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(KitchenNotebook.recordEcho(l,b,s)&&KitchenNotebook.echoed(b.copy(),s),"typed echo receipt");
+        h.assertTrue(!KitchenNotebook.recordEcho(l,b,s)&&KitchenNotebook.compared(b,s),"no replay or comparison loss");
         KitchenNotebook.record(b,new KitchenObservation.Site(o.offset(256,0,0),0),1);
-        h.assertTrue(!KitchenNotebook.compared(b,s)&&PostNotebook.completed(b).equals(post),"source reset retains other notes");
+        h.assertTrue(!KitchenNotebook.compared(b,s)&&!KitchenNotebook.echoed(b,s)&&PostNotebook.completed(b).equals(post),"source reset retains other notes");
         CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
             var t=tag.getCompound("whileawayCommunalKitchen");t.putString("Flags","7");tag.put("whileawayCommunalKitchen",t);
         });

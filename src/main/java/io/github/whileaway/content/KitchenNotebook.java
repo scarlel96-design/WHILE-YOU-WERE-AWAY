@@ -43,6 +43,19 @@ public final class KitchenNotebook {
             var t=tag.getCompound(KEY);t.putBoolean("Compared",true);tag.put(KEY,t);
         });return true;
     }
+    public static boolean mayEcho(ItemStack b,KitchenObservation.Site s){
+        return compared(b,s)&&!entry(b).contains("SupperEcho");
+    }
+    public static boolean echoed(ItemStack b,KitchenObservation.Site s){
+        var t=entry(b);return compared(b,s)&&t.contains("SupperEcho",Tag.TAG_BYTE)&&t.getByte("SupperEcho")==1;
+    }
+    public static boolean recordEcho(ServerLevel l,ItemStack b,KitchenObservation.Site s){
+        if(!mayEcho(b,s)||!KitchenObservation.intact(l,s)||!KitchenObservation.furniture(l,s)
+                ||!SupperEchoSpace.clear(l,s,q->l.getChunkSource().getChunkNow(q.getX()>>4,q.getZ()>>4)!=null))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,b,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("SupperEcho",true);tag.put(KEY,t);
+        });return true;
+    }
     public static void summary(ServerPlayer p,ItemStack b){
         var t=entry(b);if(!valid(t))return;
         var s=new KitchenObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
@@ -52,12 +65,19 @@ public final class KitchenNotebook {
         if((flags&4)!=0)p.displayClientMessage(Component.translatable("story.whileaway.kitchen.issued"),false);
         p.displayClientMessage(Component.translatable(flags!=7?"story.whileaway.kitchen.more":
                 compared(b,s)?"story.whileaway.kitchen.limit":"story.whileaway.kitchen.hint"),false);
+        if(echoed(b,s))p.displayClientMessage(Component.translatable("story.whileaway.supper.record"),false);
+        else if(mayEcho(b,s))p.displayClientMessage(Component.translatable("story.whileaway.supper.hint"),false);
     }
     public static boolean read(ServerPlayer p,ItemStack b,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
         var l=p.serverLevel();var s=KitchenObservation.locate(l,pos);if(s==null)return false;
         int fact=KitchenObservation.fact(s,pos);
         if(fact!=0){record(b,s,fact);summary(p,b);return true;}
+        if(p.isShiftKeyDown()&&mayEcho(b,s)){
+            if(!io.github.whileaway.SupperEchoEvents.offer(p,b,s))
+                p.displayClientMessage(Component.translatable("story.whileaway.supper.unavailable"),false);
+            return true;
+        }
         if(!compared(b,s)&&!compare(l,b,s)&&flags(b,s)==7)
             p.displayClientMessage(Component.translatable("story.whileaway.kitchen.changed"),false);
         else summary(p,b);

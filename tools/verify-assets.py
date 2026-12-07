@@ -704,4 +704,6 @@ check(kpool['elements'][0]['element']['processors']=='whileaway:rail_sites','kit
 for suffix in ('breakfast','prepared','issued','more','hint','limit','changed'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.kitchen.'+suffix,'')),'kitchen text')
 for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.communal_kitchen','')),'kitchen discovery')
+for suffix in ('begin','setting','signal','close','record','hint','unavailable'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.supper.'+suffix,'')),'supper echo text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

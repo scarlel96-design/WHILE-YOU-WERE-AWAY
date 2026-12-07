@@ -375,5 +375,12 @@
   "story.whileaway.kitchen.hint": "조사 수첩으로 배급대를 확인하여 현재 식당 구조와 D4 기록을 대조하자.",
   "story.whileaway.kitchen.limit": "현재 식당에는 좌석 12개가 남아 있다. D4 기록상 12인분을 준비하고 7인분을 배급했다. 배급 수량으로 설명되지 않는 분량은 5인분이다. 주민의 정체나 행방, 종료 이유, 아침 식사 날짜는 알 수 없다.",
   "story.whileaway.kitchen.changed": "현재 식당 구조가 대조 조건과 일치하지 않는다.",
-  "story.whileaway.rail_survey.site.communal_kitchen": "공동 식당"
+  "story.whileaway.rail_survey.site.communal_kitchen": "공동 식당",
+  "story.whileaway.supper.begin": "배급대에서 작은 소리가 난다.",
+  "story.whileaway.supper.setting": "빈 식탁에 희미한 식기 12개가 나타난다.",
+  "story.whileaway.supper.signal": "신호음이 평범한 생활음을 끊는다.",
+  "story.whileaway.supper.close": "식기가 모두 사라졌다. 식탁은 그대로다.",
+  "story.whileaway.supper.record": "K-04 잔향: 식사를 준비한 듯한 영상이 신호 이후 끊겼다. 실제 사건의 순서나 종료 원인, 주민의 행방을 확인한 것은 아니다.",
+  "story.whileaway.supper.hint": "대조를 마친 뒤 웅크리고 원래 배급대를 조사 수첩으로 다시 확인하자.",
+  "story.whileaway.supper.unavailable": "지금은 식당 잔향을 확인할 수 없다. 원래 식탁과 공간을 비워 두자."
 }
