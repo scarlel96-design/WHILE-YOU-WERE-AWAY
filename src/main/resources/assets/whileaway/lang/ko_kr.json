@@ -286,5 +286,11 @@
   "story.whileaway.lost.hold": "L-12 보관 표찰: 1건, 날짜 불명.",
   "story.whileaway.lost.repeat": "이미 수첩에 기록한 내용이다.",
   "story.whileaway.lost.incomplete": "유실물 기록: %s/3.",
-  "story.whileaway.lost.compare": "L-12: 접수 4건, 반환 4건, 보관 1건. 보관 날짜는 불명이다. 같은 표기만으로 동일한 물품·날짜·원인이라고 단정할 수 없다."
+  "story.whileaway.lost.compare": "L-12: 접수 4건, 반환 4건, 보관 1건. 보관 날짜는 불명이다. 같은 표기만으로 동일한 물품·날짜·원인이라고 단정할 수 없다.",
+  "story.whileaway.lost.unclaimed_hint": "보관 표찰을 다시 조사하자. 통로로 나와 중앙에서 시선을 돌려 보자.",
+  "story.whileaway.lost.unclaimed_unavailable": "지금은 보관소를 관찰할 수 없다.",
+  "story.whileaway.lost.unclaimed_begin": "보관 구역은 비어 있다. 출구 쪽을 바라본 다음 뒤돌아보자.",
+  "story.whileaway.lost.unclaimed_behind": "통로 한가운데 무언가 내려앉는 소리가 난다.",
+  "story.whileaway.lost.unclaimed_vanish": "그 형체가 사라졌다.",
+  "story.whileaway.lost.unclaimed_record": "L-12: 통로에 상자 모양의 정체불명 형체가 나타났다 사라졌다. 실제 물품은 회수하지 못했다."
 }

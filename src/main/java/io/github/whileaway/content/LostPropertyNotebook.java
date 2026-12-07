@@ -41,16 +41,39 @@ public final class LostPropertyNotebook {
         return valid(t)&&t.getInt("Flags")==7
                 ?new LostPropertyObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation")):null;
     }
+    public static boolean mayWitness(ItemStack stack,LostPropertyObservation.Site s){
+        return flags(stack,s)==7&&!entry(stack).contains("Unclaimed");
+    }
+    public static boolean witnessed(ItemStack stack,LostPropertyObservation.Site s){
+        var t=entry(stack);
+        return flags(stack,s)==7&&t.contains("Unclaimed",Tag.TAG_BYTE)&&t.getByte("Unclaimed")==1;
+    }
+    public static boolean recordWitness(ItemStack stack,LostPropertyObservation.Site s){
+        if(!mayWitness(stack,s))return false;
+        CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            var t=tag.getCompound(KEY);t.putBoolean("Unclaimed",true);tag.put(KEY,t);
+        });
+        return true;
+    }
     public static void summary(ServerPlayer p,ItemStack stack){
         var t=entry(stack);if(!valid(t))return;
         if(t.getInt("Flags")==7)p.displayClientMessage(Component.translatable("story.whileaway.lost.compare"),false);
         else p.displayClientMessage(Component.translatable("story.whileaway.lost.incomplete",Integer.bitCount(t.getInt("Flags"))),false);
+        var s=completed(stack);
+        if(s!=null&&witnessed(stack,s))p.displayClientMessage(Component.translatable("story.whileaway.lost.unclaimed_record"),false);
+        else if(s!=null&&mayWitness(stack,s))p.displayClientMessage(Component.translatable("story.whileaway.lost.unclaimed_hint"),false);
     }
     public static boolean read(ServerPlayer p,ItemStack stack,BlockPos pos){
         if(!p.isAlive()||p.isSpectator())return false;
         var s=LostPropertyObservation.locate(p.serverLevel(),pos);if(s==null)return false;
         int fact=LostPropertyObservation.fact(s,pos);if(fact==0)return false;
         int before=flags(stack,s);
+        if(fact==4&&before==7){
+            if(witnessed(stack,s))summary(p,stack);
+            else if(!io.github.whileaway.UnclaimedEvents.offer(p,stack,s))
+                p.displayClientMessage(Component.translatable("story.whileaway.lost.unclaimed_unavailable"),false);
+            return true;
+        }
         boolean changed=record(stack,s,fact);
         if(!changed)p.displayClientMessage(Component.translatable("story.whileaway.lost.repeat"),false);
         else if(fact==1)p.displayClientMessage(Component.translatable("story.whileaway.lost.intake"),false);

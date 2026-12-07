@@ -606,4 +606,6 @@ lp=json.loads((R/'data/whileaway/worldgen/template_pool/lost_property_depot.json
 check(lp['elements'][0]['element']['processors']=='whileaway:rail_sites','lost protected processor')
 for suffix in ('intake','release','hold','repeat','incomplete','compare'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.lost.'+suffix,'')),'lost localization')
+for suffix in ('unclaimed_hint','unclaimed_unavailable','unclaimed_begin','unclaimed_behind','unclaimed_vanish','unclaimed_record'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.lost.'+suffix,'')),'unclaimed localization')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

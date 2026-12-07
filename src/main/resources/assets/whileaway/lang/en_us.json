@@ -286,5 +286,11 @@
   "story.whileaway.lost.hold": "L-12 holding label: 1 entry, date unknown.",
   "story.whileaway.lost.repeat": "This record is already in the notebook.",
   "story.whileaway.lost.incomplete": "Lost property records: %s/3.",
-  "story.whileaway.lost.compare": "L-12: four intake entries, four release entries, one holding entry. The holding date is unknown. Matching labels alone do not establish the same items, day or cause."
+  "story.whileaway.lost.compare": "L-12: four intake entries, four release entries, one holding entry. The holding date is unknown. Matching labels alone do not establish the same items, day or cause.",
+  "story.whileaway.lost.unclaimed_hint": "Recheck the holding label. Step into the aisle and look away from its center.",
+  "story.whileaway.lost.unclaimed_unavailable": "The depot is not ready for observation.",
+  "story.whileaway.lost.unclaimed_begin": "The holding area is empty. Turn toward the exit, then look back.",
+  "story.whileaway.lost.unclaimed_behind": "Something has settled in the center of the aisle.",
+  "story.whileaway.lost.unclaimed_vanish": "The shape is gone.",
+  "story.whileaway.lost.unclaimed_record": "L-12: an unexplained case-shaped presence appeared and vanished in the aisle. No physical item was recovered."
 }

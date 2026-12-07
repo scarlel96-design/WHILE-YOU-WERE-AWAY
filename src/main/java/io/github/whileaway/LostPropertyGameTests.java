@@ -27,7 +27,10 @@ public final class LostPropertyGameTests {
         h.assertTrue(!LostPropertyNotebook.record(book,s,3),"compound record refused");
         h.assertTrue(LostPropertyNotebook.record(book,s,4)&&LostPropertyNotebook.record(book,s,1),"any order");
         h.assertTrue(LostPropertyNotebook.completed(book)==null&&!LostPropertyNotebook.record(book,s,4),"incomplete and repeat");
+        h.assertTrue(!LostPropertyNotebook.recordWitness(book,s),"three records required");
         h.assertTrue(LostPropertyNotebook.record(book,s,2)&&s.equals(LostPropertyNotebook.completed(book.copy())),"all records survive copy");
+        h.assertTrue(LostPropertyNotebook.mayWitness(book,s)&&LostPropertyNotebook.recordWitness(book,s),"legacy complete record eligible");
+        h.assertTrue(LostPropertyNotebook.witnessed(book.copy(),s)&&!LostPropertyNotebook.recordWitness(book,s),"typed copy and no replay");
         var obstruction=s.at(6,2,7);
         l.setBlock(obstruction,Blocks.BRICKS.defaultBlockState(),3);
         h.assertTrue(LostPropertyObservation.inspect(l,box)==null&&l.getBlockState(obstruction).is(Blocks.BRICKS),"obstruction preserved");
@@ -35,7 +38,7 @@ public final class LostPropertyGameTests {
         var other=new LostPropertyObservation.Site(o.offset(100,0,0),0);
         LostPropertyNotebook.record(book,other,2);
         h.assertTrue(LostPropertyNotebook.completed(book)==null&&LostPropertyNotebook.flags(book,s)==0,"no cross-site combination");
-        h.assertTrue(PostNotebook.echoed(book,post),"postal evidence retained");
+        h.assertTrue(!LostPropertyNotebook.witnessed(book,s)&&PostNotebook.echoed(book,post),"prior independent evidence retained");
         h.succeed();
     }
 }
