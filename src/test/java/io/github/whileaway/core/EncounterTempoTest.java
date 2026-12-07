@@ -46,5 +46,6 @@ class EncounterTempoTest {
         assertTrue(Kind.EMPTY_TRAIN.duration>EmptyTrainLogic.TOTAL);
         assertTrue(Kind.WEATHER.duration>WeatherAnomalyLogic.TOTAL);
         assertTrue(Kind.BACKFLOW.duration>BackflowLogic.TOTAL);
+        assertTrue(Kind.FOREST_ECHO.duration>ForestEchoLogic.TOTAL);
     }
 }

@@ -317,5 +317,9 @@
   "story.whileaway.waterworks.backflow_begin": "The surface of the outlet trembles.",
   "story.whileaway.waterworks.backflow_reverse": "Droplets rise toward the inlet, against gravity.",
   "story.whileaway.waterworks.backflow_settle": "The last drops disappear. The water levels have not changed.",
-  "story.whileaway.waterworks.backflow_record": "W-03: a reverse-flow presentation occurred with the reproduced levels unchanged. No physical water transfer was established."
+  "story.whileaway.waterworks.backflow_record": "W-03: a reverse-flow presentation occurred with the reproduced levels unchanged. No physical water transfer was established.",
+  "story.whileaway.forest_echo.stop": "One more footstep sounds behind you.",
+  "story.whileaway.forest_echo.follow": "The footsteps have not stopped.",
+  "story.whileaway.forest_echo.appear": "A thin shape passes between the trees.",
+  "story.whileaway.forest_echo.end": "The woodland is quiet again."
 }

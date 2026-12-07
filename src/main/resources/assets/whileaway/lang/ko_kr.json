@@ -317,5 +317,9 @@
   "story.whileaway.waterworks.backflow_begin": "배출 가마솥의 수면이 떨린다.",
   "story.whileaway.waterworks.backflow_reverse": "물방울이 위로 솟아 유입 가마솥 쪽으로 움직인다.",
   "story.whileaway.waterworks.backflow_settle": "마지막 물방울이 사라졌다. 실제 수위는 그대로다.",
-  "story.whileaway.waterworks.backflow_record": "W-03: 재현 수위가 유지된 상태에서 역류 형상이 나타났다. 실제 물의 이동은 확인되지 않았다."
+  "story.whileaway.waterworks.backflow_record": "W-03: 재현 수위가 유지된 상태에서 역류 형상이 나타났다. 실제 물의 이동은 확인되지 않았다.",
+  "story.whileaway.forest_echo.stop": "뒤쪽에서 발소리가 한 번 더 들린다.",
+  "story.whileaway.forest_echo.follow": "발소리가 아직 멈추지 않았다.",
+  "story.whileaway.forest_echo.appear": "나무 사이로 가느다란 형체가 지나간다.",
+  "story.whileaway.forest_echo.end": "숲은 다시 조용해졌다."
 }

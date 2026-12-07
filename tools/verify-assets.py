@@ -632,4 +632,6 @@ for suffix in ('inlet','outlet','incomplete','repeat','hint','levels','reproduce
 for lang in (ko,en):check(bool(lang.get('story.whileaway.rail_survey.site.waterworks','')),'waterworks discovery')
 for suffix in ('hint','unavailable','wait','begin','reverse','settle','record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.waterworks.backflow_'+suffix,'')),'backflow text')
+for suffix in ('stop','follow','appear','end'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.forest_echo.'+suffix,'')),'forest echo text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))
