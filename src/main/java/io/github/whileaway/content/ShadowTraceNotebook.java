@@ -1,6 +1,7 @@
 package io.github.whileaway.content;
 
 import io.github.whileaway.WhileAway;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -40,7 +41,7 @@ public final class ShadowTraceNotebook {
     public static void summary(ServerPlayer p,ItemStack book){
         var t=book.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getCompound(KEY);
         if(!t.contains("Origin",Tag.TAG_LONG)||!t.contains("Rotation",Tag.TAG_INT))return;
-        var s=new AnnexObservation.Site(net.minecraft.core.BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+        var s=new AnnexObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
         if(recorded(book,s))p.displayClientMessage(Component.translatable("story.whileaway.wall_trace.record"),false);
     }
 }
