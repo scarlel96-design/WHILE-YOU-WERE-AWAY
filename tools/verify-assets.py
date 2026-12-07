@@ -568,4 +568,6 @@ for x in (5,6,7):
             check(wc[x,y,z][0]['Name']=='minecraft:air','weather anomaly volume')
 for suffix in ('anomaly_hint','anomaly_unavailable','anomaly_warning','anomaly_rise','anomaly_hush','anomaly_recovery','anomaly_record'):
     for lang in (ko,en):check(bool(lang.get('story.whileaway.weather.'+suffix,'')), 'weather anomaly localization')
+for suffix in ('compare','power','train'):
+    for lang in (ko,en):check(bool(lang.get('story.whileaway.field_comparison.'+suffix,'')), 'field comparison text')
 print(f'PASS asset assertions={checks}; station/animation/localization/OGG'+('/JAR' if len(sys.argv)>1 else ''))

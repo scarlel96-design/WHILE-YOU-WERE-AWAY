@@ -196,5 +196,32 @@
         "stream": false
       }
     ]
+  },
+  "weather_instrument": {
+    "subtitle": "subtitles.whileaway.weather_instrument",
+    "sounds": [
+      {
+        "name": "whileaway:weather_instrument",
+        "stream": false
+      }
+    ]
+  },
+  "weather_reverse": {
+    "subtitle": "subtitles.whileaway.weather_reverse",
+    "sounds": [
+      {
+        "name": "whileaway:weather_reverse",
+        "stream": false
+      }
+    ]
+  },
+  "weather_hush": {
+    "subtitle": "subtitles.whileaway.weather_hush",
+    "sounds": [
+      {
+        "name": "whileaway:weather_hush",
+        "stream": false
+      }
+    ]
   }
 }

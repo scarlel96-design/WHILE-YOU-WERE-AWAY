@@ -40,6 +40,14 @@ public final class WeatherNotebook {
         return true;
     }
     public record Reading(int initial,int last){}
+    public record Completed(WeatherObservation.Site site,Reading reading){}
+    public static Completed completed(ItemStack stack){
+        var t=entry(stack);
+        if(!valid(t)||t.getInt("Flags")!=3)return null;
+        var site=new WeatherObservation.Site(BlockPos.of(t.getLong("Origin")),t.getInt("Rotation"));
+        var value=reading(stack,site);
+        return value==null?null:new Completed(site,value);
+    }
     public static boolean mayObserve(ItemStack stack,WeatherObservation.Site s){
         var t=entry(stack);
         return flags(stack,s)==3&&!t.contains("AnomalyInitial")&&!t.contains("AnomalyFinal");

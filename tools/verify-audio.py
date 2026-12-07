@@ -32,4 +32,13 @@ for name, max_seconds in {'afterimage_warning':1.9,'afterimage_windup':1.0,'afte
     rms=float(np.sqrt(np.mean(samples**2)))
     assert 0<peak<.80 and 0<rms<.20, name
     assert abs(peak-expected['peak'])<.0001 and abs(rms-expected['rms'])<.0001, name
+# Nominal 20 TPS phase intervals: 2s / 3s / 1s.
+for name, max_seconds in {'weather_instrument':2.0,'weather_reverse':3.0,'weather_hush':1.0}.items():
+    expected=metadata[name]
+    assert expected['seconds'] < max_seconds, name
+    samples,rate=sf.read(root / f'src/main/resources/assets/whileaway/sounds/{name}.ogg',always_2d=True)
+    peak=float(np.max(np.abs(samples)))
+    rms=float(np.sqrt(np.mean(samples**2)))
+    assert 0<peak<.80 and 0<rms<.20, name
+    assert abs(peak-expected['peak'])<.0001 and abs(rms-expected['rms'])<.0001, name
 print(f'PASS audio files={len(metadata)}; decoded/finite/duration/mono/44100Hz/peak<0.95; playback=NONE')

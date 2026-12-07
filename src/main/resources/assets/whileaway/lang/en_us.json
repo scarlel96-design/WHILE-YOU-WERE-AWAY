@@ -261,5 +261,11 @@
   "story.whileaway.weather.anomaly_rise": "Particles near the floor rise toward the ceiling.",
   "story.whileaway.weather.anomaly_hush": "The particles stop moving. The instrument remains unchanged.",
   "story.whileaway.weather.anomaly_recovery": "The observation room is quiet again.",
-  "story.whileaway.weather.anomaly_record": "Notebook: instrument output initially %s, finally %s (0–15). The cause of the anomaly is unknown."
+  "story.whileaway.weather.anomaly_record": "Notebook: instrument output initially %s, finally %s (0–15). The cause of the anomaly is unknown.",
+  "subtitles.whileaway.weather_instrument": "Irregular vibration of an old instrument",
+  "subtitles.whileaway.weather_reverse": "Resonance gathering as if reversed",
+  "subtitles.whileaway.weather_hush": "Brief fading vibration",
+  "story.whileaway.field_comparison.compare": "Field comparison: weather station %s, dispatch archive %s. The recorded clock times 18:10 and 22:40 differ by %s minutes. The dates are unknown.",
+  "story.whileaway.field_comparison.power": "Instrument output %s to %s. Dispatch: 1 departure, 0 arrivals. Both sites have missing readings or records, but a shared cause is not established.",
+  "story.whileaway.field_comparison.train": "A train-like image at the collapse point is also recorded. Its relationship to the weather station is unknown."
 }

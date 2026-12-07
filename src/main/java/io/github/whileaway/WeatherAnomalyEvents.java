@@ -40,7 +40,7 @@ public final class WeatherAnomalyEvents {
         if(initial<0||!WeatherAnomalyLogic.canStart(now,LAST.getOrDefault(p,-1L))
                 ||!EncounterCoordinator.reserve(p,Kind.WEATHER))return false;
         ACTIVE.put(p,new Visit(s,book,initial,now,now));LAST.put(p,now);
-        StoryEvents.sound(p,WhileAway.AFTERIMAGE_WARNING.get(),SoundSource.BLOCKS,s.detector(),.30f);
+        StoryEvents.sound(p,WhileAway.WEATHER_INSTRUMENT.get(),SoundSource.BLOCKS,s.detector(),.30f);
         p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_warning",initial),true);
         return true;
     }
@@ -61,11 +61,11 @@ public final class WeatherAnomalyEvents {
                 return;
             }
             case RISE -> {
-                StoryEvents.sound(p,WhileAway.HORIZON_TENSION.get(),SoundSource.AMBIENT,v.site().at(6,3,6),.34f);
+                StoryEvents.sound(p,WhileAway.WEATHER_REVERSE.get(),SoundSource.AMBIENT,v.site().at(6,3,6),.34f);
                 p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_rise"),true);
             }
             case HUSH -> {
-                StoryEvents.sound(p,WhileAway.AFTERIMAGE_WITHDRAW.get(),SoundSource.AMBIENT,v.site().at(6,3,6),.28f);
+                StoryEvents.sound(p,WhileAway.WEATHER_HUSH.get(),SoundSource.AMBIENT,v.site().at(6,3,6),.28f);
                 p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_hush"),true);
             }
             case RECOVER -> p.displayClientMessage(Component.translatable("story.whileaway.weather.anomaly_recovery"),true);

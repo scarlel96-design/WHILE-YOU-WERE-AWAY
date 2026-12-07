@@ -261,5 +261,11 @@
   "story.whileaway.weather.anomaly_rise": "바닥 가까이 있던 입자가 천장 방향으로 올라간다.",
   "story.whileaway.weather.anomaly_hush": "입자의 움직임이 멈춘다. 관측 장비는 그대로다.",
   "story.whileaway.weather.anomaly_recovery": "관측실이 다시 조용해졌다.",
-  "story.whileaway.weather.anomaly_record": "수첩: 관측 장비 출력 시작 %s, 종료 %s (0~15). 이상 현상의 원인은 확인되지 않았다."
+  "story.whileaway.weather.anomaly_record": "수첩: 관측 장비 출력 시작 %s, 종료 %s (0~15). 이상 현상의 원인은 확인되지 않았다.",
+  "subtitles.whileaway.weather_instrument": "낡은 관측 장비의 불규칙한 진동",
+  "subtitles.whileaway.weather_reverse": "거꾸로 모여드는 듯한 공명",
+  "subtitles.whileaway.weather_hush": "짧게 잦아드는 진동",
+  "story.whileaway.field_comparison.compare": "현장 기록 비교: 기상 관측소 %s, 운행 기록소 %s. 관측 기록 18:10과 운행 기록 22:40의 시각 표기 차이는 %s분이다. 같은 날짜인지는 알 수 없다.",
+  "story.whileaway.field_comparison.power": "관측 장비 출력 %s → %s. 운행 기록: 출발 1, 도착 0. 두 장소 모두 일부 기록이 누락됐으나 동일 원인이라는 증거는 없다.",
+  "story.whileaway.field_comparison.train": "붕괴 지점의 열차 잔상도 기록돼 있다. 관측소와의 관계는 확인되지 않았다."
 }

@@ -64,4 +64,35 @@ public final class WeatherGameTests {
         h.assertTrue(WeatherNotebook.reading(book,s)==null&&!WeatherNotebook.mayObserve(book,other),"other site clears reading");
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void fieldComparisonRequiresIndependentCompleteRecordsAndNeverWrites(GameTestHelper h){
+        var o=h.absolutePos(BlockPos.ZERO);
+        var weather=new WeatherObservation.Site(o,0);
+        var dispatch=new DispatchObservation.Site(o.offset(128,0,0),1);
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        RailSurveyKit.remember(book,RailSurveyLogic.Observation.SIGNAL_OFFICE);
+        DispatchNotebook.record(book,dispatch,1);DispatchNotebook.record(book,dispatch,2);
+        DispatchNotebook.compare(book,dispatch,true);DispatchNotebook.completeEcho(book,dispatch);
+        h.assertTrue(FieldComparison.inspect(book)==null,"weather missing");
+        WeatherNotebook.record(book,weather,1);WeatherNotebook.record(book,weather,2);
+        h.assertTrue(FieldComparison.inspect(book)==null,"instrument observation required");
+        WeatherNotebook.recordAnomaly(book,weather,7,3);
+        var before=book.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        var result=FieldComparison.inspect(book);
+        h.assertTrue(result!=null&&result.weather().equals(weather)&&result.dispatch().equals(dispatch)
+                &&result.reading().initial()==7&&result.reading().last()==3
+                &&result.clockGapMinutes()==270&&!result.emptyTrain(),"independent facts");
+        h.assertTrue(result.equals(FieldComparison.inspect(book.copy())),"copy derives same facts");
+        h.assertTrue(before.equals(book.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA)),"comparison read-only");
+        h.assertTrue(RailSurveyKit.observations(book)==RailSurveyLogic.OFFICE_FLAG,"older evidence preserved");
+        WeatherNotebook.record(book,new WeatherObservation.Site(o.offset(256,0,0),0),1);
+        h.assertTrue(FieldComparison.inspect(book)==null,"replacement invalidates comparison");
+        WeatherNotebook.record(book,weather,1);WeatherNotebook.record(book,weather,2);
+        WeatherNotebook.recordAnomaly(book,weather,0,0);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound("whileawayWeatherStation");t.putString("AnomalyFinal","0");tag.put("whileawayWeatherStation",t);
+        });
+        h.assertTrue(FieldComparison.inspect(book)==null,"malformed reading rejected");
+        h.succeed();
+    }
 }
