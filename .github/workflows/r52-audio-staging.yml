@@ -1,0 +1,28 @@
+name: R52 audio staging
+on:
+  push:
+    branches: [work/gpt/v2-04-r52-weather-audio-comparison]
+permissions:
+  contents: read
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 soundfile==0.13.1
+      - name: Synthesize and decode without playback
+        run: |
+          python tools/generate-r52-audio.py "$RUNNER_TEMP/r52"
+          python - <<'PY'
+          import os,json,base64
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'r52'
+          print('R52_MANIFEST '+json.dumps(json.loads((p/'manifest.json').read_text()),separators=(',',':')))
+          for f in sorted(p.glob('*.ogg')):
+              s=base64.b64encode(f.read_bytes()).decode('ascii')
+              for i in range(0,len(s),2048):
+                  print('R52_OGG',f.stem,i//2048,s[i:i+2048])
+          PY
