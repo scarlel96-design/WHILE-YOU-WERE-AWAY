@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#whileaway:rail_site_protected",
+    "#minecraft:coal_ores",
+    "#minecraft:iron_ores",
+    "#minecraft:copper_ores",
+    "#minecraft:gold_ores",
+    "#minecraft:redstone_ores",
+    "#minecraft:lapis_ores",
+    "#minecraft:diamond_ores",
+    "#minecraft:emerald_ores",
+    "#minecraft:rails",
+    "#minecraft:doors",
+    "#minecraft:signs",
+    "minecraft:spawner",
+    "minecraft:trial_spawner",
+    "minecraft:vault",
+    "minecraft:obsidian",
+    "minecraft:reinforced_deepslate",
+    "minecraft:ancient_debris",
+    "minecraft:water",
+    "minecraft:lava"
+  ]
+}
