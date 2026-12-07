@@ -3,6 +3,8 @@ package io.github.whileaway.entity;
 import io.github.whileaway.*;
 import io.github.whileaway.core.EncounterTempo.Kind;
 import io.github.whileaway.core.UmbraLogic;
+import io.github.whileaway.core.UmbraRoutePolicy;
+import io.github.whileaway.core.UmbraRoutePolicy.Route;
 import io.github.whileaway.core.UmbraLogic.*;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -32,6 +34,10 @@ public final class Umbra extends Monster implements GeoEntity {
     private BlockPos origin;
     private long born=-1;
     private State state=UmbraLogic.initial();
+    private Route nextRoute=Route.DIRECT;
+    private Route activeRoute;
+    private BlockPos flankGoal,flankTarget;
+    private long lastPath=-1,flankStart=-1;
     public Umbra(EntityType<? extends Monster> type,Level level){super(type,level);xpReward=0;}
     public static AttributeSupplier.Builder attributes(){
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,20)
@@ -49,13 +55,17 @@ public final class Umbra extends Monster implements GeoEntity {
         owner=p.getUUID();origin=start.immutable();born=l.getGameTime();setTarget(p);
     }
     public boolean warningPose(){return entityData.get(POSE)==Phase.WARNING.ordinal();}
-    private void finish(){getNavigation().stop();setTarget(null);discard();}
+    private void stopRoute(){
+        getNavigation().stop();activeRoute=null;flankGoal=null;flankTarget=null;flankStart=-1;
+    }
+    private void resetRoute(){stopRoute();nextRoute=Route.DIRECT;}
+    private void finish(){resetRoute();setTarget(null);discard();}
     private boolean inside(BlockPos p){return origin!=null&&origin.distSqr(p)<=14*14;}
     private boolean pathAllowed(ServerLevel l,Path path){
         if(path==null||!path.canReach()||path.getNodeCount()==0||path.getNodeCount()>28)return false;
         for(int i=0;i<path.getNodeCount();i++){
             var n=path.getNode(i);var p=new BlockPos(n.x,n.y,n.z);
-            if(!inside(p)||!UmbraEvents.safeGround(l,p)||UmbraEvents.light(l,p)>=UmbraLogic.BRIGHT)return false;
+            if(!inside(p)||!UmbraEvents.darkGround(l,p))return false;
         }
         return true;
     }
@@ -83,22 +93,48 @@ public final class Umbra extends Monster implements GeoEntity {
             if(result.cue()==Cue.ESCAPE)p.displayClientMessage(Component.translatable("story.whileaway.umbra.evaded"),true);
             finish();return;
         }
-        getLookControl().setLookAt(p);
-        if(state.phase()==Phase.APPROACH&&visible&&light<UmbraLogic.BRIGHT){
-            if(age%5==0){
-                var path=getNavigation().createPath(p,0);
-                if(pathAllowed(l,path))getNavigation().moveTo(path,1.0);
-                else getNavigation().stop();
-            }
-        }else getNavigation().stop();
+        if(visible)getLookControl().setLookAt(p);
+        if(UmbraRoutePolicy.canPursue(state.phase()==Phase.APPROACH,visible,light)){
+            pursue(l,p,age);
+        }else resetRoute();
         if(result.cue()==Cue.WINDUP){
             StoryEvents.sound(p,WhileAway.UMBRA_WINDUP.get(),SoundSource.HOSTILE,blockPosition(),.55f);
             p.displayClientMessage(Component.translatable("story.whileaway.umbra.windup"),true);
         }
-        var currentPath=getNavigation().getPath();
-        if(currentPath!=null&&!pathAllowed(l,currentPath))getNavigation().stop();
         super.tick();
         if(!inside(blockPosition())||!UmbraEvents.loaded(l,blockPosition()))finish();
+        else if(UmbraEvents.light(l,blockPosition())>=UmbraLogic.BRIGHT)resetRoute();
+    }
+    private void pursue(ServerLevel l,ServerPlayer p,long age){
+        var target=p.blockPosition();
+        var current=getNavigation().getPath();
+        if(current!=null&&!pathAllowed(l,current)){
+            nextRoute=UmbraRoutePolicy.afterFailure(activeRoute==null?Route.DIRECT:activeRoute);
+            stopRoute();
+        }
+        if(activeRoute!=null&&activeRoute!=Route.DIRECT){
+            if(!getNavigation().isDone()&&flankGoal!=null&&flankTarget!=null
+                    &&UmbraRoutePolicy.keepFlank(age,flankStart,flankTarget.distSqr(target))
+                    &&inside(flankGoal)&&UmbraEvents.darkGround(l,flankGoal)
+                    &&UmbraEvents.loadedBetween(l,blockPosition(),flankGoal))return;
+            // Re-evaluate the visible target after the detour ends or expires.
+            resetRoute();
+        }
+        if(!UmbraRoutePolicy.mayRepath(age,lastPath))return;
+        lastPath=age;
+        Route attempt=nextRoute;
+        var here=blockPosition();
+        var offset=UmbraRoutePolicy.offset(attempt,target.getX()-here.getX(),target.getZ()-here.getZ());
+        var goal=target.offset(offset.x(),0,offset.z());
+        if(inside(goal)&&UmbraEvents.darkGround(l,goal)&&UmbraEvents.loadedBetween(l,here,goal)){
+            var path=attempt==Route.DIRECT?getNavigation().createPath(p,0):getNavigation().createPath(goal,0);
+            if(pathAllowed(l,path)&&getNavigation().moveTo(path,1.0)){
+                activeRoute=attempt;nextRoute=Route.DIRECT;
+                if(attempt!=Route.DIRECT){flankGoal=goal.immutable();flankTarget=target.immutable();flankStart=age;}
+                return;
+            }
+        }
+        stopRoute();nextRoute=UmbraRoutePolicy.afterFailure(attempt);
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar c){
         c.add(new AnimationController<>(this,"body",3,s->s.setAndContinue(switch(entityData.get(POSE)){

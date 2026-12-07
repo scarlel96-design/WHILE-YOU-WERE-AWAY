@@ -40,4 +40,23 @@ public final class UmbraGameTests {
         h.assertTrue(!UmbraEvents.loaded(l,distant),"no chunk requested");
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void umbraDetourRefusesUnsafeOrUnloadedGroundWithoutChangingIt(GameTestHelper h){
+        var l=h.getLevel();var p=h.absolutePos(new BlockPos(2,2,2));
+        var far=p.offset(1000000,0,1000000);
+        h.assertTrue(!UmbraEvents.loaded(l,far),"remote chunk absent");
+        h.assertTrue(!UmbraEvents.loadedBetween(l,p,far),"remote corridor refused");
+        h.assertTrue(!UmbraEvents.darkGround(l,far),"remote destination refused");
+        h.assertTrue(!UmbraEvents.loaded(l,far),"no remote chunk request");
+        l.setBlock(p.below(),Blocks.STONE.defaultBlockState(),3);
+        l.setBlock(p,Blocks.BRICKS.defaultBlockState(),3);
+        l.setBlock(p.above(),Blocks.AIR.defaultBlockState(),3);
+        h.assertTrue(!UmbraEvents.darkGround(l,p),"occupied detour refused");
+        h.assertTrue(l.getBlockState(p).is(Blocks.BRICKS),"obstacle retained");
+        l.setBlock(p,Blocks.AIR.defaultBlockState(),3);
+        l.setBlock(p.above(),Blocks.WATER.defaultBlockState(),3);
+        h.assertTrue(!UmbraEvents.darkGround(l,p),"wet detour refused");
+        h.assertTrue(l.getBlockState(p.above()).is(Blocks.WATER),"water retained");
+        h.succeed();
+    }
 }

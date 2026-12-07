@@ -32,10 +32,7 @@ public final class UmbraEvents {
     }
     public static boolean loaded(ServerLevel l,BlockPos p){return ListenerEvents.loaded(l,p);}
     public static boolean loadedBetween(ServerLevel l,BlockPos a,BlockPos b){
-        for(int x=Math.min(a.getX(),b.getX())>>4;x<=Math.max(a.getX(),b.getX())>>4;x++)
-            for(int z=Math.min(a.getZ(),b.getZ())>>4;z<=Math.max(a.getZ(),b.getZ())>>4;z++)
-                if(l.getChunkSource().getChunkNow(x,z)==null)return false;
-        return true;
+        return ListenerEvents.loadedCorridor(l,a,b);
     }
     public static int light(ServerLevel l,BlockPos p){
         if(!loaded(l,p))return 15;
@@ -45,6 +42,10 @@ public final class UmbraEvents {
         return loaded(l,p)&&ListenerEvents.safeGround(l,p)
                 &&DeepEchoSpace.rock(l.getBlockState(p.below()))
                 &&!l.canSeeSky(p.above())&&p.getY()<=0;
+    }
+    /** A candidate and every path node must satisfy the same dry, dark ground rule. */
+    public static boolean darkGround(ServerLevel l,BlockPos p){
+        return safeGround(l,p)&&light(l,p)<UmbraLogic.BRIGHT;
     }
     public static boolean eligible(ServerPlayer p,Umbra self){
         var l=p.serverLevel();
