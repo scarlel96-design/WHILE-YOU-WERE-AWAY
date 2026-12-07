@@ -1,0 +1,36 @@
+name: R26 original audio staging
+on:
+  pull_request:
+    branches: [work/v2-playable-core]
+    paths: [tools/generate-r26-audio.py, .github/workflows/r26-audio-staging.yml]
+permissions: {contents: read}
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Generate and decode original assets without playback
+        run: |
+          python -m pip install numpy==2.3.5 soundfile==0.13.1
+          ffmpeg -version
+          python tools/generate-r26-audio.py r26-staging
+          python - <<'PY'
+          from pathlib import Path
+          import numpy as np, soundfile as sf, hashlib, base64
+          for p in sorted(Path('r26-staging').glob('*.ogg')):
+              raw=p.read_bytes()
+              a,r=sf.read(p,always_2d=True)
+              assert r==44100 and a.shape[1]==1 and np.isfinite(a).all()
+              peak=float(np.max(abs(a))); assert 0<peak<.95
+              print('R26_AUDIO_META',p.stem,len(raw),len(a)/r,peak,hashlib.sha256(raw).hexdigest())
+              encoded=base64.b64encode(raw).decode()
+              for i in range(0,len(encoded),512):
+                  print('R26_AUDIO_BYTES',p.stem,i//512,encoded[i:i+512])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r26-original-audio
+          path: r26-staging/*.ogg
