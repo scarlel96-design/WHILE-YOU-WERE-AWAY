@@ -23,6 +23,10 @@
 | 2026-11-02 | 9월 전체 세션을 재검토해 Player Past, 세 겹 미스터리, 장기 복선, 큰 세트피스, 퍼즐·전용 아이템, 대사 정책, 엔딩 후 일상 누락을 회수. | **현재 진행 V2-03에 소급하지 않고 이후 작업지시서부터 반영**. | PROJECT_CONTINUITY.md |
 | 2026-11-02 | 장기 기억의 결함을 방지하기 위해 GitHub 문서에 결정·로드맵·작업 인수인계 제약을 보존. | 현재 문서화 작업. | 이 문서, WORK_ORDER_PROTOCOL.md |
 
+| 2026-12-07 | 건축팀 유튜브 작품급 건축 완성도, 기괴하고 무서운 몬스터 세부 디자인, 공포 분위기를 극대화하는 음향을 필수 품질 목표로 지정. | R25부터 신규 콘텐츠에 적용. 기존 자산도 최종 품질 검수 대상. 자동 PASS와 실제 체감은 분리. | ART_AUDIO_QUALITY_GATE.md |
+
+| 2026-12-07 | GPT와 Codex를 적절히 병행. Codex 사용량 소진은 사용자가 통보하며 GPT는 가능한 작업을 계속. | R29부터 적용. Codex 미사용 일괄 방침 대체. 고정 40% 분담 부활 아님. 실제 위임·검증 구분. | AGENTS.md, PROJECT_CONTINUITY.md, WORK_ORDER_PROTOCOL.md |
+
 ## 영구적인 경고
 
 1. **Historical ≠ current.** 예전 AGENTS.md, README, 완료 보고서의 「다음 작업」 지시는 해당 당시의 상태를 나타낼 뿐이다.
@@ -35,3 +39,7 @@
 ## 변경 이력을 추가하는 규칙
 
 새로운 사용자 결정이 나오면 날짜, 정확한 요구 요지, 적용 시점, 대체/유지 관계, 관련 문서 경로를 한 행 추가한다. 앞선 원문을 지워서 변경 이력을 감추지 않는다. 가능하면 반대되는 과거 지침을 명시적으로 superseded로 표시한다. 모델의 개인 제안을 사용자가 확정한 결정으로 기록하지 않는다.
+
+| 2026-12-07 | NPC/monster autonomous logic may use high-quality open-source alternatives when justified. | User authorization; optional, no forced dependency. Screen license, compatibility, safety and measurable benefit. | [R41 screening](research/AI_REUSE_R41.md) |
+
+| 2026-12-07 | Codex 작업의 전달은 GPT가 작업지시서를 제공하고 사용자가 Codex에 제출하는 방식으로 진행한다. | 기존 GPT/Codex 협업 정책의 전달 절차 확정. 직접 구현 가능, 실행·독립 검수 분리, 소진 시 GPT 지속. | [R42](work/V2-04-R42.md) |

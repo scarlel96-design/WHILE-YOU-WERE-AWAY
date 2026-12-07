@@ -1,0 +1,15 @@
+{
+  "name": "whileaway:observation_annex",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "whileaway:observation_annex_v2",
+        "processors": "whileaway:rail_sites",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
