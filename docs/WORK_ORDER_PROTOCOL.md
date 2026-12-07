@@ -2,7 +2,7 @@
 
 # WHILE YOU WERE AWAY — 미래 작업지시서·인수인계 규약
 
-적용: **현재 V2-03 완료 이후 신규 작업지시서부터**. 메인 구현 담당: GPT-6.1 SOL / Codex. 이 문서는 새 기능 구현이나 진행률 승격 증거가 아니다.
+적용: **현재 V2-03 완료 이후 신규 작업지시서부터**. 메인 구현 담당: GPT와 Codex를 적절히 병행 (2026-12-07 사용자 갱신). 사용량 소진 통보 시 GPT 직접 작업을 지속한다. 위임과 실제 실행 증거를 구분한다. 이 문서는 새 기능 구현이나 진행률 승격 증거가 아니다.
 
 > **전체 대화 감사 반영:** [HISTORICAL_SESSION_AUDIT_20260909_0916.md](HISTORICAL_SESSION_AUDIT_20260909_0916.md)의 T001–T086 및 55개 WWA-ID를 확인한다. 해당하는 ID와 실제 구현/검증 증거, 범위 밖 DEFERRED, 미해결 GAP를 인수인계에 연결한다. V2-03에는 소급하지 않는다.
 
@@ -53,7 +53,7 @@
 
 ## 5. 미래 작업지시서 시작 문구(템플릿)
 
-> PROJECT: WHILE YOU WERE AWAY / MAIN GPT-6.1 SOL  
+> PROJECT: WHILE YOU WERE AWAY / COORDINATED GPT + CODEX  
 > SOURCE OF TRUTH: repository at verified current branch/HEAD  
 > CONTINUITY: read AGENTS.md, PROJECT_CONTINUITY.md, DECISION_LOG.md, CONTENT_ROADMAP.md, DESIGN_V05.md  
 > PRIORITY: playable content first; strong fear + deep mystery + Minecraft life; user owns first major human playtest at roughly 50–60% implemented content  
@@ -63,3 +63,7 @@
 ## 6. 외부 채팅 기록과 프라이버시
 
 이 문서는 사용자가 제공한 긴 대화의 **핵심 결정만** 정리한 것이다. 대화 원본 1.25MB 파일은 저장소에 업로드하지 않는다. 개인 경로·사용량·개인 정보·비공개 대화는 설계 문서에 복사하지 않는다. 필요한 정보가 문서에 없으면 최신 코드와 사용자의 새 지시에서 확인하고, 추측해 과거의 합의로 꾸미지 않는다.
+
+## 7. Codex user-mediated handoff (2026-12-07)
+GPT writes repository-backed Codex work orders and provides a copyable instruction to the user. The user submits it to Codex. Treat issuance, user submission, Codex implementation and independent GPT acceptance as distinct states. Do not claim dispatch or execution until evidence exists. Keep parallel work disjoint; resume feasible direct GPT work if the user reports Codex exhaustion.
+Use an immutable input SHA, separate implementation branch, draft PR, exact test evidence and blockers. Do not merge until GPT independently reviews the submitted head and the required approval is present. The user receives a short prompt that points to the complete work order. A work order is not implementation evidence.
