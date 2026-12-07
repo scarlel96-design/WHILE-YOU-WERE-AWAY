@@ -207,3 +207,6 @@ R55 Linux/Windows 197/197, Linux 67,729 assets/28 silent decodes; survey 288 can
 
 ## 57. 2026-12-07 V2-04 Unclaimed depot apparition
 R56 Linux/Windows 198/198, 70,627 assets/28 silent decodes, 324 candidates/42 starts/39 signatures; three depot signature failures and existing excavation blockage. R57 adds exact failed-depot diagnostics, gaze-triggered nonphysical case apparition with private client render, bounded state/cleanup and typed site-local record. User clarifies highest quality now, later Codex refinement not a lower target. New CI and client quality pending; no speculative repair. [R57](work/V2-04-R57.md).
+
+## 58. 2026-12-07 V2-04 independent ledger audit
+R57 Linux/Windows 198/198, Linux 70,646 assets and 28 silent decodes; stage PASS, survey in progress at inspection. R58 adds optional B-08/L-12 two-site physical sign rechecks, typed pair-local evidence and atomic invalidation on source changes. Adds three omitted locations to loaded-only notebook discovery list (10 total). Integrated CI and actual gameplay pending; natural generation gate unchanged. [R58](work/V2-04-R58.md).

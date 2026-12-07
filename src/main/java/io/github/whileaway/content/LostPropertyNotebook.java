@@ -31,6 +31,7 @@ public final class LostPropertyNotebook {
         int before=flags(stack,s),after=before|fact;
         if(before==after)return false;
         CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->{
+            tag.remove("whileawayLedgerAudit");
             var t=new CompoundTag();t.putLong("Origin",s.origin().asLong());t.putInt("Rotation",s.turns());
             t.putInt("Flags",after);tag.put(KEY,t);
         });
