@@ -347,6 +347,22 @@ for p,lines in [((2,2,1),['05','폐굴착실','EXCAVATION']),((1,2,6),['SHIFT 05
     state,nbt=cells[p]
     check(state['Name']=='minecraft:oak_wall_sign','excavation sign')
     check([json.loads(line)['text'] for line in nbt['front_text']['messages'][:3]]==lines,'excavation record text')
+exc_rev=readnbt(R/'data/whileaway/structure/abandoned_excavation_v2.nbt')
+check(exc_rev['size']==[9,6,11] and not exc_rev['entities'],'excavation revision size')
+er={}
+for b in exc_rev['blocks']:
+    p=tuple(b['pos'])
+    check(all(0<=p[i]<exc_rev['size'][i] for i in range(3)),'excavation revision bounds')
+    check(p not in er and 0<=b['state']<len(exc_rev['palette']),'excavation revision unique cell')
+    er[p]=(exc_rev['palette'][b['state']],b.get('nbt'))
+check(len(er)==594,'excavation revision complete volume')
+for x in (3,4,5):
+    for z in range(11):
+        for y in range(4):
+            check(er[x,y,z]==cells[x,y,z],'excavation revision exact cart path')
+for p in ((2,2,1),(1,2,6),(7,2,6),(2,1,4),(6,1,4),(2,1,7),(6,1,7),(4,4,2),(4,4,8)):
+    check(er[p]==cells[p],'excavation revision original records and fixtures')
+check(exc_pool['elements'][0]['element']['location']=='whileaway:abandoned_excavation_v2','excavation revision new starts')
 for data in (ko,en):check(bool(data.get('story.whileaway.rail_survey.site.abandoned_excavation','').strip()),'excavation search name')
 for suffix in ('stopped','absent','repeat','compare','cue'):
     for lang,data in (('ko_kr',ko),('en_us',en)):

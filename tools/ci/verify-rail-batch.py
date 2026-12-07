@@ -157,5 +157,5 @@ if __name__ == "__main__":
         a.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"Survey seed={a.seed}: {report['samples']} candidates, "
               f"{report['starts']} starts, {report['physical_signatures']} signatures")
-        if report["missing_signatures"]:
-            raise SystemExit("Valid starts with missing physical signatures require investigation")
+        if report["missing_signatures"] or report["excavation_blocked_approaches"]:
+            raise SystemExit("Missing signatures or blocked excavation approaches require investigation")

@@ -6,7 +6,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "whileaway:abandoned_excavation",
+        "location": "whileaway:abandoned_excavation_v2",
         "processors": "whileaway:excavation_sites",
         "projection": "rigid"
       }

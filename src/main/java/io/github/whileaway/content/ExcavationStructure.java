@@ -7,6 +7,7 @@ import io.github.whileaway.core.ExcavationTerrain;
 import java.util.HashMap;
 import java.util.Optional;
 import net.minecraft.core.QuartPos;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -38,6 +39,7 @@ public final class ExcavationStructure extends Structure {
         if(pieces.size()!=1)return new Evaluation(Optional.empty(),"PIECE_COUNT");
         var box=pieces.getFirst().getBoundingBox();
         var columns=new HashMap<Long,NoiseColumn>();
+        var biomeRisk=new HashMap<net.minecraft.core.BlockPos,Boolean>();
         var original=new ExcavationTerrain.Origin(box.minX(),box.minY(),box.minZ());
         var anchor=candidate.orElseThrow().position();
         var result=ExcavationTerrain.select(original,
@@ -54,7 +56,9 @@ public final class ExcavationStructure extends Structure {
             var moved=anchor.offset(p.x()-original.x(),p.y()-original.y(),p.z()-original.z());
             var biome=c.chunkGenerator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(moved.getX()),
                     QuartPos.fromBlock(moved.getY()),QuartPos.fromBlock(moved.getZ()),c.randomState().sampler());
-            return c.validBiome().test(biome);
+            return c.validBiome().test(biome)&&ExcavationTerrain.localBiomeSafe(p,box.getXSpan(),box.getZSpan(),
+                    (qx,qy,qz)->biomeRisk.computeIfAbsent(new net.minecraft.core.BlockPos(qx,qy,qz),key->
+                        !c.chunkGenerator().getBiomeSource().getNoiseBiome(qx,qy,qz,c.randomState().sampler()).is(Biomes.LUSH_CAVES)));
         });
         if(result.origin()==null)return new Evaluation(Optional.empty(),result.outcome().name());
         var p=result.origin();

@@ -31,6 +31,22 @@ public final class ExcavationGameTests {
         return s;
     }
     @GameTest(template="empty")
+    public static void revisedExcavationKeepsRotatedCartSpaceAndRecords(GameTestHelper h){
+        var l=h.getLevel();var origin=h.absolutePos(new BlockPos(13,1,1));
+        var template=l.getStructureManager().get(WhileAway.id("abandoned_excavation_v2")).orElseThrow();
+        h.assertTrue(template.placeInWorld(l,origin,origin,new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90),l.getRandom(),Block.UPDATE_ALL),"revised excavation placed");
+        var box=new BoundingBox(origin.getX()-10,origin.getY(),origin.getZ(),origin.getX(),origin.getY()+5,origin.getZ()+8);
+        var site=ExcavationObservation.inspect(l,box);
+        h.assertTrue(site!=null&&site.turns()==1,"original records and cart space");
+        h.assertTrue(l.getBlockState(site.at(1,2,4)).is(Blocks.WEATHERED_COPPER),"equipment detail");
+        h.assertTrue(l.getBlockState(site.at(4,4,5)).is(Blocks.POLISHED_DEEPSLATE),"dark crossbeam");
+        var floor=site.at(4,0,5);l.setBlock(floor,Blocks.WATER.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!ExcavationObservation.intact(l,site,l::hasChunkAt),"flooded floor rejects effect");
+        h.assertTrue(l.getBlockState(floor).is(Blocks.WATER),"no repair");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void excavationTemplateHasUsefulFurnitureAndOpenMouths(GameTestHelper h){
         var s=place(h,false);var l=h.getLevel();
         h.assertTrue(l.getBlockState(s.at(2,1,4)).is(Blocks.CRAFTING_TABLE),"crafting table");

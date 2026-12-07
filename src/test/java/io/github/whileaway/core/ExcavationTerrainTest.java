@@ -83,6 +83,17 @@ class ExcavationTerrainTest {
             assertEquals(first,select(new Origin(-32,-24,-16),span[0],6,span[1],-2,-1,rock,p->true));
         }
     }
+    @Test void localBiomeRiskIncludesBothMouthsAndNegativeQuartBoundaries(){
+        var p=new Origin(-16,-24,-16);
+        var seen=new java.util.HashSet<String>();
+        assertTrue(localBiomeSafe(p,9,11,(x,y,z)->{seen.add(x+","+y+","+z);return true;}));
+        assertEquals(36,seen.size());
+        assertTrue(seen.contains("-4,-7,-5"));
+        assertTrue(seen.contains("-2,-5,-2"));
+        assertFalse(localBiomeSafe(p,9,11,(x,y,z)->!(x==-4&&y==-6&&z==-5)));
+        assertFalse(localBiomeSafe(p,11,9,(x,y,z)->!(x==-5&&y==-6&&z==-4)));
+        assertFalse(localBiomeSafe(p,10,10,(x,y,z)->{fail("invalid footprint sampled");return true;}));
+    }
     @Test void cartSoundStartsOnceAtMovementOnset(){
         int starts=0;
         for(int t=-1;t<=ExcavationCartLogic.LIMIT;t++)if(ExcavationCartLogic.soundStarts(t))starts++;

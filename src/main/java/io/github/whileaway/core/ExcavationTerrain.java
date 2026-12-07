@@ -14,6 +14,21 @@ public final class ExcavationTerrain {
     private static final int[] LEVELS={-24,-20,-28,-16,-32,-13,-36,-40,-44,-48};
     private ExcavationTerrain(){}
 
+    @FunctionalInterface public interface QuartRisk { boolean safe(int qx,int qy,int qz); }
+
+    /** Check every biome quart intersecting the room and both two-block approaches.
+     * This conservative filter cannot predict later decorations or geodes.
+     */
+    public static boolean localBiomeSafe(Origin p,int width,int depth,QuartRisk risk){
+        if(!((width==9&&depth==11)||(width==11&&depth==9)))return false;
+        int padX=width==11?2:0,padZ=depth==11?2:0;
+        for(int qx=(p.x()-padX)>>2;qx<=(p.x()+width-1+padX)>>2;qx++)
+            for(int qz=(p.z()-padZ)>>2;qz<=(p.z()+depth-1+padZ)>>2;qz++)
+                for(int qy=(p.y()-1)>>2;qy<=(p.y()+5)>>2;qy++)
+                    if(!risk.safe(qx,qy,qz))return false;
+        return true;
+    }
+
     /** Preserve an accepted original. Search only bounded origins in the candidate chunk. */
     public static Selection select(Origin original,int width,int height,int depth,
             int chunkX,int chunkZ,Sample sample,BiomeGate biome){
