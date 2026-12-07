@@ -9,7 +9,6 @@ import java.util.WeakHashMap;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +38,7 @@ public final class DispatchEchoEvents {
         if(!DispatchEchoLogic.canStart(now,LAST.getOrDefault(p,-1L))
                 ||!EncounterCoordinator.reserve(p,Kind.DISPATCH))return false;
         ACTIVE.put(p,new Visit(site,book,now,now));LAST.put(p,now);
-        StoryEvents.sound(p,SoundEvents.CHAIN_HIT,SoundSource.BLOCKS,site.lamp(0),.42f);
+        StoryEvents.sound(p,WhileAway.DISPATCH_DEPARTURE.get(),SoundSource.BLOCKS,site.lamp(0),.42f);
         cue(p,"echo_warning");
         return true;
     }
@@ -64,14 +63,14 @@ public final class DispatchEchoEvents {
                 return;
             }
             case REPLY -> {
-                StoryEvents.sound(p,WhileAway.KNOCK.get(),SoundSource.BLOCKS,v.site().lamp(1),.46f);
+                StoryEvents.sound(p,WhileAway.DISPATCH_REPLY.get(),SoundSource.BLOCKS,v.site().lamp(1),.46f);
                 cue(p,"echo_return");
             }
             case ABSENT -> {
                 var lamp=v.site().lamp(1);
                 p.serverLevel().sendParticles(p,ParticleTypes.SMOKE,false,
                         lamp.getX()+.5,lamp.getY()+1.05,lamp.getZ()+.5,6,.12,.18,.12,.01);
-                StoryEvents.sound(p,SoundEvents.CHAIN_HIT,SoundSource.BLOCKS,lamp,.32f);
+                StoryEvents.sound(p,WhileAway.DISPATCH_ABSENT.get(),SoundSource.BLOCKS,lamp,.32f);
                 cue(p,"echo_absent");
             }
             case RECOVERY -> cue(p,"echo_recovery");

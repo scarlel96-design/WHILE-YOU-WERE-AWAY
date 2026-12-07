@@ -142,5 +142,32 @@
         "stream": false
       }
     ]
+  },
+  "dispatch_departure": {
+    "subtitle": "subtitles.whileaway.dispatch_departure",
+    "sounds": [
+      {
+        "name": "whileaway:dispatch_departure",
+        "stream": false
+      }
+    ]
+  },
+  "dispatch_reply": {
+    "subtitle": "subtitles.whileaway.dispatch_reply",
+    "sounds": [
+      {
+        "name": "whileaway:dispatch_reply",
+        "stream": false
+      }
+    ]
+  },
+  "dispatch_absent": {
+    "subtitle": "subtitles.whileaway.dispatch_absent",
+    "sounds": [
+      {
+        "name": "whileaway:dispatch_absent",
+        "stream": false
+      }
+    ]
   }
 }

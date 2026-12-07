@@ -212,5 +212,8 @@
   "story.whileaway.dispatch.echo_return": "빈 도착 쪽에서 같은 신호에 응답하는 듯한 소리가 들린다.",
   "story.whileaway.dispatch.echo_absent": "도착 신호등은 여전히 꺼져 있다.",
   "story.whileaway.dispatch.echo_recovery": "소리가 멎었다. 두 신호 상태는 변하지 않았다.",
-  "story.whileaway.dispatch.echo_record": "수첩: 도착 기록 0편. 응답음은 있었으나 도착 여부는 확인되지 않았다."
+  "story.whileaway.dispatch.echo_record": "수첩: 도착 기록 0편. 응답음은 있었으나 도착 여부는 확인되지 않았다.",
+  "subtitles.whileaway.dispatch_departure": "출발 신호기의 금속 진동",
+  "subtitles.whileaway.dispatch_reply": "빈 도착 설비의 응답음",
+  "subtitles.whileaway.dispatch_absent": "신호기 내부의 마찰음"
 }

@@ -212,5 +212,8 @@
   "story.whileaway.dispatch.echo_return": "A reply seems to come from the empty arrival desk.",
   "story.whileaway.dispatch.echo_absent": "The arrival lamp is still dark.",
   "story.whileaway.dispatch.echo_recovery": "The sounds cease. Neither signal has changed.",
-  "story.whileaway.dispatch.echo_record": "Notebook: zero arrivals recorded. A reply was heard; no arrival was confirmed."
+  "story.whileaway.dispatch.echo_record": "Notebook: zero arrivals recorded. A reply was heard; no arrival was confirmed.",
+  "subtitles.whileaway.dispatch_departure": "Departure signal vibrates",
+  "subtitles.whileaway.dispatch_reply": "Empty arrival desk replies",
+  "subtitles.whileaway.dispatch_absent": "Metal scrapes inside the signal"
 }
