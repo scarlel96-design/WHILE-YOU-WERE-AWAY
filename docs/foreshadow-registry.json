@@ -178,6 +178,54 @@
       "evidence": [
         "docs/work/V2-04-R66.md"
       ]
+    },
+    {
+      "id": "B_EMPTY_BOOTH_WALL_TRACE",
+      "tier": "B",
+      "first_chapter": "overworld_optional",
+      "first_exposure": "R67: same completed observation annex, deliberately recheck EMPTY record, both lamps lit, sustained view through intact window",
+      "likely_initial_interpretation": "A shadow-like shape on an empty booth wall without a visible corresponding figure",
+      "actual_meaning": "A wall-local visual inconsistency is presented. Neither the existence of an observer nor its nature, relationship to Continuity or cause is established.",
+      "reinforcement": "Optional exact-site notebook note on another deliberate recheck; later independent viewpoint evidence planned",
+      "related_npcs": [],
+      "related_places": [
+        "observation_annex"
+      ],
+      "related_items": [
+        "whileaway:rail_survey_kit"
+      ],
+      "related_puzzles": [
+        "annex_lamp_comparison"
+      ],
+      "related_endings": [],
+      "payoff_timing": "Parallel Shadow Mystery; later independent evidence planned",
+      "payoff_method": "Compare evidence of viewpoint inconsistencies without revealing a universal cause or requiring a combat encounter",
+      "post_payoff_change": "planned further questions; no mandatory main ending gate",
+      "intentionally_unresolved": true,
+      "quality_gates": {
+        "fairness": "NOT TESTED",
+        "memorability": "NOT TESTED",
+        "reinterpretation": "NOT TESTED",
+        "causality": "NOT TESTED",
+        "impact": "NOT TESTED",
+        "novelty": "NOT TESTED",
+        "emotion": "NOT TESTED",
+        "ending_link": "NOT TESTED"
+      },
+      "implementation_status": "PARTIAL",
+      "lifecycle": [
+        "exposure",
+        "variation",
+        "contradiction",
+        "partial_explanation",
+        "new_question",
+        "revelation",
+        "reinterpretation",
+        "aftermath"
+      ],
+      "evidence": [
+        "docs/work/V2-04-R67.md"
+      ]
     }
   ]
 }

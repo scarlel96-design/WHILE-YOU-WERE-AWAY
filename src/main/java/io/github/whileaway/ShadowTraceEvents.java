@@ -72,7 +72,10 @@ public final class ShadowTraceEvents {
         if(!(e.getEntity() instanceof ServerPlayer p))return;
         long now=p.serverLevel().getGameTime();
         var pending=PENDING.get(p);
-        if(pending!=null&&(!EncounterCoordinator.context(p)||!ShadowTraceLogic.recordWindow(now,pending.at())))PENDING.remove(p);
+        if(pending!=null&&(!EncounterCoordinator.context(p)||!StoryConfig.WALL_TRACE.get()
+                ||!ShadowTraceLogic.recordWindow(now,pending.at())
+                ||(p.getMainHandItem()!=pending.book()&&p.getOffhandItem()!=pending.book())
+                ||!ShadowTraceNotebook.completeSource(pending.book(),pending.site())))PENDING.remove(p);
         var v=ACTIVE.get(p);if(v==null)return;
         boolean valid=EncounterCoordinator.active(p,Kind.WALL_TRACE)&&eligible(p,v.book(),v.site());
         var step=ShadowTraceLogic.step(v.state(),now,valid,valid&&gaze(p,v.site()));

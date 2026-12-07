@@ -44,6 +44,39 @@ public final class AnnexGameTests {
     }
 
     @GameTest(template="empty")
+    public static void fixedWallTraceUsesSealedLitBoothAndTypedSource(GameTestHelper h){
+        var s=place(h,true,true);var l=h.getLevel();
+        var book=new ItemStack(WhileAway.RAIL_SURVEY_KIT.get());
+        var other=new AnnexObservation.Site(s.origin().offset(100,0,0),0);
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceSpace.clear(l,s,p->true),"mismatched lamps refused");
+        var lever=s.at(7,1,7);
+        ((LeverBlock)Blocks.LEVER).pull(l.getBlockState(lever),l,lever,null);
+        h.assertTrue(io.github.whileaway.content.ShadowTraceSpace.clear(l,s,p->true),"actual lit rotated empty booth");
+        var base=io.github.whileaway.content.ShadowTraceSpace.base(s);
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceSpace.clear(l,s,p->!p.equals(base)),"unloaded rejected");
+        l.setBlock(base,Blocks.BRICKS.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceSpace.clear(l,s,p->true)&&l.getBlockState(base).is(Blocks.BRICKS),"obstruction retained");
+        l.setBlock(base,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        h.assertTrue(io.github.whileaway.content.ShadowTraceSpace.clear(l,s,p->true),"clear again");
+        AnnexNotebook.store(book,s,3);
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceNotebook.record(book,s),"completed comparison required");
+        AnnexNotebook.store(book,s,7);
+        AnnexNotebook.markEchoOffered(book,s);
+        h.assertTrue(io.github.whileaway.content.ShadowTraceNotebook.record(book,s),"new local note");
+        h.assertTrue(io.github.whileaway.content.ShadowTraceNotebook.recorded(book.copy(),s)&&!io.github.whileaway.content.ShadowTraceNotebook.record(book,s),"copy and duplicate");
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceNotebook.record(book,other),"no cross-site claim");
+        AnnexNotebook.store(book,s,7);
+        h.assertTrue(io.github.whileaway.content.ShadowTraceNotebook.recorded(book,s)&&AnnexNotebook.echoOffered(book,s),"same source read preserves both");
+        AnnexNotebook.store(book,other,7);AnnexNotebook.store(book,s,7);
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceNotebook.recorded(book,s),"no stale observation revival");
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,book,tag->{
+            var t=tag.getCompound("whileawayAnnex");t.putString("Flags","7");tag.put("whileawayAnnex",t);
+        });
+        h.assertTrue(!io.github.whileaway.content.ShadowTraceNotebook.record(book,s),"malformed source refused");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void annexRevisionPreservesPuzzleAndSealedSlots(GameTestHelper h){
         var site=place(h,true,true);
         var l=h.getLevel();

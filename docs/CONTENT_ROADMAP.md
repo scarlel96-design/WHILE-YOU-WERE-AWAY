@@ -234,3 +234,6 @@ R64 Linux/Windows 206/206, 72,964 assets/31 silent decodes, stage PASS. R63 surv
 
 ## 66. 2026-12-07 V2-04 Opening gate recollection
 R65 Linux/Windows 207/207, 72,983 assets/31 silent decodes, stage PASS. R64 survey 360 candidates/45 starts/41 signatures, additional depot failure seed1482 region2,0; strict gates retained. R66 adds optional same-archive opening recollection, private nine-bar gate presentation and source-bound evidence, optional home comparison, B_OPENING_GATE_GAP PARTIAL. No historical cause or world changes. CI and human quality pending. [R66](work/V2-04-R66.md).
+
+## 67. 2026-12-07 V2-04 Fixed wall trace
+R66 Linux/Windows 208/208, 73,004 assets/31 silent decodes, stage PASS. R65/R66 surveys 360 candidates/45 starts/42 signatures each; prior depot/excavation defects persist, R64 additional failure not reproduced. R67 adds fixed silent Shadow Mystery clue in lit sealed empty annex booth, deliberate record recheck, sustained first-person view direction, finite wall-plane proxy and optional typed same-site record. No random selection, hostile actor, canonical cause or world writes. B_EMPTY_BOOTH_WALL_TRACE PARTIAL. CI and actual client/human quality pending. [R67](work/V2-04-R67.md).
